@@ -3082,6 +3082,11 @@
   .bp-check input { width: 20px; height: 20px; accent-color: var(--gold); flex: none; }
   .bp-check input:checked + span { color: var(--text-dim); text-decoration: line-through; }
   .bp-save-note { font-family: 'Lato', sans-serif; font-size: 0.74rem; color: var(--text-dim); }
+  /* ── ALLIANCE MOBILIZATION ── */
+  #alliance-mobilization .tg-table { min-width: 0; }
+  #alliance-mobilization .body-note.fish-dim { margin-bottom: 10px; }
+  #mobChkList .sg-calc-sub { margin-top: 12px; }
+  #mobChkList .sg-calc-sub:first-child { margin-top: 0; }
   /* ── FISHING TOURNAMENT ── */
   #fishing .tg-table { min-width: 0; }
   .fish-tagline { font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; color: var(--gold-pale); margin: -4px 0 14px; line-height: 1.5; }
@@ -3193,6 +3198,7 @@
     <a href="#all-out"><span class="nav-icon">&#x2694;</span>All Out</a>
     <a href="#alliance-brawl" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F4EF;</span>Alliance Brawl<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#alliance-champ"><span class="nav-icon">&#x1F3C6;</span>Alliance Champ</a>
+    <a href="#alliance-mobilization" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F6A9;</span>Alliance Mobilization<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#bear-hunt"><span class="nav-icon">&#x1F43B;</span>Bear Hunt</a>
     <a href="#blizzard-brawl"><span class="nav-icon">&#x2744;&#xFE0F;</span>Blizzard Brawl<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#champagne-fair" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F942;</span>Champagne Fair<span class="nav-beacon" aria-hidden="true"></span></a>
@@ -9301,6 +9307,617 @@ var KVK_PREP = {
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
 
+<!-- ALLIANCE MOBILIZATION -->
+<section id="alliance-mobilization" class="tab-panel">
+  <div class="section-header">
+    <span class="section-icon">&#x1F6A9;</span>
+    <h2>Alliance Mobilization</h2>
+  </div>
+  <p class="body-note fish-tagline">Score every day with the missions that cost nothing but time. Use your boosted missions, join the rallies, gather, and refresh anything that wants your KvK stockpile.</p>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Event rules come from the <strong>official Kingshot Help Center</strong>. Mission point values, voucher rules, and league rewards come from community references (mainly KingShot Toolkit and Kingshot Wiki). Extra attempt prices, refresh cooldowns, and gathering weights are <strong>community-reported</strong>. Mission availability changes with kingdom age and rotation - <strong>your in-game event screen always wins</strong>.</span></div>
+
+  <div class="sg-policy">
+    <div class="sg-policy-label">&#x1F6E1;&#xFE0F; Kingdom #1625 Policy - Mobilization Supports KvK, Never the Other Way Around</div>
+    <div class="sg-policy-quote">If a mission wants something you saved for KvK, refresh it. There's always another mission.</div>
+    <ol>
+      <li><strong>Mobilization never overlaps KvK prep,</strong> so nothing spent here scores twice. A speedup used for Mobilization is a speedup gone from KvK.</li>
+      <li><strong>Win on activity:</strong> exclusive multipliers, Terror rallies, gathering, natural troop training, and beasts.</li>
+      <li><strong>Refresh, don't spend:</strong> skip missions that need speedups, Truegold, Forgehammers, Mythic Hero Shards, or Governor Gear and Charm materials.</li>
+      <li>See <a href="#home">Rule #1 - Save for KvK</a> on the Home tab and the <a href="#backpack">Backpack</a> tab for what each item is worth in KvK prep.</li>
+    </ol>
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <h3 id="mob-overview">Event Overview</h3>
+  <div class="card card-blue">
+    <p>Alliance Mobilization rewards your own activity and your alliance's combined effort. Complete missions to earn <strong>personal points</strong> (milestones, bonus chests, personal ranking) and <strong>alliance points</strong> (monuments, alliance ranking, league progress).</p>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+      <tbody id="mobRules"></tbody>
+    </table>
+  </div>
+  <p class="body-note fish-dim">Leagues: Rookie, Junior, Senior, Elite, Legendary. Master Wilson boosts Mobilization scoring and rewards - exact skill values unverified; check in-game.</p>
+
+  <!-- 2. EXCLUSIVE MISSIONS -->
+  <h3 id="mob-exclusive">Your Boosted Missions Come First</h3>
+  <div class="fish-two">
+    <div class="card card-gold">
+      <p><strong>&#x2B50; Exclusive missions</strong> are yours alone: <strong>one 200% and three 120%</strong> every day. Same task, more points.</p>
+    </div>
+    <div class="card card-green">
+      <p><strong>&#x1F4CB; Public missions</strong> sit on the shared alliance board at 100%, and anyone can take them. Do them after your exclusives.</p>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Example: 300 base points</th><th>Points</th></tr></thead>
+      <tbody>
+        <tr><td>Public mission (100%)</td><td>300</td></tr>
+        <tr><td>Exclusive mission (120%)</td><td>360</td></tr>
+        <tr class="tg-highlight"><td><strong>Exclusive mission (200%)</strong></td><td><strong>600</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-info">
+    <span class="callout-label">&#x2139; Use them today</span>
+    Players report that unused exclusive missions <strong>don't carry over</strong> to the next day. Refresh cooldowns reportedly start at about 2 minutes, rise to about 5 minutes, then lock until reset once all four are used.
+  </div>
+  <p class="body-note">Put your 200% on the biggest <strong>green</strong> mission you can actually finish - a 120,000 troop power mission from natural training, 10 Terrors, or a gathering run. A finished smaller mission beats an expensive one you can't complete.</p>
+
+  <details class="sg-day">
+    <summary><span class="sg-day-num">More</span> Custom Mission Vouchers</summary>
+    <div class="sg-day-body">
+      <p>Vouchers let you pick an exclusive mission instead of refreshing for it. Two free ones come from alliance monument rewards (when eligible); more come in paid packs.</p>
+      <ul class="fish-list">
+        <li>Your first eligible pick is a 200% mission if your daily double-points mission is still available; later picks are 120%.</li>
+        <li>Vouchers don't raise the four-per-day exclusive limit.</li>
+        <li><strong>Kingdom 1625:</strong> spend vouchers on a green mission that's hard to roll - never on one that needs your KvK stockpile.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- 3. USE VS SAVE -->
+  <h3 id="mob-sort">Use vs Save - Which Missions to Take</h3>
+  <p class="body-note fish-dim">Sort every mission before you accept it. Check the board <strong>before</strong> you collect troops or spend anything.</p>
+  <div class="sg-tier-grid">
+    <div class="sg-tier sg-green">
+      <div class="sg-tier-title">&#x1F7E2; Green - Take Every Time</div>
+      <ul>
+        <li>Terror rallies (join and auto-join)</li>
+        <li>Resource gathering</li>
+        <li>Troop training from natural queues (no speedups)</li>
+        <li>Beast hunting with natural stamina</li>
+        <li>Your daily 200% and three 120% exclusive missions</li>
+      </ul>
+      <p>Limited by time and activity, not your KvK stockpile. Max these out.</p>
+    </div>
+    <div class="sg-tier sg-yellow">
+      <div class="sg-tier-title">&#x1F7E1; Yellow - Only If It Was Already Planned</div>
+      <ul>
+        <li>Gem spending missions (Gems also buy Hero Roulette plays for KvK prep Days 2-3)</li>
+        <li>Top-up missions, only for a pack you were buying anyway</li>
+        <li>Troop promotion you'd already planned</li>
+        <li>Extra mission attempts 1-6</li>
+      </ul>
+      <p>Accept the mission first, then do the planned thing. Never spend to fill the mission.</p>
+    </div>
+    <div class="sg-tier sg-red">
+      <div class="sg-tier-title">&#x1F534; Red - Refresh It</div>
+      <ul id="mobRedList"></ul>
+      <p><strong>Core rule:</strong> Mobilization never runs during KvK prep, so these score nothing extra here. Refresh and keep them for the prep day they belong to.</p>
+    </div>
+  </div>
+
+  <aside class="omen-tip-card omen-tip-card--feline" aria-label="The Feline Flame is guarding the stockpile" role="button" tabindex="0" data-pose="assets/characters/feline-flame/feline-warning.webp" data-react="assets/characters/feline-flame/feline-cheering.webp" title="Tap The Feline Flame">
+    <div><strong>The Feline Flame says: refresh, don't spend</strong><p>A 120-hour speedup mission pays 900 points even at 200%. Those same 7,200 minutes are worth 216,000 points on KvK prep Day 1, 2, or 5. Refresh it and roll a Terror mission.</p></div>
+    <img src="assets/characters/feline-flame/feline-warning.webp" alt="The Feline Flame, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <!-- 4. SCORING TABLES -->
+  <h3 id="mob-scoring">Mission Scoring Reference</h3>
+  <p class="body-note fish-dim">Base, 120%, and 200% points per mission. Tap a mission type to open it. Not every size or multiplier appears on every board.</p>
+  <div id="mobScoring"></div>
+  <div class="wa-placeholder-note"><span>Point values from KingShot Toolkit's mission database (checked Nov 2026). Availability depends on kingdom age and mission rotation.</span></div>
+
+  <!-- 5. DAILY PLAN -->
+  <h3 id="mob-daily">A Green-Only Daily Plan</h3>
+  <p class="body-note fish-dim">An example day for an active, developed account using only green missions. Every point comes from natural training, rallies, gathering, and beasts.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Mission</th><th>Multiplier</th><th>Points</th></tr></thead>
+      <tbody id="mobDailyPlan"></tbody>
+    </table>
+  </div>
+  <div class="wa-placeholder-note"><span>A maths example, not a guaranteed rotation. It assumes these missions appear, enough rally activity, enough gathering marches, and 180,000 troop power a day from <strong>natural training queues</strong>. Younger accounts should scale the training and gathering missions down.</span></div>
+
+  <div class="fish-phases">
+    <div class="fish-phase"><span class="sg-day-num">Step 1</span><strong>Check the board first</strong>
+      <p>Before collecting troops, launching marches, or joining rallies, accept the mission that matches what you're about to do.</p></div>
+    <div class="fish-phase"><span class="sg-day-num">Step 2</span><strong>Place your 200%</strong>
+      <p>Put it on the biggest green mission you can finish. Refresh red missions instead of accepting them.</p></div>
+    <div class="fish-phase"><span class="sg-day-num">Step 3</span><strong>Fill the three 120%s</strong>
+      <p>Mix rallies, gathering, training, and beasts so one activity doesn't block another.</p></div>
+    <div class="fish-phase"><span class="sg-day-num">Step 4</span><strong>Public missions</strong>
+      <p>Take green public missions with your remaining attempts.</p></div>
+    <div class="fish-phase"><span class="sg-day-num">Step 5</span><strong>Set up for reset</strong>
+      <p>Queue troops, send gathering marches, and turn on rally auto-join before you log off.</p></div>
+  </div>
+
+  <h3 id="mob-tips">Green Mission Tips</h3>
+  <div class="fish-two">
+    <div class="card card-blue">
+      <p><strong>&#x1F479; Terror rallies</strong></p>
+      <ul class="fish-list">
+        <li>Joining eligible Terror rallies counts toward the mission.</li>
+        <li>Turn on <strong>auto-join</strong> when you're offline.</li>
+        <li>Take your Terror mission before rally activity starts, and leave time for rallies to finish.</li>
+        <li>Other rally targets don't count as Terrors.</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <p><strong>&#x1F33E; Gathering</strong></p>
+      <ul class="fish-list">
+        <li>Great for overnight or time away from the game.</li>
+        <li>Use gathering Heroes, bonuses, and high-level tiles.</li>
+        <li>Make sure marches return before the mission expires.</li>
+        <li>Stone and Iron reportedly count for more - see the calculator below.</li>
+      </ul>
+    </div>
+    <div class="card card-gold">
+      <p><strong>&#x1FA96; Natural troop training</strong></p>
+      <ul class="fish-list">
+        <li>Keep queues running, and check the board before collecting finished troops.</li>
+        <li>Missions can be finished over several rotations within the timer.</li>
+        <li>For promotions, only the power gained counts.</li>
+        <li><strong>No training speedups</strong> - they belong to KvK prep Day 4.</li>
+      </ul>
+    </div>
+    <div class="card card-purple">
+      <p><strong>&#x1F43A; Beasts</strong></p>
+      <ul class="fish-list">
+        <li>Accept the beast mission before finishing beast Intel missions.</li>
+        <li>Use naturally recovered stamina, not stamina items.</li>
+        <li>Use a stamina-reduction Hero skill when you have one.</li>
+        <li>Smaller missions pay more per beast; bigger exclusives save attempts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. CALCULATORS -->
+  <h3 id="mob-troops">Troop Power Mission Calculator</h3>
+  <div id="mobTroopCalc"></div>
+
+  <h3 id="mob-gather">Weighted Gathering Calculator</h3>
+  <div id="mobGatherCalc"></div>
+
+  <h3 id="mob-attempts">Extra Attempts - Are They Worth It?</h3>
+  <p class="body-note">You get <strong>9 free attempts a day</strong>. Extra attempts cost Gems, priced in groups (community-reported):</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Extra attempts</th><th>Cost each</th><th>Group cost</th></tr></thead>
+      <tbody id="mobAttemptCosts"></tbody>
+    </table>
+  </div>
+  <div class="callout callout-warn">
+    <span class="callout-label">&#x1F48E; Kingdom 1625 Gem rule</span>
+    Buy extras <strong>1-3</strong> when you have green missions to fill them. Think before buying <strong>4-6</strong>. Skip the <strong>1,000-Gem</strong> attempts - those Gems are better saved for Hero Roulette on KvK prep Days 2-3.
+  </div>
+  <div id="mobAttemptCalc"></div>
+
+  <!-- 7. CHECKLIST -->
+  <h3 id="mob-checklist">Daily Mobilization Checklist</h3>
+  <div class="sg-calc" id="mobChk">
+    <p class="body-note fish-dim">Tick items as you go. Progress saves automatically in this browser only.</p>
+    <div id="mobChkList"></div>
+    <div class="fish-chk-progress" id="mobChkProgress" aria-live="polite"></div>
+    <div class="mt-btn-row">
+      <button type="button" class="mt-btn mt-btn-ghost" id="mobChkReset">Clear checklist</button>
+    </div>
+  </div>
+
+  <aside class="omen-tip-card omen-tip-card--omen" aria-label="Omen says check the board first" role="button" tabindex="0" data-pose="assets/characters/omen/omen-pointing.webp" data-react="assets/characters/omen/omen-thumbs-up.webp" title="Tap Omen">
+    <div><strong>Omen says: board first, troops second</strong><p>Collect your finished troops before accepting a troop power mission and that power is gone for good. Open Mobilization, take the mission, then tap Collect.</p></div>
+    <img src="assets/characters/omen/omen-pointing.webp" alt="Omen, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <!-- 8. REWARDS -->
+  <h3 id="mob-rewards">Rewards and Leagues</h3>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Reward</th><th>How it's earned</th></tr></thead>
+      <tbody id="mobRewardTypes"></tbody>
+    </table>
+  </div>
+  <p class="body-note fish-dim">Example: first-place personal ranking rewards by league (subject to eligibility; speedup rewards also included).</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>League</th><th>Mythic General Hero Shards</th><th>Gems</th></tr></thead>
+      <tbody id="mobLeagueRewards"></tbody>
+    </table>
+  </div>
+  <div class="card card-gold">
+    <p><strong>Final day:</strong> push for more points only when it unlocks something real - the next alliance monument, a personal milestone, a league promotion, avoiding relegation, or a clearly better ranking reward. If the next reward needs the KvK stockpile, stop there.</p>
+  </div>
+
+  <!-- 9. MISTAKES -->
+  <h3 class="omen-mistake-h3"><img class="omen-mistake-face" src="assets/characters/omen/omen-facepalm.webp" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><span>Common Mistakes</span></h3>
+  <div class="tg-mistake-grid" id="mobMistakes"></div>
+
+  <!-- 10. ALLIANCE MESSAGES -->
+  <h3 id="mob-share">Alliance Share Messages</h3>
+  <p class="body-note fish-dim">Five short posts for alliance chat. Tap Copy on one, or copy all five at once.</p>
+  <div id="mobMsgs"></div>
+  <div class="mt-btn-row">
+    <button type="button" class="mt-btn" id="mobMsgAll">Copy all 5</button>
+  </div>
+
+  <div class="card card-gold" style="margin-top:18px;">
+    <p><strong>Bottom line:</strong> use all four boosted missions every day, live on Terror rallies, gathering, natural training, and beasts, and refresh anything that wants your KvK stockpile. A steady green score every day beats a one-time spending spree.</p>
+  </div>
+
+  <!-- 11. EVIDENCE -->
+  <h3 id="mob-sources">Research Sources and Evidence</h3>
+  <div class="wa-consensus-grid">
+    <div class="wa-consensus-card wa-confirmed">
+      <div class="wa-consensus-title">&#x2705; Community Consensus</div>
+      <ul>
+        <li>9 default attempts, 4 exclusive missions a day (one 200%, three 120%), TC 10 and 15 alliance members to take part (official Help Center).</li>
+        <li>Exclusive missions are the highest-value attempts (multiple guides).</li>
+        <li>Joining Terror rallies and natural troop training are the most efficient low-cost points (multiple guides and Reddit).</li>
+        <li>Protect KvK reserves rather than burning premium materials (multiple guides and Reddit).</li>
+        <li>Mission point values and league rewards (KingShot Toolkit).</li>
+        <li>Custom Mission Vouchers (Kingshot Wiki).</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-anecdotal">
+      <div class="wa-consensus-title">&#x1F4AC; Anecdotal Evidence</div>
+      <ul>
+        <li>Extra attempts priced in groups: 1-3 at 50 Gems, 4-6 at 200 Gems, then 1,000 Gems (Reddit).</li>
+        <li>Gathering weights: Bread and Wood 1x, Stone 5x, Iron 20x (Reddit) - check against your mission counter.</li>
+        <li>Refresh cooldowns of about 2 then 5 minutes, and unused exclusives don't carry over (Reddit).</li>
+        <li>Refreshing until four 120,000 troop power missions appear = 2,420 points a day, but it needs 480,000 power a day. Only worth it if your natural queues can produce that (Reddit).</li>
+        <li>General Hero Shards counting after conversion (Reddit) - not relied on here, and Mythic Hero Shard missions are red anyway.</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-disputed">
+      <div class="wa-consensus-title">&#x2696; Disputed or Conflicting</div>
+      <p><strong>Do extra attempts pay for themselves?</strong> Bonus chests (every 200 points after your milestone) give random Gems - treat them as an offset, not profit.</p>
+      <p style="margin-top:8px;"><strong>Should the 200% always go on the biggest mission?</strong> Not if it costs KvK materials. Biggest green mission you can finish wins.</p>
+      <p style="margin-top:8px;"><strong>Do certain missions appear more during other events?</strong> Only limited player observations - don't plan around it.</p>
+    </div>
+  </div>
+
+  <h3>Sources</h3>
+  <ul class="tips fish-sources">
+    <li><strong>Official:</strong> Century Games - Kingshot Help Center, Alliance Mobilization (eligibility, attempts, mission rules)</li>
+    <li><strong>Community:</strong> KingShot Toolkit - Alliance Mobilization mission and reward database, and strategy guide</li>
+    <li><strong>Community:</strong> Kingshot Wiki - Alliance Mobilization (exclusive missions, vouchers, bonus chests)</li>
+    <li><strong>Community:</strong> KingshotData - Alliance Mobilization Strategy</li>
+    <li><strong>Reddit:</strong> r/KingShot threads on F2P Mobilization, refresh cooldowns, daily 200% limits, mission efficiency, Mythic Hero Shard missions, gathering multipliers, and exclusive mission rollover</li>
+  </ul>
+  <div class="wa-placeholder-note"><span>Source list from Rob's research (Nov 2026). Reddit threads are community discussion and weren't independently checked. Mission availability and point values can change with kingdom age and event version.</span></div>
+</section>
+
+<div class="divider">&#x2756; &#x2756; &#x2756;</div>
+
+<script>
+// ── ALLIANCE MOBILIZATION ──
+// MOB_DATA holds every event value for the Alliance Mobilization tab. Edit numbers HERE only.
+// KvK prep days for red missions come from KVK_PREP.scores (single source - see the Backpack script).
+const MOB_DATA = {
+  rules: [
+    ['Event length', '6 days'],
+    ['How often', 'Every 2 weeks'],
+    ['Minimum Town Center', 'Level 10'],
+    ['Minimum alliance size', '15 members'],
+    ['Free mission attempts', '9 a day'],
+    ['Exclusive missions', '4 a day - one 200%, three 120%'],
+    ['Bonus chests', 'Every 200 points after your qualifying personal milestone']
+  ],
+  // Extra attempts, community-reported (Reddit). cost = Gems each. null count = verify in-game.
+  attemptTiers: [
+    { label: 'Attempts 1-3', count: 3, cost: 50 },
+    { label: 'Attempts 4-6', count: 3, cost: 200 },
+    { label: 'Higher attempts', count: null, cost: 1000 }
+  ],
+  // tier: green / yellow / red (Kingdom 1625 policy). kvk = KVK_PREP.scores keys this mission competes with.
+  missions: [
+    { name: 'Terror rallies', unit: 'Terrors defeated', tier: 'green', rows: [[5, 200, 240, 400], [10, 300, 360, 600]] },
+    { name: 'Resource gathering', unit: 'Resources gathered', tier: 'green', rows: [['30 million', 240, 290, 480]] },
+    { name: 'Troop training and promotion', unit: 'Power increase', tier: 'green', note: 'Green from natural training queues only. Training speedups are red.', rows: [['15,000', 130, 160, 260], ['30,000', 210, 260, 420], ['120,000', 430, 520, 860]] },
+    { name: 'Beast hunting', unit: 'Beasts defeated', tier: 'green', note: 'Green with naturally recovered stamina. Stamina items are red.', rows: [[5, 120, 150, 240], [10, 160, 200, 320], [15, 200, 240, 400], [20, 240, 290, 480], [30, 300, 360, 600]] },
+    { name: 'Gem spending', unit: 'Gems spent', tier: 'yellow', note: 'Only for Gems you were already spending. Buying extra attempts counts toward it.', rows: [['5,000', 200, 240, 400], ['10,000', 280, 340, 560], ['15,000', 360, 440, 720], ['30,000', 460, 560, 920], ['50,000', 670, 810, 1340]] },
+    { name: 'Top-up', unit: 'Top-up points', tier: 'yellow', note: 'Only for a pack you were already buying. Never buy packs for Mobilization points.', rows: [['2,500', 240, 290, 480], ['7,500', 400, 480, 800], ['12,500', 500, 600, 1000], ['25,000', 750, 900, 1500], ['50,000', 1050, 1260, 2100]] },
+    { name: 'Construction speedups', unit: 'Speedups used', tier: 'red', kvk: 'speedConstruction', rows: [['15 hours', 160, '-', 320], ['30 hours', 220, '-', 440], ['60 hours', 300, '-', 600], ['120 hours', 450, '-', 900]] },
+    { name: 'Truegold', unit: 'Truegold used', tier: 'red', kvk: 'truegold', rows: [[50, 290, 350, 580], [80, 380, 460, 760], [100, 420, 510, 840], [150, 500, 600, 1000]] },
+    { name: 'Hero Gear Forgehammers', unit: 'Forgehammers used', tier: 'red', kvk: 'forgehammers', rows: [[10, 300, 360, 600], [20, 400, 480, 800], [35, 550, 660, 1100]] },
+    { name: 'Mythic Hero Shards', unit: 'Specific Hero Shards used', tier: 'red', kvk: 'heroShards', note: 'General Hero Shards are excluded by the mission rules.', rows: [[10, 200, 240, 400], [30, 320, 390, 640], [68, 490, 590, 980]] },
+    { name: 'Governor Gear', unit: 'Gear score increase', tier: 'red', kvk: 'govGear', rows: [['3,000', 250, 300, 500], ['6,000', 350, 420, 700], ['8,900', 430, 520, 860]] },
+    { name: 'Governor Charms', unit: 'Charm score increase', tier: 'red', kvk: 'charms', rows: [[600, 200, 240, 400], ['1,200', 260, 320, 520], ['2,500', 340, 410, 680], ['4,900', 440, 530, 880]] }
+  ],
+  // Red list shown in the Use vs Save grid. kvk = KVK_PREP.scores key.
+  red: [
+    { item: 'Construction, research, general, and Master skill speedups', kvk: 'speedConstruction' },
+    { item: 'Training speedups', kvk: 'speedTraining' },
+    { item: 'Truegold, Tempered Truegold, and Truegold Dust', kvk: 'truegold' },
+    { item: 'Forgehammers', kvk: 'forgehammers' },
+    { item: 'Mythic Hero Shards', kvk: 'heroShards' },
+    { item: 'Governor Gear materials', kvk: 'govGear' },
+    { item: 'Governor Charm materials', kvk: 'charms' },
+    { item: 'Stamina items', kvk: null, text: 'kept in reserve' }
+  ],
+  dailyPlan: [
+    ['Train 120,000 troop power', '200%', 860],
+    ['Defeat 10 Terrors', '120%', 360],
+    ['Train 30,000 troop power', '120%', 260],
+    ['Gather 30 million resources', '120%', 290],
+    ['Defeat 10 Terrors', '100%', 300],
+    ['Defeat 10 Terrors', '100%', 300],
+    ['Defeat 10 Beasts', '100%', 160],
+    ['Gather 30 million resources', '100%', 240],
+    ['Train 30,000 troop power', '100%', 210]
+  ],
+  gatherTarget: 30,                                        // million, gathering mission requirement
+  gatherWeights: { bread: 1, wood: 1, stone: 5, iron: 20 }, // community-reported (Reddit)
+  troopTargets: [15000, 30000, 120000],
+  chestEvery: 200,
+  rewardTypes: [
+    ['Personal milestones', 'Your own accumulated points'],
+    ['Alliance monuments', 'Combined alliance points'],
+    ['Personal ranking', 'Your leaderboard placement (eligibility applies)'],
+    ['Alliance ranking', 'Alliance leaderboard placement (eligibility applies)'],
+    ['Bonus chests', 'Every 200 points after your qualifying milestone'],
+    ['League advancement', 'Alliance performance within its current league']
+  ],
+  leagues: [['Rookie', 5, '4,000'], ['Junior', 8, '5,000'], ['Senior', 10, '6,000'], ['Elite', 15, '8,000'], ['Legendary', 20, '10,000']],
+  checklist: [
+    { group: 'Before you play', items: ['Opened Mobilization before collecting troops or launching marches', 'Checked my inventory and training timers'] },
+    { group: 'Boosted missions', items: ['Placed my 200% on a green mission I can finish', 'Filled all three 120% missions', 'Refreshed any red mission instead of accepting it'] },
+    { group: 'Green activity', items: ['Joined Terror rallies', 'Turned on rally auto-join before going offline', 'Sent gathering marches with time to return', 'Accepted the beast mission before finishing beast Intel missions'] },
+    { group: 'Finish the day', items: ['Used remaining attempts on green public missions', 'Only bought extra attempts I had green missions for', 'Queued troops and gathering for reset', 'Spent nothing I saved for KvK'] }
+  ],
+  mistakes: [
+    ['Collecting troops first', 'Power you collect before accepting the mission doesn\'t count.'],
+    ['Wasting the 200%', 'Put it on the biggest green mission you can finish, not whatever shows first.'],
+    ['Accepting red missions', 'Speedup, Truegold, Forgehammer, shard, Gear, and Charm missions get refreshed, not done.'],
+    ['Saving exclusives for tomorrow', 'Unused exclusive missions reportedly don\'t carry over.'],
+    ['Leading every Terror rally', 'Join other members\' rallies - leading costs stamina.'],
+    ['Gathering too late', 'Leave enough time for marches to travel, gather, and return.'],
+    ['Training speedups for points', 'Training speedups belong to KvK prep Day 4. Use natural queues.'],
+    ['Buying 1,000-Gem attempts', 'Those Gems buy Hero Roulette plays for KvK prep Days 2-3.'],
+    ['Buying packs for points', 'Top-up missions are only for packs you were buying anyway.'],
+    ['Accepting without checking timers', 'Only take missions you can finish before they expire.']
+  ],
+  messages: [
+    '🚩 MOBILIZATION (1/5)\nEvery day: one 200% and three 120% exclusive missions. They don\'t carry over - use them today. Put the 200% on the biggest mission you can finish with rallies, gathering, or natural training.',
+    '🚩 MOBILIZATION (2/5)\nOpen Mobilization BEFORE you collect troops or send marches. Accept the mission first, then do the activity. Power collected before accepting doesn\'t count.',
+    '🚩 MOBILIZATION (3/5)\nKvK first: refresh any mission that needs speedups, Truegold, Forgehammers, Mythic shards, Governor Gear or Charms. Mobilization never overlaps KvK prep, so those score nothing extra here.',
+    '🚩 MOBILIZATION (4/5)\nTerror missions: join rallies instead of leading them, and turn on auto-join when you log off. Gathering is great overnight - Stone and Iron reportedly count extra.',
+    '🚩 MOBILIZATION (5/5)\nExtra attempts: 1-3 cost 50 Gems, 4-6 cost 200. Buy only when you have green missions to fill them. Skip the 1,000-Gem ones. Full guide: tactichub.github.io/KS/#alliance-mobilization'
+  ]
+};
+
+const MobMath = {
+  troops: function(p) {
+    // p: { powerPer, perQueue, queues, target }
+    var perRot = p.powerPer * p.perQueue * p.queues;
+    return { perRotation: perRot, pct: p.target > 0 ? perRot / p.target * 100 : 0, rotations: perRot > 0 ? Math.ceil(p.target / perRot) : null };
+  },
+  gather: function(p, w, target) {
+    // p: millions of each resource
+    var total = p.bread * w.bread + p.wood * w.wood + p.stone * w.stone + p.iron * w.iron;
+    return { total: total, remaining: Math.max(0, target - total), pct: target > 0 ? Math.min(100, total / target * 100) : 0 };
+  },
+  attemptCost: function(n, tiers) {
+    // Gem cost of n extra attempts in one day, using grouped tiers. Returns { gems, unverified }
+    var gems = 0, left = n, unverified = false;
+    for (var i = 0; i < tiers.length && left > 0; i++) {
+      var take = tiers[i].count === null ? left : Math.min(left, tiers[i].count);
+      if (tiers[i].count === null) unverified = true;
+      gems += take * tiers[i].cost; left -= take;
+    }
+    return { gems: gems, unverified: unverified };
+  }
+};
+
+(function() {
+  'use strict';
+  if (!document.getElementById('alliance-mobilization')) return;
+  var D = MOB_DATA;
+  var KP = (typeof KVK_PREP !== 'undefined' && KVK_PREP.scores) ? KVK_PREP.scores : {};
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function f(n) { return Math.round(n).toLocaleString(); }
+  function f1(n) { return (Math.round(n * 10) / 10).toLocaleString(); }
+  function cell(v) { return typeof v === 'number' ? v.toLocaleString() : esc(v); }
+  function kvkDays(key) { var d = key && KP[key]; return d && d.length ? 'KvK prep Day' + (d.length > 1 ? 's ' : ' ') + d.join(', ') : ''; }
+  function store(key, val) {
+    try {
+      if (val === undefined) { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+      if (val === null) { localStorage.removeItem(key); return null; }
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) { return null; }
+    return null;
+  }
+  function toast(msg) {
+    var t = el('giftToast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2000);
+  }
+  function copy(text, msg) {
+    var done = function() { toast(msg || 'Copied!'); };
+    var fallback = function() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+  function bar(pct, label) { pct = Math.max(0, Math.min(100, pct)); return '<div class="fish-bar" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct + '%"></span></div>'; }
+  function num(input) { var raw = input.value.trim(); if (raw === '') return 0; var n = Number(raw); return isFinite(n) && n >= 0 ? n : NaN; }
+  var TIER = { green: '&#x1F7E2; Green', yellow: '&#x1F7E1; Yellow', red: '&#x1F534; Red - refresh it' };
+
+  /* ---------- Static tables ---------- */
+  el('mobRules').innerHTML = D.rules.map(function(r) { return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+  el('mobRedList').innerHTML = D.red.map(function(r) { var d = r.kvk ? kvkDays(r.kvk) : r.text; return '<li>' + esc(r.item) + (d ? ' <span class="fish-dim">(' + esc(d) + ')</span>' : '') + '</li>'; }).join('');
+  el('mobScoring').innerHTML = D.missions.map(function(m) {
+    var kd = m.kvk ? kvkDays(m.kvk) : '';
+    return '<details class="sg-day"><summary><span class="sg-day-num">' + TIER[m.tier] + '</span> ' + esc(m.name) + '</summary><div class="sg-day-body">' +
+      (m.tier === 'red' ? '<p><strong>Refresh this mission.</strong> What it uses scores on ' + esc(kd || 'KvK prep days') + ' - see the Backpack tab.</p>' : '') +
+      (m.note ? '<p class="fish-dim">' + esc(m.note) + '</p>' : '') +
+      '<div class="tg-table-wrap"><table class="tg-table"><thead><tr><th>' + esc(m.unit) + '</th><th>Base</th><th>120%</th><th>200%</th></tr></thead><tbody>' +
+      m.rows.map(function(r) { return '<tr><td>' + cell(r[0]) + '</td><td>' + cell(r[1]) + '</td><td>' + cell(r[2]) + '</td><td>' + cell(r[3]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div></details>';
+  }).join('');
+  var planTotal = D.dailyPlan.reduce(function(s, r) { return s + r[2]; }, 0);
+  el('mobDailyPlan').innerHTML = D.dailyPlan.map(function(r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + f(r[2]) + '</td></tr>'; }).join('') +
+    '<tr class="tg-highlight"><td><strong>Daily total</strong></td><td></td><td><strong>' + f(planTotal) + '</strong></td></tr>' +
+    '<tr class="tg-highlight"><td><strong>Six-day total</strong></td><td></td><td><strong>' + f(planTotal * 6) + '</strong></td></tr>';
+  el('mobAttemptCosts').innerHTML = D.attemptTiers.map(function(t) { return '<tr><td>' + esc(t.label) + '</td><td>' + f(t.cost) + ' Gems</td><td>' + (t.count === null ? 'Verify in-game' : f(t.count * t.cost) + ' Gems') + '</td></tr>'; }).join('');
+  el('mobRewardTypes').innerHTML = D.rewardTypes.map(function(r) { return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+  el('mobLeagueRewards').innerHTML = D.leagues.map(function(r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('');
+  el('mobMistakes').innerHTML = D.mistakes.map(function(m) { return '<div class="tg-mistake-card"><div class="tg-mistake-title">' + esc(m[0]) + '</div><div class="tg-mistake-desc">' + esc(m[1]) + '</div></div>'; }).join('');
+
+  /* ---------- Alliance messages ---------- */
+  el('mobMsgs').innerHTML = D.messages.map(function(m, i) {
+    return '<div class="fish-msg"><pre>' + esc(m) + '</pre><button type="button" class="mt-btn mt-btn-sm" data-mob-msg="' + i + '" aria-label="Copy message ' + (i + 1) + ' of ' + D.messages.length + '">Copy</button></div>';
+  }).join('');
+  el('mobMsgs').addEventListener('click', function(e) {
+    var b = e.target.closest('[data-mob-msg]'); if (!b) return;
+    var i = Number(b.getAttribute('data-mob-msg'));
+    copy(D.messages[i], 'Message ' + (i + 1) + ' copied!');
+  });
+  el('mobMsgAll').addEventListener('click', function() { copy(D.messages.join('\n\n'), 'All ' + D.messages.length + ' messages copied!'); });
+
+  /* ---------- Checklist (auto-saved) ---------- */
+  var CHK_KEY = 'mob-checklist-v1';
+  var chkSaved = store(CHK_KEY) || {};
+  var total = 0;
+  el('mobChkList').innerHTML = D.checklist.map(function(g, gi) {
+    return '<div class="sg-calc-sub">' + esc(g.group) + '</div><ul class="bp-check">' + g.items.map(function(t, ii) {
+      var id = 'mobChk_' + gi + '_' + ii; total++;
+      return '<li><label><input type="checkbox" id="' + id + '"' + (chkSaved[id] ? ' checked' : '') + '><span>' + esc(t) + '</span></label></li>';
+    }).join('') + '</ul>';
+  }).join('');
+  function chkUpdate() {
+    var boxes = el('mobChkList').querySelectorAll('input'), done = 0, data = {};
+    boxes.forEach(function(b) { if (b.checked) { done++; data[b.id] = 1; } });
+    store(CHK_KEY, data);
+    el('mobChkProgress').innerHTML = bar(total ? done / total * 100 : 0, 'Checklist progress') + '<div class="fish-dim">' + done + ' of ' + total + ' done</div>';
+  }
+  el('mobChkList').addEventListener('change', chkUpdate);
+  el('mobChkReset').addEventListener('click', function() { el('mobChkList').querySelectorAll('input').forEach(function(b) { b.checked = false; }); chkUpdate(); toast('Checklist cleared'); });
+  chkUpdate();
+
+  /* ---------- Shared calculator shell ---------- */
+  function makeCalc(rootId, key, fields, intro, compute) {
+    var root = el(rootId);
+    root.className = 'sg-calc';
+    root.innerHTML = '<p class="body-note fish-dim">' + intro + ' Saved in this browser only.</p>' +
+      (fields.picks || '') +
+      '<div class="sg-calc-grid">' + fields.inputs.map(function(x) {
+        return '<label for="' + x.id + '">' + esc(x.label) + ' <input type="number" min="0" step="' + (x.step || 'any') + '" inputmode="decimal" id="' + x.id + '" placeholder="' + esc(x.ph || '0') + '"></label>';
+      }).join('') + '</div>' +
+      '<div class="fish-errors" id="' + rootId + 'Err" role="alert"></div>' +
+      '<div class="sg-calc-out" id="' + rootId + 'Out" aria-live="polite"></div>' +
+      '<div class="mt-btn-row"><button type="button" class="mt-btn mt-btn-ghost" id="' + rootId + 'Reset">Reset</button></div>';
+    var saved = store(key) || {};
+    fields.inputs.forEach(function(x) { el(x.id).value = saved[x.id] !== undefined ? saved[x.id] : (x.def !== undefined ? x.def : ''); });
+    function run() {
+      var vals = {}, bad = [], s = {};
+      fields.inputs.forEach(function(x) {
+        var inp = el(x.id), v = num(inp); s[x.id] = inp.value;
+        inp.setAttribute('aria-invalid', isNaN(v) ? 'true' : 'false');
+        if (isNaN(v)) bad.push(x.label + ' must be a number, 0 or more.');
+        vals[x.key] = v;
+      });
+      store(key, s);
+      el(rootId + 'Err').innerHTML = bad.map(function(e) { return '<div>' + esc(e) + '</div>'; }).join('');
+      var out = el(rootId + 'Out');
+      if (bad.length) { out.className = 'sg-calc-out warn'; out.textContent = 'Fix the highlighted fields to see your result.'; return; }
+      compute(vals, out);
+    }
+    root.addEventListener('input', run);
+    root.addEventListener('click', function(e) {
+      var b = e.target.closest('[data-mob-pick]'); if (!b) return;
+      el(b.getAttribute('data-mob-field')).value = b.getAttribute('data-mob-pick'); run();
+    });
+    el(rootId + 'Reset').addEventListener('click', function() {
+      fields.inputs.forEach(function(x) { el(x.id).value = x.def !== undefined ? x.def : ''; });
+      store(key, null); run(); toast('Calculator reset');
+    });
+    run();
+  }
+
+  /* ---------- Troop power calculator ---------- */
+  makeCalc('mobTroopCalc', 'mob-troop-calc-v1', {
+    picks: '<div class="sg-calc-sub">Mission target</div><div class="fish-picks" role="group" aria-label="Set the troop power target">' + D.troopTargets.map(function(t) { return '<button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-mob-field="mobTpTarget" data-mob-pick="' + t + '">' + (t / 1000) + 'K</button>'; }).join('') + '</div>',
+    inputs: [
+      { id: 'mobTpPower', key: 'powerPer', label: 'Power gained per troop', ph: 'e.g. from troop info' },
+      { id: 'mobTpQueue', key: 'perQueue', label: 'Troops per queue', step: '1' },
+      { id: 'mobTpQueues', key: 'queues', label: 'Training queues', step: '1', def: '1' },
+      { id: 'mobTpTarget', key: 'target', label: 'Mission target (power)', step: '1', def: '120000' }
+    ]
+  }, 'Enter your own troop power and queue size to see if one natural rotation finishes the mission. For promotions, enter the power difference between tiers.', function(v, out) {
+    if (!v.target) { out.className = 'sg-calc-out'; out.textContent = 'Pick or enter a mission target.'; return; }
+    var r = MobMath.troops(v);
+    if (!r.perRotation) { out.className = 'sg-calc-out'; out.innerHTML = bar(0, 'Troop power progress') + 'Enter power per troop and troops per queue to see your result.'; return; }
+    var one = r.perRotation >= v.target;
+    out.className = 'sg-calc-out ' + (one ? 'ok' : 'done');
+    out.innerHTML = bar(r.pct, 'Troop power progress') + 'Power per rotation: <strong>' + f(r.perRotation) + '</strong> of ' + f(v.target) + ' (' + f1(Math.min(r.pct, 999)) + '%)<br>' +
+      (one ? '<strong>One rotation finishes the mission.</strong>' : 'You need <strong>' + r.rotations + ' rotations</strong> of natural training. Check they fit inside the mission timer - don\'t speed them up.');
+  });
+
+  /* ---------- Weighted gathering calculator ---------- */
+  var W = D.gatherWeights;
+  makeCalc('mobGatherCalc', 'mob-gather-calc-v1', {
+    inputs: [
+      { id: 'mobGBread', key: 'bread', label: 'Bread (millions)' },
+      { id: 'mobGWood', key: 'wood', label: 'Wood (millions)' },
+      { id: 'mobGStone', key: 'stone', label: 'Stone (millions)' },
+      { id: 'mobGIron', key: 'iron', label: 'Iron (millions)' }
+    ]
+  }, 'Uses community-reported weights (Bread and Wood 1x, Stone ' + W.stone + 'x, Iron ' + W.iron + 'x) toward the ' + D.gatherTarget + ' million mission. Check against your in-game counter.', function(v, out) {
+    var r = MobMath.gather(v, W, D.gatherTarget);
+    out.className = 'sg-calc-out ' + (r.remaining === 0 && r.total > 0 ? 'ok' : '');
+    out.innerHTML = bar(r.pct, 'Gathering progress') + 'Estimated mission progress: <strong>' + f1(r.total) + ' million</strong><br>' +
+      (r.remaining === 0 && r.total > 0 ? '<strong>Target reached</strong> (if the reported weights hold).' : '<strong>' + f1(r.remaining) + ' million</strong> to go toward ' + D.gatherTarget + ' million.');
+  });
+
+  /* ---------- Extra attempt calculator ---------- */
+  makeCalc('mobAttemptCalc', 'mob-attempt-calc-v1', {
+    picks: '<div class="sg-calc-sub">Extra attempts per day</div><div class="fish-picks" role="group" aria-label="Set extra attempts per day">' + [0, 3, 6].map(function(n) { return '<button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-mob-field="mobAtN" data-mob-pick="' + n + '">' + n + '</button>'; }).join('') + '</div>',
+    inputs: [
+      { id: 'mobAtN', key: 'n', label: 'Extra attempts per day', step: '1', def: '3' },
+      { id: 'mobAtDays', key: 'days', label: 'Days', step: '1', def: '6' },
+      { id: 'mobAtPts', key: 'pts', label: 'Average points per extra mission', step: '1', def: '300' }
+    ]
+  }, 'Gem cost uses the grouped prices above.', function(v, out) {
+    var n = Math.floor(v.n), days = Math.floor(v.days);
+    var c = MobMath.attemptCost(n, D.attemptTiers);
+    var gems = c.gems * days, missions = n * days, pts = missions * v.pts, chests = Math.floor(pts / D.chestEvery);
+    if (!n || !days) { out.className = 'sg-calc-out'; out.textContent = 'No extra attempts - no Gem cost. Your 9 free attempts a day still count.'; return; }
+    out.className = 'sg-calc-out ' + (n > 6 ? 'warn' : 'ok');
+    out.innerHTML = '<ul class="bp-out-list">' +
+      '<li>Gems per day: <strong>' + f(c.gems) + '</strong></li>' +
+      '<li>Gems for ' + days + ' day' + (days === 1 ? '' : 's') + ': <strong>' + f(gems) + '</strong></li>' +
+      '<li>Extra missions: <strong>' + f(missions) + '</strong> (' + f(pts) + ' points)</li>' +
+      '<li>Potential bonus chests: <strong>' + f(chests) + '</strong>' + (chests ? ' (' + f1(gems / chests) + ' Gems each)' : '') + '</li></ul>' +
+      (n > 6 ? '<div class="fish-warn" role="status">&#x26A0;&#xFE0F; Attempts past 6 cost 1,000 Gems each (verify in-game). Kingdom 1625 skips these - save the Gems for Hero Roulette on KvK prep Days 2-3.</div>' : '') +
+      '<div class="fish-note">Assumes every extra mission is a green one you finish and all points count toward bonus chests (chests start after your qualifying milestone). Chest Gems are random - treat them as an offset, not profit.</div>';
+  });
+})();
+</script>
+
+
 <!-- FISHING TOURNAMENT -->
 <section id="fishing" class="tab-panel">
   <div class="section-header">
@@ -11173,6 +11790,8 @@ COMBAT MECHANICS (verified by StratGameSloth - youtube.com/@StratGameSloth): Com
 WAR ACADEMY (LIVE in Kingdom 1625, a KvK-priority kingdom): Long-term progression system centered on Truegold Dust; Dust becomes the bottleneck rather than speedups or resources. CONFIRMED REAL RESEARCH TREE (verified from in-game screenshots + v2.kingshot.net database) - identical 10-node structure per troop type (Archer/Infantry/Cavalry), only names change: Tier 1 Truegold Battalion (5 levels, +Deployment Capacity). Tier 2 Health node - Truegold Bracers/Shields/Farriery (8 levels, +Health) and Lethality node - Truegold Bows/Blades/Charge (8 levels, +Lethality). Tier 3 Truegold Legionaries (12 levels, +Rally Capacity). Tier 4 Attack node - Truegold Arrows/Mauls/Lances (12 levels, +Attack) and Defense node - Truegold Vests/Plating/Platecraft (12 levels, +Defense). Tier 5 Truegold Archer/Infantry/Cavalry (1 level, unlocks T11 troop). Tier 6 post-unlock trio: ...Healing (10 levels, reduces healing COST), ...Aid (10 levels, reduces healing TIME), ...Training (10 levels, reduces training cost). Exact per-level Bread/Wood/Stone/Iron/Gold/Dust costs are not tracked in this guide since they scale by level - direct players to the War Academy Calculator on v2.kingshot.net for precise costs. The in-guide Priority Table now uses these real node names (not generic placeholders) with this guide's own S/A/B/C strategic ratings layered on top - clarify those ratings are strategy opinion, not official rankings, if asked. TRUEGOLD DUST EXCHANGE RATES (community-sourced, cross-checked across multiple data sites, not official Kingshot documentation): Gold to Dust = 5,000 Gold per 1 Dust, capped at 20 exchanges/day (max 20 Dust/day). Truegold to Dust = 10 Truegold per 13 Dust, capped at 200 exchanges/day (max 2,600 Dust/day, requires 2,000 Truegold). Truegold exchange is far more efficient and is the recommended daily habit; Gold exchange is generally not worth using early since a large Gold cost is required later to actually unlock each T11 troop node itself. Missing a full week of Truegold exchanges can cost up to 18,200 Dust. GETTING STARTED ADVICE (Academy is live, not pre-launch prep anymore): spend Dust and speedups deliberately following the Progression Roadmap rather than randomly; rush T11 prerequisites first (Battalion -> stat nodes -> Legionaries -> stat nodes -> unlock, minimum Dust); still reserve some Dust for KvK per Kingdom Rule #1; commit to one troop branch at a time rather than splitting across all three; previously-finished Academy Research Speed/Healing Speed/Training Speed/March Capacity now actively saves time on every node; keep the daily Gold/Truegold-to-Dust exchange cap in use now that research is consuming Dust. KVK RESOURCE CONSERVATION (Kingdom 1625 prioritizes KvK): don't drain Dust and speedups on War Academy research right before a KvK prep window opens - T11 promotion during KvK's "Increase Power" stage draws on the same resources. Recommended pattern: start T11 promotion Day 1-2 of that stage, let the timer run naturally instead of rushing with speedups, claim around Day 4 - this banks the power points within the window while saving 2-3 days' worth of speedups for research instead. PRIORITY FRAMEWORK (this guide's own strategic tiers layered onto the real nodes, not official rankings): S-tier = Battalion, Lethality node, Legionaries, Attack node, T11 unlock. A-tier = Health node, Defense node. B-tier = Healing, Aid. C-tier = Training (lowest combat impact). PROGRESSION ROADMAP: Phase 1 rush T11 via prerequisites only, minimum Dust spent. Phase 2 max primary troop in order Attack > HP > Defense > Lethality > Health. Phase 3 improve rally performance - best for Rally Leaders. Phase 4 repeat Phase 2 order on second troop. Phase 5 mop up remaining nodes. ROLE PRIORITIES: Rally Leader = Infantry > Archers > Cavalry. PvP = Primary troop > Secondary troop > Utility. F2P = One troop only > Save Dust > Expand later. Low Spender = Primary troop > Utility > Secondary troop. Whale = Rush T11 > Max primary troop > Expand remaining branches. COMMON MISTAKES: spending all speedups before unlock, splitting Dust evenly across troop types, unlocking T11 without planning for higher healing costs, ignoring daily Dust opportunities, rushing every branch instead of focusing one troop, draining Dust right before a KvK prep window. COMMUNITY CONSENSUS: save speedups and Gold ahead of time, focus one troop branch, Attack/HP are highest early value, Dust is the long-term bottleneck, plan research around KvK.
 
 STRATAGAMESLOTH: Dedicated Kingshot YouTube channel at youtube.com/@StratGameSloth. 100% Kingshot content, verified strategy. Source of our Combat Mechanics deep dive section. Community-verified as reliable. Calculators - Hero Shard Calculator (plan roulette for HoG), Troop Training Calculator (HoG train day planning), Building Calculator (upgrade costs/time), Forgehammer Calculator (gear mastery planning from Bear Hunt), Governor Gear Calculator, VIP Calculator, Truegold Simulator, Truegold Planner. Planning tools - War Academy interactive tech tree with research cost calculator, Event Calendar, Appointment Planner (ministry rotations for R4/R5), Transfer Planner, KvK Match Tracker (K#1625 data included), Kingdom Age Tracker (426+ kingdoms), Interactive Game Map, Message Templates. Databases - Buildings Database, Pets Database, War Academy Database, Hero Stat Comparison tool. Gift Codes - live list with auto-redeem at v2.kingshot.net/auto-redeem.
+
+ALLIANCE MOBILIZATION (new tab, Nov 2026, #alliance-mobilization; rules from the official Kingshot Help Center, point values and league rewards from KingShot Toolkit, vouchers from Kingshot Wiki, some mechanics community-reported - verify in-game): 6-day event every 2 weeks; TC 10 and 15 alliance members required; 9 free mission attempts a day; 4 exclusive missions a day (one 200%, three 120%); public missions on the shared alliance board are 100% and anyone can take them. Unused exclusive missions reportedly don't carry over; refresh cooldowns reportedly about 2 then 5 minutes, then locked until reset once all four are used. EXTRA ATTEMPTS (community-reported, Reddit): grouped prices - attempts 1-3 cost 50 Gems each (150), attempts 4-6 cost 200 each (600), so 6 extras = 750 Gems a day or 4,500 over 6 days (90 missions total with the 9 free); higher attempts cost 1,000 Gems (verify limits in-game). Kingdom 1625 Gem rule: buy 1-3 when you have green missions, think before 4-6, skip 1,000-Gem attempts (save Gems for Hero Roulette on KvK prep Days 2-3). Bonus chests every 200 points after the qualifying personal milestone; chest Gems are random - an offset, not profit. CUSTOM MISSION VOUCHERS: 2 free from alliance monument rewards (eligibility applies), more in paid packs; first eligible pick is 200% if the daily double-points mission is still available, later picks 120%; vouchers don't raise the exclusive limit; use on hard-to-roll green missions only. KINGDOM 1625 POLICY (KvK-first): Mobilization never overlaps KvK prep, so nothing spent here scores twice - refresh missions that want the KvK stockpile. GREEN (take every time): Terror rallies (join and auto-join), gathering, troop training from natural queues (no speedups), beast hunting with natural stamina, the daily 200% and three 120% exclusives. YELLOW (only if already planned): Gem spending missions, top-up missions for packs you were already buying, planned troop promotion, extra attempts 1-6. RED (refresh it): construction/research/general/Master skill speedups (KvK prep Days 1, 2, 5), training speedups (Day 4), Truegold/Tempered Truegold/Truegold Dust (Days 1, 2, 5), Forgehammers (Days 4, 5), Mythic Hero Shards (Days 2, 3), Governor Gear materials (Day 5), Governor Charm materials (Days 1, 3, 4), stamina items (reserve). Example: a 120-hour speedup mission pays 900 points at 200%, but those 7,200 minutes are worth 216,000 KvK prep points. MISSION POINTS (base / 120% / 200%): Terrors 5 = 200/240/400, 10 = 300/360/600; gather 30 million = 240/290/480; troop power 15,000 = 130/160/260, 30,000 = 210/260/420, 120,000 = 430/520/860; beasts 5 = 120/150/240, 10 = 160/200/320, 15 = 200/240/400, 20 = 240/290/480, 30 = 300/360/600; Gems spent 5,000 = 200/240/400, 10,000 = 280/340/560, 15,000 = 360/440/720, 30,000 = 460/560/920, 50,000 = 670/810/1,340; top-up 2,500 = 240/290/480, 7,500 = 400/480/800, 12,500 = 500/600/1,000, 25,000 = 750/900/1,500, 50,000 = 1,050/1,260/2,100; construction speedups 15h = 160 (320 at 200%), 30h = 220 (440), 60h = 300 (600), 120h = 450 (900); Truegold 50 = 290/350/580, 80 = 380/460/760, 100 = 420/510/840, 150 = 500/600/1,000; Forgehammers 10 = 300/360/600, 20 = 400/480/800, 35 = 550/660/1,100; Mythic Hero Shards (specific, General excluded) 10 = 200/240/400, 30 = 320/390/640, 68 = 490/590/980; Governor Gear score 3,000 = 250/300/500, 6,000 = 350/420/700, 8,900 = 430/520/860; Governor Charm score 600 = 200/240/400, 1,200 = 260/320/520, 2,500 = 340/410/680, 4,900 = 440/530/880. GREEN-ONLY DAILY PLAN (example, developed account, natural training only): 200% train 120,000 power 860; 120% 10 Terrors 360; 120% train 30,000 power 260; 120% gather 30M 290; 100% 10 Terrors 300 twice; 100% 10 Beasts 160; 100% gather 30M 240; 100% train 30,000 power 210 = 2,980 a day, 17,880 over 6 days (needs 180,000 troop power a day). TIPS: open Mobilization and accept the mission BEFORE collecting troops or sending marches; join Terror rallies instead of leading (other rally targets don't count); auto-join when offline; gathering great overnight, marches must return before the timer ends; community-reported gathering weights Bread 1x, Wood 1x, Stone 5x, Iron 20x (6M Bread + 6M Wood + 1.2M Stone + 0.3M Iron = 24M toward 30M) - check your counter; accept beast missions before finishing beast Intel missions. Anecdotal: refreshing for four 120,000 troop missions = 2,420 points a day but needs 480,000 power a day - only with natural queues. REWARDS: personal milestones, alliance monuments, personal and alliance ranking, bonus chests, league advancement; leagues Rookie, Junior, Senior, Elite, Legendary; first-place personal ranking rewards Rookie 5 Mythic General Hero Shards + 4,000 Gems, Junior 8 + 5,000, Senior 10 + 6,000, Elite 15 + 8,000, Legendary 20 + 10,000 (plus speedups). Final day: push only for a real reward (next monument, personal milestone, league promotion, avoiding relegation, a clearly better ranking reward) and never with the KvK stockpile. Master Wilson boosts Mobilization scoring - exact values unverified. Tab tools: Troop Power Mission Calculator, Weighted Gathering Calculator, Extra Attempts calculator, Daily Mobilization Checklist (all browser-only), five alliance chat posts.
 `;
 
 const SYSTEM_PROMPT = `You are the Kingdom 1625 Strategy AI for the mobile game Kingshot. Kingdom #1625 is home to multiple alliances that all play together.
@@ -11378,6 +11997,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-11-29', label: 'New Alliance Mobilization tab - KvK-first Use vs Save mission sorter, every mission\'s point values, a green-only daily plan, troop power, gathering, and extra-attempt calculators, a daily checklist, and five alliance chat posts.', link: '#alliance-mobilization' },
   { date: '2026-11-25', label: 'New Fishing Tournament tab - the fastest path to 10,000 points (the first Season Missions reward), Line-Hook-Sinker upgrade order, Retreat and retry, Power Cast, a Points Calculator, a Bait Planner, and six alliance chat posts to copy.', link: '#fishing' },
   { date: '2026-11-22', label: 'New Harvest Celebration tab (Nov 24-30) - free Feast Bags from Beasts and gathering, featured dishes first, a day-by-day KvK-first plan, and a Feast Points Estimator. Stay in your alliance!', link: '#harvest-celebration' },
   { date: '2026-11-22', label: 'New Champagne Fair tab - trade maxed-Hero surplus for Trading Vouchers, what to buy first, voucher banking, and a Voucher Calculator. Buy, don\'t burn: bank what you buy for KvK', link: '#champagne-fair' },
@@ -12715,6 +13335,7 @@ const TABS = [
   { id: 'all-out',        label: 'All Out',           group: 'Events', desc: 'Two-day PvP event - safe scoring and recovery after losses.' },
   { id: 'alliance-brawl', label: 'Alliance Brawl',    group: 'Events', desc: 'Six-stage alliance matchup - KvK-first: win through caravans, Intel, beasts, and Terrors, not the stockpile.', beacon: true },
   { id: 'alliance-champ', label: 'Alliance Champ',    group: 'Events', desc: 'Weekly six-alliance event across five rounds and three lanes.' },
+  { id: 'alliance-mobilization', label: 'Alliance Mobilization', group: 'Events', desc: 'Six-day mission event - KvK-first: use every boosted mission on rallies, gathering, natural training, and beasts, and refresh anything that wants the KvK stockpile. Includes three calculators.', beacon: true },
   { id: 'bear-hunt',      label: 'Bear Hunt',         group: 'Events', desc: 'A top free source of Forge Hammers - rally setup, joining rules, and troop ratios.' },
   { id: 'blizzard-brawl', label: 'Blizzard Brawl',    group: 'Events', desc: 'Solo 10-player free-for-all - objectives, crates, and airdrops beat kills.', beacon: true },
   { id: 'champagne-fair', label: 'Champagne Fair',    group: 'Events', desc: 'Two-day exchange event - turn maxed-Hero surplus into Trading Vouchers, buy Widgets first, bank the rest for KvK. Includes a Voucher Calculator.', beacon: true },
