@@ -3199,8 +3199,8 @@
     <a href="#alliance-brawl" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F4EF;</span>Alliance Brawl<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#alliance-champ"><span class="nav-icon">&#x1F3C6;</span>Alliance Champ</a>
     <a href="#alliance-mobilization" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F6A9;</span>Alliance Mobilization<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#bear-hunt"><span class="nav-icon">&#x1F43B;</span>Bear Hunt</a>
-    <a href="#blizzard-brawl"><span class="nav-icon">&#x2744;&#xFE0F;</span>Blizzard Brawl<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#bear-hunt" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F43B;</span>Bear Hunt<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#blizzard-brawl"><span class="nav-icon">&#x2744;&#xFE0F;</span>Blizzard Brawl</a>
     <a href="#champagne-fair" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F942;</span>Champagne Fair<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#er"><span class="nav-icon">&#x2728;</span>Eternity's Reach</a>
     <a href="#finders-fortune" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F50E;</span>Finder's Fortune<span class="nav-beacon" aria-hidden="true"></span></a>
@@ -3220,9 +3220,9 @@
     <a href="#transfer"><span class="nav-icon">&#x1F30D;</span>Kingdom Transfer</a>
     <a href="#kvk"><span class="nav-icon">&#x2694;</span>KvK</a>
     <a href="#master-academy"><span class="nav-icon">&#x1F393;</span>Master Academy</a>
-    <a href="#pets"><span class="nav-icon">&#x1F43E;</span>Pets</a>
+    <a href="#pets" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F43E;</span>Pets<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#truegold"><span class="nav-icon">&#x1F947;</span>True Gold</a>
-    <a href="#war-academy"><span class="nav-icon">&#x2694;&#xFE0F;</span>War Academy<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#war-academy"><span class="nav-icon">&#x2694;&#xFE0F;</span>War Academy</a>
 
     <div class="sidebar-divider">Resources</div>
     <a href="#resources"><span class="nav-icon">&#x1F4DA;</span>Community Links</a>
@@ -13336,8 +13336,8 @@ const TABS = [
   { id: 'alliance-brawl', label: 'Alliance Brawl',    group: 'Events', desc: 'Six-stage alliance matchup - KvK-first: win through caravans, Intel, beasts, and Terrors, not the stockpile.', beacon: true },
   { id: 'alliance-champ', label: 'Alliance Champ',    group: 'Events', desc: 'Weekly six-alliance event across five rounds and three lanes.' },
   { id: 'alliance-mobilization', label: 'Alliance Mobilization', group: 'Events', desc: 'Six-day mission event - KvK-first: use every boosted mission on rallies, gathering, natural training, and beasts, and refresh anything that wants the KvK stockpile. Includes three calculators.', beacon: true },
-  { id: 'bear-hunt',      label: 'Bear Hunt',         group: 'Events', desc: 'A top free source of Forge Hammers - rally setup, joining rules, and troop ratios.' },
-  { id: 'blizzard-brawl', label: 'Blizzard Brawl',    group: 'Events', desc: 'Solo 10-player free-for-all - objectives, crates, and airdrops beat kills.', beacon: true },
+  { id: 'bear-hunt',      label: 'Bear Hunt',         group: 'Events', desc: 'A top free source of Forge Hammers - rally setup, joining rules, and troop ratios.', beacon: true },
+  { id: 'blizzard-brawl', label: 'Blizzard Brawl',    group: 'Events', desc: 'Solo 10-player free-for-all - objectives, crates, and airdrops beat kills.' },
   { id: 'champagne-fair', label: 'Champagne Fair',    group: 'Events', desc: 'Two-day exchange event - turn maxed-Hero surplus into Trading Vouchers, buy Widgets first, bank the rest for KvK. Includes a Voucher Calculator.', beacon: true },
   { id: 'er',             label: "Eternity's Reach",  group: 'Events', desc: 'Stage-based solo event awarding Charm materials.' },
   { id: 'finders-fortune', label: "Finder's Fortune", group: 'Events', desc: '3-day hidden-object event - spend Bones, keep Focusbells, and team up in Finder\'s Fusion.', beacon: true },
@@ -13355,9 +13355,9 @@ const TABS = [
   { id: 'transfer',       label: 'Kingdom Transfer',  group: 'Strategy', desc: 'You are already in the best kingdom - plus how to recruit strong players (not bullies) to 1625.' },
   { id: 'kvk',            label: 'KvK',               group: 'Strategy', desc: 'Day-by-day prep plan, what to save for which day, minister sign-ups, and battle survival rules.' },
   { id: 'master-academy', label: 'Master Academy',    group: 'Strategy', desc: 'Masters, journeys, and which resources are KvK-sensitive.' },
-  { id: 'pets',           label: 'Pets',              group: 'Strategy', desc: 'Pet gallery, max levels, refinement colors and caps, K#1625 dates, and priorities by playstyle.' },
+  { id: 'pets',           label: 'Pets',              group: 'Strategy', desc: 'Pet gallery, max levels, refinement colors and caps, K#1625 dates, and priorities by playstyle.', beacon: true },
   { id: 'truegold',       label: 'True Gold',         group: 'Strategy', desc: 'TG1 through TG8 - costs, sources, the Crucible, and upgrade order.' },
-  { id: 'war-academy',    label: 'War Academy',       group: 'Strategy', desc: 'Truegold Dust research path to T11 troops, paced around KvK.', beacon: true },
+  { id: 'war-academy',    label: 'War Academy',       group: 'Strategy', desc: 'Truegold Dust research path to T11 troops, paced around KvK.' },
   { id: 'resources',      label: 'Community Links',   group: 'Resources', desc: 'Creators and sites we trust for Kingshot strategy.' },
   { id: 'gift-codes',     label: 'Gift Codes',        group: 'Resources', desc: 'How to redeem codes and where new ones appear.' },
   { id: 'tools',          label: 'Tools & Calculators', group: 'Resources', desc: 'Calculators, planners, and databases on v2.kingshot.net.' },
