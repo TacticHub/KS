@@ -3087,6 +3087,17 @@
   #alliance-mobilization .body-note.fish-dim { margin-bottom: 10px; }
   #mobChkList .sg-calc-sub { margin-top: 12px; }
   #mobChkList .sg-calc-sub:first-child { margin-top: 0; }
+  /* ── ICEFIRE SHOWDOWN LEAGUE ── */
+  #icefire-showdown .tg-table { min-width: 0; }
+  #icefire-showdown .body-note.fish-dim { margin-bottom: 10px; }
+  .ice-qual { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .ice-q { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; padding: 6px 4px; border-radius: 8px; border: 1px solid rgba(224,163,57,0.3); background: rgba(20,38,63,0.6); color: var(--text); font-family: 'Lato', sans-serif; cursor: pointer; }
+  .ice-q span { font-size: 0.7rem; color: var(--text-dim); }
+  .ice-q strong { font-size: 1rem; }
+  .ice-q-w { border-color: #4caf6a; background: rgba(76,175,106,0.18); }
+  .ice-q-l { border-color: #e05a4a; background: rgba(224,90,74,0.18); }
+  .ice-q-off { opacity: 0.4; }
+  .ice-q:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   /* ── FISHING TOURNAMENT ── */
   #fishing .tg-table { min-width: 0; }
   .fish-tagline { font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; color: var(--gold-pale); margin: -4px 0 14px; line-height: 1.5; }
@@ -3207,6 +3218,7 @@
     <a href="#fishing" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F41F;</span>Fishing Tournament<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#governor-duel" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F93A;</span>Governor Duel<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#harvest-celebration" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F383;</span>Harvest Celebration<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#icefire-showdown" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F525;</span>Icefire Showdown<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#moonlit"><span class="nav-icon">&#x1F319;</span>Moonlit Promise</a>
     <a href="#mystic-trial" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F52E;</span>Mystic Trial<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#strongest-governor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F451;</span>Strongest Governor<span class="nav-beacon" aria-hidden="true"></span></a>
@@ -4060,6 +4072,7 @@
     <li><strong>Cesares Fury:</strong> Score points each phase via building upgrades, research, troop training, and gear crafting. Queue your longest upgrades to complete <em>during</em> each fury phase - save speed-ups to double the value. <strong>Ministry:</strong> a Chief Minister slot (+15% construction, research, and training) right before you start long upgrades shortens them for free.</li>
     <li><strong>Alliance Brawl:</strong> Monthly six-stage matchup against another kingdom's alliance, alongside Merchant Empire. Win through caravans, Intel, beasts, and Terror rallies - not the KvK stockpile. See the <a href="#alliance-brawl">Alliance Brawl</a> tab.</li>
     <li><strong>Harvest Celebration:</strong> Nov 24-30, 2026 cooking event. Earn Feast Bags free from Beasts and gathering, cook featured dishes first, gift leftover ingredients, and stay in your alliance - the top 10 alliances host a festival on Dec 1. See the <a href="#harvest-celebration">Harvest Celebration</a> tab.</li>
+    <li><strong>Icefire Showdown League:</strong> Week-long 1v1 arena, first run Nov 30 - Dec 6, 2026. Sign up Mon-Tue (TC 30+) and set 3 squads - no troop loss, and every match earns Participation Points for your alliance and kingdom. Runs alongside KvK prep, so don't upgrade just to win a match. See the <a href="#icefire-showdown">Icefire Showdown</a> tab.</li>
     <li><strong>Champagne Fair:</strong> Two-day exchange event, roughly monthly (check the calendar). Trade surplus shards from maxed Heroes and spare skill books for Trading Vouchers, buy Widgets for Heroes you're building, and bank the rest - vouchers never expire. See the <a href="#champagne-fair">Champagne Fair</a> tab.</li>
     <li><strong>Mystic Trial:</strong> Permanent weekly PvE with six zones, each testing a different system. No troop losses - push stages with natural progress, claim each zone's Raid on its first open day, and buy TG Dust in the Trial Shop. See the <a href="#mystic-trial">Mystic Trial</a> tab.</li>
     <li><strong>Swordland Showdown:</strong> Alliance vs Alliance territorial event. Coordinate rally timing with R4/R5 leaders. Prioritize resource tiles near alliance territory. Discord communication is critical.</li>
@@ -9307,6 +9320,570 @@ var KVK_PREP = {
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
 
+<!-- ICEFIRE SHOWDOWN LEAGUE -->
+<section id="icefire-showdown" class="tab-panel">
+  <div class="section-header">
+    <span class="section-icon">&#x1F525;</span>
+    <h2>Icefire Showdown League</h2>
+  </div>
+  <p class="body-note fish-tagline">A week-long 1v1 arena that can't hurt a single soldier. Sign up, set your formation, and let every match add points for your alliance and Kingdom 1625 - without touching your KvK stockpile.</p>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Brand new event (first run Nov 30 - Dec 6, 2026). Rules and point values come straight from the <strong>in-game Rules page and event mail</strong>. Kingshot strategy hasn't been tested yet. Match times, Sigil sources, and squad-order tips come from <strong>Whiteout Survival's matching event</strong> (Icefire Warhymn League, live since April 2026) and are unverified for Kingshot - check in-game.</span></div>
+
+  <div class="sg-policy">
+    <div class="sg-policy-label">&#x1F6E1;&#xFE0F; Kingdom #1625 Policy - Fight With the Account You Have</div>
+    <div class="sg-policy-quote">Showdown is free. Upgrading for it isn't. This week runs alongside KvK prep.</div>
+    <ol>
+      <li><strong>It costs nothing to fight:</strong> joining can't kill or injure your real soldiers, and troops auto-fill from your training tier. Everyone at TC 30+ should sign up.</li>
+      <li><strong>Don't upgrade to win a match.</strong> Hero, gear, pet, and Governor upgrades all score on a KvK prep day. Spend them on that day, never early for Showdown.</li>
+      <li><strong>Same-day upgrades are a bonus:</strong> upgrade on the prep day that scores it, and your Showdown formation gets stronger for free.</li>
+      <li>See <a href="#home">Rule #1 - Save for KvK</a> on the Home tab and the <a href="#kvk">KvK</a> tab for the full prep plan.</li>
+    </ol>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="callout-label">&#x26A0; Do This First - Sign Up and Set Your Formation</span>
+    Sign-up runs <strong>Monday to Tuesday (UTC)</strong> - that's <strong>Sunday 6 PM to Tuesday 6 PM Central</strong> - and needs <strong>Town Center Lv. 30+</strong>. Set your battle formation right after signing up. Per the official rules, <strong>no formation means an automatic defeat</strong> when battles begin.
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <h3 id="ice-overview">Event Overview</h3>
+  <div class="card card-blue">
+    <p>You register on your own and deploy <strong>3 squads of Heroes and soldiers</strong>. The tournament runs through three phases - <strong>Qualifier, Elimination, and Pinnacle</strong> - and every match you play earns <strong>Participation Points</strong> for your alliance and kingdom totals. Alliances and kingdoms are ranked on those totals, and top Governors from the Elimination and Pinnacle Phases are ranked too, with an event-exclusive skin for the best.</p>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Rule</th><th>Details (official)</th></tr></thead>
+      <tbody id="iceRules"></tbody>
+    </table>
+  </div>
+
+  <!-- 2. WEEK PLAN -->
+  <h3 id="ice-week">This Week - Showdown and KvK Prep Side by Side</h3>
+  <p class="body-note fish-dim">Days are in UTC. A UTC day starts at <strong>6 PM Central the evening before</strong> (Monday UTC = Sunday 6 PM Central).</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Day (UTC)</th><th>Showdown</th><th>KvK prep</th></tr></thead>
+      <tbody id="iceWeek"></tbody>
+    </table>
+  </div>
+
+  <!-- 3. HOW A MATCH WORKS -->
+  <h3 id="ice-match">How a Match Works</h3>
+  <div class="tg-phase-grid">
+    <div class="tg-phase-card tg-early">
+      <div class="tg-phase-label">Wednesday</div>
+      <div class="tg-phase-title">Qualifier</div>
+      <div class="tg-phase-desc">Up to 12 matches inside your Zone. Three losses and you're out. Matchmaking pairs you with Governors on the same number of wins.</div>
+    </div>
+    <div class="tg-phase-card tg-mid">
+      <div class="tg-phase-label">Thursday</div>
+      <div class="tg-phase-title">Elimination</div>
+      <div class="tg-phase-desc">The top 64 Governors fight for 8 spots. Every match is best of three - first to win two rounds moves on.</div>
+    </div>
+    <div class="tg-phase-card tg-late">
+      <div class="tg-phase-label">Friday - Saturday</div>
+      <div class="tg-phase-title">Pinnacle</div>
+      <div class="tg-phase-desc">Quarterfinals and semifinals Friday, the final Saturday. All best of three. Formations lock in the final minute before each match.</div>
+    </div>
+  </div>
+  <div class="card card-blue">
+    <p>Inside a match, your 3 squads and your opponent's 3 squads fight <strong>one by one in deployment order</strong> - Squad 1 vs Squad 1, then 2 vs 2, then 3 vs 3. Each squad fights once, and the side with the <strong>most squad wins</strong> takes the match. Soldiers are auto-filled with the highest-level troops you can train.</p>
+  </div>
+
+  <!-- 4. WHY EVERYONE JOINS -->
+  <h3 id="ice-why">Why Everyone at TC 30+ Should Join</h3>
+  <div class="fish-two">
+    <div class="card card-gold">
+      <p><strong>&#x1F4AA; Losses still score.</strong> Every Qualifier match pays Participation Points win or lose. Even three straight losses add 6 points to your alliance and kingdom.</p>
+    </div>
+    <div class="card card-green">
+      <p><strong>&#x2696;&#xFE0F; Power doesn't change points.</strong> Per the rules, all Governors earn points on the same basis regardless of formation Power. A smaller account's matches count just as much.</p>
+    </div>
+    <div class="card card-blue">
+      <p><strong>&#x1F381; Rewards reach everyone.</strong> Alliance and kingdom ranking rewards go by mail to members at <strong>TC 20+</strong> who log in during the event - so every signed-up player lifts rewards for the whole kingdom.</p>
+    </div>
+    <div class="card card-purple">
+      <p><strong>&#x1F6E1;&#xFE0F; Zero risk.</strong> No troop losses, no healing, no resources. The only cost is a few minutes setting your squads.</p>
+    </div>
+  </div>
+
+  <!-- 5. SQUAD SETUP -->
+  <h3 id="ice-squads">Setting Your Three Squads</h3>
+  <ul class="tips">
+    <li><strong>Set it, then check it:</strong> confirm your formation, then reopen it to make sure it saved. No formation = automatic defeat.</li>
+    <li><strong>Use what you own today:</strong> your current Heroes, gear, and troop tier. Nothing to train - soldiers fill themselves.</li>
+    <li><strong>Order matters:</strong> squads fight in deployment order against the enemy squad in the same slot. There's no proven best order yet - see the two schools of thought below, read your battle reports, and adjust before the next phase.</li>
+    <li><strong>Watch the lock:</strong> formations can't change in the final minute before each match. Make changes early.</li>
+    <li><strong>Governor Duel players:</strong> the setup looks like the same 3-squad format. The <a href="#governor-duel">Governor Duel</a> tab's squad building and gear rotation tips may carry over - unverified for Icefire; check your squad power after saving.</li>
+  </ul>
+
+  <!-- 6. DON'T UPGRADE FOR SHOWDOWN -->
+  <h3 id="ice-kvk">Don't Upgrade for Showdown - Upgrade on Its Prep Day</h3>
+  <p class="body-note">Anything that makes your formation stronger also scores KvK prep points - but only on its day. Use it on that day and you get both.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Upgrade</th><th>KvK prep day(s)</th><th>Showdown phase that day</th></tr></thead>
+      <tbody id="iceUpgrades"></tbody>
+    </table>
+  </div>
+  <div class="callout callout-info">
+    <span class="callout-label">&#x2139; Training is already handled</span>
+    Squads fill with the highest-level troops you <strong>can train</strong>, not troops you own - so there's no reason to train extra for Showdown. Troop training and training speedups stay saved for <strong>KvK prep Day 4</strong>.
+  </div>
+
+  <aside class="omen-tip-card omen-tip-card--feline" aria-label="The Feline Flame is guarding the stockpile" role="button" tabindex="0" data-pose="assets/characters/feline-flame/feline-warning.webp" data-react="assets/characters/feline-flame/feline-cheering.webp" title="Tap The Feline Flame">
+    <div><strong>The Feline Flame says: no midnight upgrades</strong><p>Lost a Qualifier match on Wednesday? Don't open Widgets to win the next one. Widgets score on Days 4 and 5 - use them then, and your Pinnacle squads get them anyway.</p></div>
+    <img src="assets/characters/feline-flame/feline-warning.webp" alt="The Feline Flame, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <!-- 6b. LESSONS FROM WHITEOUT SURVIVAL -->
+  <h3 id="ice-wos">Lessons From Whiteout Survival</h3>
+  <p class="body-note fish-dim">Whiteout Survival (same studio) has run this event as the <strong>Icefire Warhymn League</strong> since April 2026, with the same phases, 3 squads, no troop loss, best-of-three bracket, 1-minute lock, and 2x-or-refund predictions. One difference: their Qualifier has 10 matches, Kingshot's has 12. Treat everything below as <strong>likely, not confirmed</strong> for Kingshot.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Whiteout Survival match times</th><th>UTC</th><th>Central</th></tr></thead>
+      <tbody id="iceWosTimes"></tbody>
+    </table>
+  </div>
+  <div class="wa-placeholder-note"><span>Kingshot's match times aren't in the rules - if they follow Whiteout Survival, the Qualifier runs Wednesday 6 AM - 3 PM Central. Check the event screen.</span></div>
+  <div class="fish-two">
+    <div class="card card-green">
+      <p><strong>&#x2705; What counts in battle (WoS)</strong></p>
+      <ul class="fish-list">
+        <li>Permanent systems: Heroes (levels, stars, skills, gear, exclusive gear), pets, Governor-style gear and charms, research, and other always-on stats.</li>
+        <li>Stat increases still apply after the Qualifier lineup locks - so an upgrade done earlier that day helps.</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <p><strong>&#x274C; What doesn't count (WoS)</strong></p>
+      <ul class="fish-list">
+        <li>City war buffs, positions, president skills, and attack/defense buffs that only apply to city fights.</li>
+        <li><strong>Don't buy war buffs or chase a ministry slot for Showdown</strong> - they likely do nothing here.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout callout-tip">
+    <span class="callout-label">&#x1F4A1; Wednesday KvK tip</span>
+    Qualifier day is KvK prep <strong>Day 3 (Pets and Heroes)</strong>. Do your planned Day 3 pet and Hero upgrades <strong>early on Wednesday UTC</strong> (Tuesday evening Central) - they score for KvK, and if Whiteout Survival's rules hold, they strengthen your squads for the Qualifier too.
+  </div>
+  <div class="wa-role-grid">
+    <div class="wa-role-card">
+      <div class="wa-role-title">&#x2696;&#xFE0F; School 1 - Spread your strength</div>
+      <div class="pet-desc">Build three competitive squads instead of one monster and two weak ones. You need two of three squad wins, so protect your second-best squad. Most Whiteout Survival guides lean this way.</div>
+    </div>
+    <div class="wa-role-card">
+      <div class="wa-role-title">&#x1F40E; School 2 - Tian Ji's horse race</div>
+      <div class="pet-desc">If you can see your opponent's lineup before the lock, put your weakest squad against their strongest and let your two best squads take the other slots. Only works when you know their order - best saved for the bracket.</div>
+    </div>
+  </div>
+
+  <!-- 7. POINTS -->
+  <h3 id="ice-points">Participation Points</h3>
+  <p class="body-note fish-dim">Later stages pay more, and wins pay more than losses. Points go to the alliance and kingdom you're in <strong>when you earn them</strong>.</p>
+  <div class="fish-two">
+    <div>
+      <div class="tg-table-wrap">
+        <table class="tg-table">
+          <thead><tr><th>Qualifier</th><th>Victory</th><th>Defeat</th></tr></thead>
+          <tbody id="iceQualPts"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="tg-table-wrap">
+        <table class="tg-table">
+          <thead><tr><th>Bracket</th><th>Victory</th><th>Defeat</th></tr></thead>
+          <tbody id="iceBracketPts"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="ice-calc">Participation Points Calculator</h3>
+  <div class="sg-calc" id="iceCalc">
+    <p class="body-note fish-dim">Tap each Qualifier match to mark it a win or a loss, then pick how far you got in the bracket. Matches after your third loss don't count. Saved in this browser only.</p>
+    <div class="sg-calc-sub">Quick examples</div>
+    <div class="fish-picks" role="group" aria-label="Load an example">
+      <button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-ice-preset="lose3">Lose first 3</button>
+      <button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-ice-preset="win12">Win all 12</button>
+      <button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-ice-preset="champ">Champion</button>
+    </div>
+    <div class="sg-calc-sub">Qualifier matches (tap to cycle: not played, win, loss)</div>
+    <div class="ice-qual" id="iceQualBtns" role="group" aria-label="Qualifier match results"></div>
+    <div class="sg-calc-sub">Bracket result</div>
+    <div class="sg-calc-grid">
+      <label for="iceStage">How far did you get? <select id="iceStage"></select></label>
+    </div>
+    <div class="sg-calc-out" id="iceCalcOut" aria-live="polite"></div>
+    <div class="mt-btn-row"><button type="button" class="mt-btn mt-btn-ghost" id="iceCalcReset">Reset</button></div>
+  </div>
+  <div class="wa-placeholder-note"><span>Point values from the in-game Rules page (Nov 2026). Your Qualifier record doesn't decide the top 64 on its own - the final ranking rule is shown in-game. The Pinnacle final pays 2,000 for a defeat, the same as a semifinal defeat - that's how the Rules page lists it.</span></div>
+
+  <!-- 8. WAGERS -->
+  <h3 id="ice-wagers">Wagers - Free Sigils, Every Match</h3>
+  <div class="card card-gold">
+    <p>During the Elimination and Pinnacle Phases you can wager <strong>Showdown Sigils</strong> on matches. A correct prediction returns <strong>twice</strong> what you wagered; a wrong one is <strong>fully refunded</strong>. Betting can't lose you a single Sigil. The rules also say Sigils are <strong>not recycled when the event ends</strong> - they stay with you.</p>
+  </div>
+  <ul class="tips">
+    <li><strong>Bet on every match you can:</strong> a wrong guess is refunded, so every bet is free upside.</li>
+    <li><strong>Bet again after refunds:</strong> refunded Sigils can go onto the next match.</li>
+    <li><strong>Keep your winnings:</strong> because Sigils carry over, there's no need to dump them before the event ends.</li>
+    <li><strong>Whiteout Survival's version</strong> caps bets at up to 200 per entry and 5 entries per matchup, closes betting when the match starts, and sells items in a League Shop. Kingshot's limits and shop are unverified - check in-game.</li>
+  </ul>
+
+  <!-- 9. REWARDS AND TRANSFERS -->
+  <h3 id="ice-rewards">Rewards and Staying Put</h3>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Reward</th><th>How it's earned</th></tr></thead>
+      <tbody id="iceRewards"></tbody>
+    </table>
+  </div>
+  <div class="callout callout-warn">
+    <span class="callout-label">&#x1F3E0; Stay in your alliance this week</span>
+    If you change alliances or migrate mid-event, the points you already earned <strong>stay with your old alliance or kingdom</strong>. Only later matches count for the new one - and ranking rewards go by the alliance and kingdom you're in when the event ends.
+  </div>
+
+  <!-- 10. CHECKLIST -->
+  <h3 id="ice-checklist">Showdown Checklist</h3>
+  <div class="sg-calc" id="iceChk">
+    <p class="body-note fish-dim">Tick items as you go. Progress saves automatically in this browser only.</p>
+    <div id="iceChkList"></div>
+    <div class="fish-chk-progress" id="iceChkProgress" aria-live="polite"></div>
+    <div class="mt-btn-row">
+      <button type="button" class="mt-btn mt-btn-ghost" id="iceChkReset">Clear checklist</button>
+    </div>
+  </div>
+
+  <aside class="omen-tip-card omen-tip-card--omen" aria-label="Omen's reminder" role="button" tabindex="0" data-pose="assets/characters/omen/omen-holding-sign.webp" data-react="assets/characters/omen/omen-thumbs-up.webp" title="Tap Omen">
+    <div><strong>Omen says: sign up, then forget about it</strong><p>Two minutes on Monday is all this takes. Sign up, set three squads, check they saved - then put your focus back on KvK prep. Your matches score points even while you sleep.</p></div>
+    <img src="assets/characters/omen/omen-holding-sign.webp" alt="Omen, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <!-- 11. MISTAKES -->
+  <h3 class="omen-mistake-h3"><img class="omen-mistake-face" src="assets/characters/omen/omen-facepalm.webp" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><span>Common Mistakes</span></h3>
+  <div class="tg-mistake-grid" id="iceMistakes"></div>
+
+  <!-- 12. ALLIANCE MESSAGES -->
+  <h3 id="ice-share">Alliance Share Messages</h3>
+  <p class="body-note fish-dim">Five short posts for alliance chat. Tap Copy on one, or copy all five at once.</p>
+  <div id="iceMsgs"></div>
+  <div class="mt-btn-row">
+    <button type="button" class="mt-btn" id="iceMsgAll">Copy all 5</button>
+  </div>
+
+  <div class="card card-gold" style="margin-top:18px;">
+    <p><strong>Bottom line:</strong> sign up, set your squads, and let every match add points for your alliance and Kingdom 1625. Bet on every match, stay in your alliance, and never spend a KvK upgrade early just to win a Showdown match.</p>
+  </div>
+
+  <!-- 13. EVIDENCE -->
+  <h3 id="ice-sources">Research Sources and Evidence</h3>
+  <div class="wa-consensus-grid">
+    <div class="wa-consensus-card wa-confirmed">
+      <div class="wa-consensus-title">&#x2705; Confirmed (Official Rules)</div>
+      <ul>
+        <li>Event period Nov 30 - Dec 6, 2026 (UTC); sign-up Mon-Tue at TC 30+.</li>
+        <li>No soldiers killed or injured; troops auto-fill from your highest trainable level.</li>
+        <li>No formation = automatic defeat; formations lock in the final minute before each match.</li>
+        <li>3 squads fight in deployment order; most squad wins takes the match.</li>
+        <li>Qualifier: up to 12 matches, out after 3 losses. Elimination: top 64 to top 8. Pinnacle: Fri-Sat. All bracket matches best of three.</li>
+        <li>Participation Points table, same basis regardless of Power; points stay with the alliance or kingdom where they were earned.</li>
+        <li>Wagers return 2x when right, full refund when wrong; Sigils aren't recycled.</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-anecdotal">
+      <div class="wa-consensus-title">&#x1F4AC; Kingdom 1625 Reasoning</div>
+      <ul>
+        <li>KvK prep runs the same week (Days 1-5 = Mon-Fri UTC), so upgrades wait for their scoring day.</li>
+        <li>The Governor Duel 3-squad tips (gear rotation, troop ratios) may apply here - not yet tested in Icefire.</li>
+        <li>Whiteout Survival's matching event: match times, what counts in battle, prediction limits, League Shop, and the "spread your strength" advice.</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-disputed">
+      <div class="wa-consensus-title">&#x2753; Unknown Until Players Test It</div>
+      <p><strong>Spread strength or Tian Ji?</strong> Whiteout Survival guides disagree - most say keep three competitive squads, some say sacrifice one against the enemy's best.</p>
+      <p style="margin-top:8px;"><strong>When do matches run?</strong> The Kingshot rules give days, not times. Whiteout Survival's times are listed above as a guide.</p>
+      <p style="margin-top:8px;"><strong>Where do Showdown Sigils come from?</strong> Not in the Kingshot rules. In Whiteout Survival: missions, battle mail, win-count chests, and ranking rewards.</p>
+    </div>
+  </div>
+
+  <h3>Sources</h3>
+  <ul class="tips fish-sources">
+    <li><strong>Official:</strong> Kingshot in-game Icefire Showdown League Rules page (story, how to play, procedures 1-9, Participation Points table)</li>
+    <li><strong>Official:</strong> Kingshot Team event mail - Icefire Showdown League (event period, squads, rewards, lineup reminder)</li>
+    <li><strong>Whiteout Survival:</strong> whiteoutsurvival.wiki - Icefire Warhymn League (schedule, predictions, League Shop, rewards)</li>
+    <li><strong>Whiteout Survival:</strong> Heaven Guardian - Icefire Warhymn League Guide (match times, buffs that count, lineup tips, common mistakes)</li>
+    <li><strong>Whiteout Survival:</strong> Mone - Icefire Warhymn League guide (Tian Ji squad order)</li>
+  </ul>
+  <div class="wa-placeholder-note"><span>Screenshots from Rob's game client (Nov 29, 2026). This is the event's first run, so expect updates once Kingdom 1625 has played it.</span></div>
+</section>
+
+<div class="divider">&#x2756; &#x2756; &#x2756;</div>
+
+<script>
+// ── ICEFIRE SHOWDOWN LEAGUE ──
+// ICE_DATA holds every event value for the Icefire Showdown League tab. Edit numbers HERE only.
+// KvK prep day names and scoring days come from KVK_PREP (single source - see the Backpack script).
+const ICE_DATA = {
+  rules: [
+    ['Event period', 'Nov 30 - Dec 6, 2026 (UTC)'],
+    ['Sign-up', 'Monday - Tuesday, Town Center Lv. 30+'],
+    ['Formation', 'Set it after signing up - none means automatic defeat'],
+    ['Squads', '3 squads of Heroes and soldiers, fighting one by one in deployment order'],
+    ['Soldiers', 'Auto-filled with your highest trainable level; no soldiers killed or injured'],
+    ['Qualifier', 'Wednesday - up to 12 matches in your Zone, out after 3 losses'],
+    ['Elimination', 'Thursday - top 64 fight for the top 8, best of three'],
+    ['Pinnacle', 'Quarterfinals and semifinals Friday, final Saturday, best of three'],
+    ['Formation lock', 'No changes in the final minute before each match'],
+    ['Ranking rewards', 'By mail to alliance and kingdom members at TC 20+ who log in during the event']
+  ],
+  // Showdown phase for each UTC weekday. prep = KVK_PREP day number (null = no prep that day).
+  week: [
+    { day: 'Mon Nov 30', show: 'Sign-up', prep: 1 },
+    { day: 'Tue Dec 1', show: 'Sign-up (last day)', prep: 2 },
+    { day: 'Wed Dec 2', show: 'Qualifier', prep: 3 },
+    { day: 'Thu Dec 3', show: 'Elimination (top 64)', prep: 4 },
+    { day: 'Fri Dec 4', show: 'Quarterfinals and semifinals', prep: 5 },
+    { day: 'Sat Dec 5', show: 'Final', prep: null },
+    { day: 'Sun Dec 6', show: 'Event ends 23:59 UTC', prep: null }
+  ],
+  // Formation upgrades and the KVK_PREP.scores key that says which prep days score them.
+  upgrades: [
+    { item: 'Hero Shards (Hero stars)', key: 'heroShards' },
+    { item: 'Hero Roulette', key: 'roulette' },
+    { item: 'Master Emblems', key: 'masterEmblems' },
+    { item: 'Pet advancement and Taming Marks', key: 'advTaming' },
+    { item: 'Governor Charms', key: 'charms' },
+    { item: 'Exclusive Gear Widgets', key: 'widgets' },
+    { item: 'Hero Gear Forgehammers and Mithril', key: 'forgehammers' },
+    { item: 'Governor Gear', key: 'govGear' },
+    { item: 'Troop training and training speedups', key: 'troops' }
+  ],
+  // Whiteout Survival's Icefire Warhymn League schedule (UTC hour). Unverified for Kingshot.
+  wosTimes: [
+    ['Qualifier (10 rounds there)', 'Wed 12:00-21:00', 'Wed 6 AM - 3 PM'],
+    ['Elimination round 1 (top 64)', 'Thu 10:00', 'Thu 4 AM'],
+    ['Elimination round 2 (top 32)', 'Thu 16:00', 'Thu 10 AM'],
+    ['Elimination round 3 (top 16)', 'Thu 22:00', 'Thu 4 PM'],
+    ['Pinnacle round 1 (top 8)', 'Fri 11:00', 'Fri 5 AM'],
+    ['Pinnacle round 2 (top 4)', 'Fri 23:00', 'Fri 5 PM'],
+    ['Final', 'Sat 11:00', 'Sat 5 AM']
+  ],
+  // [victory, defeat] per match
+  qualifier: [[10, 2], [10, 2], [10, 2], [15, 4], [15, 4], [15, 4], [20, 6], [20, 6], [20, 6], [30, 10], [30, 10], [30, 10]],
+  bracket: [
+    { label: 'Elimination match 1 (top 64)', pts: [600, 400] },
+    { label: 'Elimination match 2 (top 32)', pts: [900, 600] },
+    { label: 'Elimination match 3 (top 16)', pts: [1200, 800] },
+    { label: 'Pinnacle match 1 (quarterfinal)', pts: [1800, 1200] },
+    { label: 'Pinnacle match 2 (semifinal)', pts: [3000, 2000] },
+    { label: 'Pinnacle match 3 (final)', pts: [5000, 2000] }
+  ],
+  // stage = bracket matches won before the result; lost = whether the run ended with a defeat
+  stages: [
+    { label: 'Did not reach the top 64', wins: 0, lost: false, none: true },
+    { label: 'Lost Elimination match 1', wins: 0, lost: true },
+    { label: 'Lost Elimination match 2', wins: 1, lost: true },
+    { label: 'Lost Elimination match 3', wins: 2, lost: true },
+    { label: 'Lost the quarterfinal', wins: 3, lost: true },
+    { label: 'Lost the semifinal', wins: 4, lost: true },
+    { label: 'Runner-up (lost the final)', wins: 5, lost: true },
+    { label: 'Champion', wins: 6, lost: false }
+  ],
+  rewards: [
+    ['Alliance ranking rewards', 'Your alliance\'s total Participation Points - mailed to members at TC 20+ who log in during the event'],
+    ['Kingdom ranking rewards', 'Kingdom 1625\'s total Participation Points - mailed to members at TC 20+ who log in during the event'],
+    ['Governor ranking', 'Your results in the Elimination and Pinnacle Phases'],
+    ['Event-exclusive skin', 'Top-ranking Governors (the Rewards Preview shows a 30-day item and two others - check the icons in-game)'],
+    ['Wager winnings', 'Correct predictions return twice the Sigils wagered; Sigils aren\'t recycled when the event ends']
+  ],
+  checklist: [
+    { group: 'Monday - Tuesday', items: ['Signed up (TC 30+)', 'Set all 3 squads', 'Reopened the formation to make sure it saved'] },
+    { group: 'During the week', items: ['Did my upgrades only on their KvK prep day', 'Checked Qualifier battle reports and adjusted squad order', 'Made formation changes well before the next match'] },
+    { group: 'Thursday - Saturday', items: ['Placed a wager on every match I could', 'Re-bet refunded Sigils', 'Stayed in my alliance all week'] }
+  ],
+  mistakes: [
+    ['Signing up without a formation', 'No formation means an automatic defeat when battles begin.'],
+    ['Skipping because you\'re weak', 'Losses still earn points, and Power doesn\'t change the points table.'],
+    ['Upgrading to win a match', 'Hero, gear, and pet upgrades score on a KvK prep day - use them then.'],
+    ['Training troops for Showdown', 'Squads auto-fill from your trainable tier. Save training for prep Day 4.'],
+    ['Changing squads at the last second', 'Formations lock in the final minute before each match.'],
+    ['Skipping wagers', 'Wrong bets are refunded - every bet is free upside.'],
+    ['Buying war buffs for Showdown', 'In Whiteout Survival\'s version, city war buffs and positions don\'t count in battle.'],
+    ['Switching alliances mid-event', 'Points already earned stay with your old alliance.'],
+    ['Forgetting the time zone', 'Days are UTC - each one starts at 6 PM Central the evening before.']
+  ],
+  messages: [
+    '🔥 ICEFIRE SHOWDOWN (1/5)\nNew event this week! Sign up Mon-Tue UTC (Sun 6 PM - Tue 6 PM Central), TC 30+. Set your 3 squads right after - no formation = automatic defeat. It can\'t kill or injure your troops.',
+    '🔥 ICEFIRE SHOWDOWN (2/5)\nEVERYONE at TC 30+ please join. Every match earns Participation Points for our alliance and Kingdom 1625 - even losses. Power doesn\'t change the points. TC 20+ who log in get the ranking rewards.',
+    '🔥 ICEFIRE SHOWDOWN (3/5)\nKvK prep is running at the same time. Do NOT upgrade Heroes, gear, or pets to win a Showdown match. Upgrade only on the prep day that scores it - your squads get stronger anyway.',
+    '🔥 ICEFIRE SHOWDOWN (4/5)\nWagers (Thu-Sat) are risk-free: a correct pick pays 2x, a wrong pick is fully refunded. Bet on every match you can, and keep your winnings - Sigils carry over.',
+    '🔥 ICEFIRE SHOWDOWN (5/5)\nStay in the alliance this week - points you earn stay with the alliance you were in when you earned them. Full guide: tactichub.github.io/KS/#icefire-showdown'
+  ]
+};
+
+const IceMath = {
+  // q: array of 'W' / 'L' / '' for 12 matches; stops after the 3rd loss. Returns { pts, wins, losses, out, counted }
+  qualifier: function(q, table) {
+    var pts = 0, w = 0, l = 0, counted = [];
+    for (var i = 0; i < table.length; i++) {
+      var r = q[i] || '';
+      if (l >= 3) { counted.push(false); continue; }
+      if (r === 'W') { pts += table[i][0]; w++; counted.push(true); }
+      else if (r === 'L') { pts += table[i][1]; l++; counted.push(true); }
+      else counted.push(false);
+    }
+    return { pts: pts, wins: w, losses: l, out: l >= 3, counted: counted };
+  },
+  bracket: function(stage, table) {
+    if (stage.none) return 0;
+    var pts = 0;
+    for (var i = 0; i < stage.wins; i++) pts += table[i].pts[0];
+    if (stage.lost) pts += table[stage.wins].pts[1];
+    return pts;
+  }
+};
+
+(function() {
+  'use strict';
+  if (!document.getElementById('icefire-showdown')) return;
+  var D = ICE_DATA;
+  var KP = (typeof KVK_PREP !== 'undefined') ? KVK_PREP : { days: [], scores: {} };
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function f(n) { return Math.round(n).toLocaleString(); }
+  function store(key, val) {
+    try {
+      if (val === undefined) { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+      if (val === null) { localStorage.removeItem(key); return null; }
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) { return null; }
+    return null;
+  }
+  function toast(msg) {
+    var t = el('giftToast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2000);
+  }
+  function copy(text, msg) {
+    var done = function() { toast(msg || 'Copied!'); };
+    var fallback = function() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+  function bar(pct, label) { pct = Math.max(0, Math.min(100, pct)); return '<div class="fish-bar" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct + '%"></span></div>'; }
+  function prepName(n) { for (var i = 0; i < KP.days.length; i++) if (KP.days[i].n === n) return KP.days[i].name; return ''; }
+  // Showdown phase on a given prep day number
+  function phaseOn(n) { for (var i = 0; i < D.week.length; i++) if (D.week[i].prep === n) return D.week[i].show; return ''; }
+
+  /* ---------- Static tables ---------- */
+  el('iceRules').innerHTML = D.rules.map(function(r) { return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+  el('iceWeek').innerHTML = D.week.map(function(w) {
+    var p = w.prep ? 'Day ' + w.prep + ' - ' + esc(prepName(w.prep)) : '<span class="fish-dim">After prep</span>';
+    return '<tr><td><strong>' + esc(w.day) + '</strong></td><td>' + esc(w.show) + '</td><td>' + p + '</td></tr>';
+  }).join('');
+  el('iceUpgrades').innerHTML = D.upgrades.map(function(u) {
+    var days = (KP.scores && KP.scores[u.key]) || [];
+    return '<tr><td>' + esc(u.item) + '</td><td>' + (days.length ? 'Day' + (days.length > 1 ? 's ' : ' ') + days.join(', ') : 'Check the KvK tab') + '</td><td>' + days.map(function(n) { return esc(phaseOn(n)); }).join(' / ') + '</td></tr>';
+  }).join('');
+  el('iceQualPts').innerHTML = D.qualifier.map(function(r, i) { return '<tr><td>Match ' + (i + 1) + '</td><td>+' + f(r[0]) + '</td><td>+' + f(r[1]) + '</td></tr>'; }).join('');
+  el('iceBracketPts').innerHTML = D.bracket.map(function(b) { return '<tr><td>' + esc(b.label) + '</td><td>+' + f(b.pts[0]) + '</td><td>+' + f(b.pts[1]) + '</td></tr>'; }).join('');
+  el('iceWosTimes').innerHTML = D.wosTimes.map(function(r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('');
+  el('iceRewards').innerHTML = D.rewards.map(function(r) { return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+  el('iceMistakes').innerHTML = D.mistakes.map(function(m) { return '<div class="tg-mistake-card"><div class="tg-mistake-title">' + esc(m[0]) + '</div><div class="tg-mistake-desc">' + esc(m[1]) + '</div></div>'; }).join('');
+
+  /* ---------- Alliance messages ---------- */
+  el('iceMsgs').innerHTML = D.messages.map(function(m, i) {
+    return '<div class="fish-msg"><pre>' + esc(m) + '</pre><button type="button" class="mt-btn mt-btn-sm" data-ice-msg="' + i + '" aria-label="Copy message ' + (i + 1) + ' of ' + D.messages.length + '">Copy</button></div>';
+  }).join('');
+  el('iceMsgs').addEventListener('click', function(e) {
+    var b = e.target.closest('[data-ice-msg]'); if (!b) return;
+    var i = Number(b.getAttribute('data-ice-msg'));
+    copy(D.messages[i], 'Message ' + (i + 1) + ' copied!');
+  });
+  el('iceMsgAll').addEventListener('click', function() { copy(D.messages.join('\n\n'), 'All ' + D.messages.length + ' messages copied!'); });
+
+  /* ---------- Checklist (auto-saved) ---------- */
+  var CHK_KEY = 'ice-checklist-v1';
+  var chkSaved = store(CHK_KEY) || {};
+  var total = 0;
+  el('iceChkList').innerHTML = D.checklist.map(function(g, gi) {
+    return '<div class="sg-calc-sub">' + esc(g.group) + '</div><ul class="bp-check">' + g.items.map(function(t, ii) {
+      var id = 'iceChk_' + gi + '_' + ii; total++;
+      return '<li><label><input type="checkbox" id="' + id + '"' + (chkSaved[id] ? ' checked' : '') + '><span>' + esc(t) + '</span></label></li>';
+    }).join('') + '</ul>';
+  }).join('');
+  function chkUpdate() {
+    var boxes = el('iceChkList').querySelectorAll('input'), done = 0, data = {};
+    boxes.forEach(function(b) { if (b.checked) { done++; data[b.id] = 1; } });
+    store(CHK_KEY, data);
+    el('iceChkProgress').innerHTML = bar(total ? done / total * 100 : 0, 'Checklist progress') + '<div class="fish-dim">' + done + ' of ' + total + ' done</div>';
+  }
+  el('iceChkList').addEventListener('change', chkUpdate);
+  el('iceChkReset').addEventListener('click', function() { el('iceChkList').querySelectorAll('input').forEach(function(b) { b.checked = false; }); chkUpdate(); toast('Checklist cleared'); });
+  chkUpdate();
+
+  /* ---------- Participation Points calculator ---------- */
+  var CALC_KEY = 'ice-points-v1';
+  var NEXT = { '': 'W', 'W': 'L', 'L': '' };
+  var LABEL = { '': 'Not played', 'W': 'Win', 'L': 'Loss' };
+  var state = store(CALC_KEY) || {};
+  var q = Array.isArray(state.q) && state.q.length === 12 ? state.q : ['', '', '', '', '', '', '', '', '', '', '', ''];
+  var stageSel = el('iceStage');
+  stageSel.innerHTML = D.stages.map(function(s, i) { return '<option value="' + i + '">' + esc(s.label) + '</option>'; }).join('');
+  stageSel.value = String(state.stage >= 0 && state.stage < D.stages.length ? state.stage : 0);
+  var MAX = IceMath.qualifier(['W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W'], D.qualifier).pts + IceMath.bracket(D.stages[D.stages.length - 1], D.bracket);
+
+  function render() {
+    var r = IceMath.qualifier(q, D.qualifier);
+    el('iceQualBtns').innerHTML = q.map(function(v, i) {
+      var cls = 'ice-q ' + (v === 'W' ? 'ice-q-w' : v === 'L' ? 'ice-q-l' : '') + (!r.counted[i] && v ? ' ice-q-off' : '');
+      return '<button type="button" class="' + cls + '" data-ice-q="' + i + '" aria-label="Match ' + (i + 1) + ': ' + LABEL[v] + (!r.counted[i] && v ? ' (after elimination, not counted)' : '') + '"><span>M' + (i + 1) + '</span><strong>' + (v === 'W' ? 'W' : v === 'L' ? 'L' : '-') + '</strong></button>';
+    }).join('');
+    var stage = D.stages[Number(stageSel.value)] || D.stages[0];
+    var b = IceMath.bracket(stage, D.bracket);
+    var totalPts = r.pts + b;
+    store(CALC_KEY, { q: q, stage: Number(stageSel.value) });
+    var out = el('iceCalcOut');
+    out.className = 'sg-calc-out ' + (totalPts > 0 ? 'ok' : '');
+    out.innerHTML = bar(MAX ? totalPts / MAX * 100 : 0, 'Points compared with the champion maximum') +
+      '<ul class="bp-out-list">' +
+      '<li>Qualifier: <strong>' + f(r.pts) + '</strong> (' + r.wins + ' win' + (r.wins === 1 ? '' : 's') + ', ' + r.losses + ' loss' + (r.losses === 1 ? '' : 'es') + (r.out ? ' - eliminated' : '') + ')</li>' +
+      '<li>Bracket: <strong>' + f(b) + '</strong></li>' +
+      '<li>Total for your alliance and kingdom: <strong>' + f(totalPts) + '</strong></li></ul>' +
+      '<div class="fish-note">Champion maximum: ' + f(MAX) + ' points (12 Qualifier wins plus every bracket win).</div>';
+  }
+  el('iceQualBtns').addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-ice-q]'); if (!btn) return;
+    var i = Number(btn.getAttribute('data-ice-q'));
+    q[i] = NEXT[q[i] || ''];
+    render();
+  });
+  stageSel.addEventListener('change', render);
+  el('iceCalc').addEventListener('click', function(e) {
+    var p = e.target.closest('[data-ice-preset]'); if (!p) return;
+    var k = p.getAttribute('data-ice-preset');
+    if (k === 'lose3') { q = ['L', 'L', 'L', '', '', '', '', '', '', '', '', '']; stageSel.value = '0'; }
+    else { q = ['W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W', 'W']; stageSel.value = k === 'champ' ? String(D.stages.length - 1) : '0'; }
+    render();
+  });
+  el('iceCalcReset').addEventListener('click', function() {
+    q = ['', '', '', '', '', '', '', '', '', '', '', '']; stageSel.value = '0';
+    store(CALC_KEY, null); render(); toast('Calculator reset');
+  });
+  render();
+})();
+</script>
+
 <!-- ALLIANCE MOBILIZATION -->
 <section id="alliance-mobilization" class="tab-panel">
   <div class="section-header">
@@ -11792,6 +12369,7 @@ WAR ACADEMY (LIVE in Kingdom 1625, a KvK-priority kingdom): Long-term progressio
 STRATAGAMESLOTH: Dedicated Kingshot YouTube channel at youtube.com/@StratGameSloth. 100% Kingshot content, verified strategy. Source of our Combat Mechanics deep dive section. Community-verified as reliable. Calculators - Hero Shard Calculator (plan roulette for HoG), Troop Training Calculator (HoG train day planning), Building Calculator (upgrade costs/time), Forgehammer Calculator (gear mastery planning from Bear Hunt), Governor Gear Calculator, VIP Calculator, Truegold Simulator, Truegold Planner. Planning tools - War Academy interactive tech tree with research cost calculator, Event Calendar, Appointment Planner (ministry rotations for R4/R5), Transfer Planner, KvK Match Tracker (K#1625 data included), Kingdom Age Tracker (426+ kingdoms), Interactive Game Map, Message Templates. Databases - Buildings Database, Pets Database, War Academy Database, Hero Stat Comparison tool. Gift Codes - live list with auto-redeem at v2.kingshot.net/auto-redeem.
 
 ALLIANCE MOBILIZATION (new tab, Nov 2026, #alliance-mobilization; rules from the official Kingshot Help Center, point values and league rewards from KingShot Toolkit, vouchers from Kingshot Wiki, some mechanics community-reported - verify in-game): 6-day event every 2 weeks; TC 10 and 15 alliance members required; 9 free mission attempts a day; 4 exclusive missions a day (one 200%, three 120%); public missions on the shared alliance board are 100% and anyone can take them. Unused exclusive missions reportedly don't carry over; refresh cooldowns reportedly about 2 then 5 minutes, then locked until reset once all four are used. EXTRA ATTEMPTS (community-reported, Reddit): grouped prices - attempts 1-3 cost 50 Gems each (150), attempts 4-6 cost 200 each (600), so 6 extras = 750 Gems a day or 4,500 over 6 days (90 missions total with the 9 free); higher attempts cost 1,000 Gems (verify limits in-game). Kingdom 1625 Gem rule: buy 1-3 when you have green missions, think before 4-6, skip 1,000-Gem attempts (save Gems for Hero Roulette on KvK prep Days 2-3). Bonus chests every 200 points after the qualifying personal milestone; chest Gems are random - an offset, not profit. CUSTOM MISSION VOUCHERS: 2 free from alliance monument rewards (eligibility applies), more in paid packs; first eligible pick is 200% if the daily double-points mission is still available, later picks 120%; vouchers don't raise the exclusive limit; use on hard-to-roll green missions only. KINGDOM 1625 POLICY (KvK-first): Mobilization never overlaps KvK prep, so nothing spent here scores twice - refresh missions that want the KvK stockpile. GREEN (take every time): Terror rallies (join and auto-join), gathering, troop training from natural queues (no speedups), beast hunting with natural stamina, the daily 200% and three 120% exclusives. YELLOW (only if already planned): Gem spending missions, top-up missions for packs you were already buying, planned troop promotion, extra attempts 1-6. RED (refresh it): construction/research/general/Master skill speedups (KvK prep Days 1, 2, 5), training speedups (Day 4), Truegold/Tempered Truegold/Truegold Dust (Days 1, 2, 5), Forgehammers (Days 4, 5), Mythic Hero Shards (Days 2, 3), Governor Gear materials (Day 5), Governor Charm materials (Days 1, 3, 4), stamina items (reserve). Example: a 120-hour speedup mission pays 900 points at 200%, but those 7,200 minutes are worth 216,000 KvK prep points. MISSION POINTS (base / 120% / 200%): Terrors 5 = 200/240/400, 10 = 300/360/600; gather 30 million = 240/290/480; troop power 15,000 = 130/160/260, 30,000 = 210/260/420, 120,000 = 430/520/860; beasts 5 = 120/150/240, 10 = 160/200/320, 15 = 200/240/400, 20 = 240/290/480, 30 = 300/360/600; Gems spent 5,000 = 200/240/400, 10,000 = 280/340/560, 15,000 = 360/440/720, 30,000 = 460/560/920, 50,000 = 670/810/1,340; top-up 2,500 = 240/290/480, 7,500 = 400/480/800, 12,500 = 500/600/1,000, 25,000 = 750/900/1,500, 50,000 = 1,050/1,260/2,100; construction speedups 15h = 160 (320 at 200%), 30h = 220 (440), 60h = 300 (600), 120h = 450 (900); Truegold 50 = 290/350/580, 80 = 380/460/760, 100 = 420/510/840, 150 = 500/600/1,000; Forgehammers 10 = 300/360/600, 20 = 400/480/800, 35 = 550/660/1,100; Mythic Hero Shards (specific, General excluded) 10 = 200/240/400, 30 = 320/390/640, 68 = 490/590/980; Governor Gear score 3,000 = 250/300/500, 6,000 = 350/420/700, 8,900 = 430/520/860; Governor Charm score 600 = 200/240/400, 1,200 = 260/320/520, 2,500 = 340/410/680, 4,900 = 440/530/880. GREEN-ONLY DAILY PLAN (example, developed account, natural training only): 200% train 120,000 power 860; 120% 10 Terrors 360; 120% train 30,000 power 260; 120% gather 30M 290; 100% 10 Terrors 300 twice; 100% 10 Beasts 160; 100% gather 30M 240; 100% train 30,000 power 210 = 2,980 a day, 17,880 over 6 days (needs 180,000 troop power a day). TIPS: open Mobilization and accept the mission BEFORE collecting troops or sending marches; join Terror rallies instead of leading (other rally targets don't count); auto-join when offline; gathering great overnight, marches must return before the timer ends; community-reported gathering weights Bread 1x, Wood 1x, Stone 5x, Iron 20x (6M Bread + 6M Wood + 1.2M Stone + 0.3M Iron = 24M toward 30M) - check your counter; accept beast missions before finishing beast Intel missions. Anecdotal: refreshing for four 120,000 troop missions = 2,420 points a day but needs 480,000 power a day - only with natural queues. REWARDS: personal milestones, alliance monuments, personal and alliance ranking, bonus chests, league advancement; leagues Rookie, Junior, Senior, Elite, Legendary; first-place personal ranking rewards Rookie 5 Mythic General Hero Shards + 4,000 Gems, Junior 8 + 5,000, Senior 10 + 6,000, Elite 15 + 8,000, Legendary 20 + 10,000 (plus speedups). Final day: push only for a real reward (next monument, personal milestone, league promotion, avoiding relegation, a clearly better ranking reward) and never with the KvK stockpile. Master Wilson boosts Mobilization scoring - exact values unverified. Tab tools: Troop Power Mission Calculator, Weighted Gathering Calculator, Extra Attempts calculator, Daily Mobilization Checklist (all browser-only), five alliance chat posts.
+ICEFIRE SHOWDOWN LEAGUE (new tab, Nov 2026, #icefire-showdown; rules and points from the in-game Rules page and event mail; brand new event, first run Nov 30 - Dec 6, 2026 UTC; strategy partly from Whiteout Survival's matching Icefire Warhymn League - unverified for Kingshot): week-long solo 1v1 arena. Joining cannot kill or injure real soldiers; soldiers auto-fill with your highest trainable level. SCHEDULE (UTC; a UTC day starts 6 PM Central the evening before): sign-up Mon-Tue, Town Center Lv. 30+, set the formation right after or it is an automatic defeat; Qualifier Wed - up to 12 matches in your Zone, out after 3 losses, matchmaking pairs equal win counts; Elimination Thu - top 64 to top 8, best of three; Pinnacle - quarterfinals and semifinals Fri, final Sat, best of three; formations lock in the final minute before each match. MATCH: 3 squads fight one by one in deployment order, each once, most squad wins takes the match. PARTICIPATION POINTS (added to your current alliance and kingdom; same basis regardless of formation Power; points stay with the alliance or kingdom where earned if you transfer): Qualifier matches 1-3 win 10 / loss 2, 4-6 15/4, 7-9 20/6, 10-12 30/10 (max 225 for 12 wins; 3 straight losses = 6); Elimination match 1 600/400, 2 900/600, 3 1,200/800; Pinnacle match 1 (QF) 1,800/1,200, 2 (SF) 3,000/2,000, 3 (final) 5,000/2,000; champion total 12,725. Alliance and kingdom ranking rewards by mail to members at TC 20+ who log in during the event, based on alliance/kingdom at event end; top Governors ranked on Elimination and Pinnacle results, event-exclusive skin for top ranks. WAGERS: Elimination and Pinnacle; correct = 2x stake, wrong = full refund; Showdown Sigils are not recycled when the event ends (they carry over) - bet on every match. How Sigils are earned is not in the Kingshot rules (in Whiteout Survival: missions, battle mail, win-count chests, ranking; bets up to 200 per entry, 5 entries per matchup; League Shop). KINGDOM 1625 POLICY (KvK-first): this week overlaps KvK prep (Mon-Fri = prep Days 1-5: Mon sign-up/Day 1, Tue sign-up/Day 2, Wed Qualifier/Day 3, Thu Elimination/Day 4, Fri QF+SF/Day 5, Sat final). Everyone TC 30+ should sign up - it costs nothing. Do NOT upgrade Heroes, gear, pets, or Charms to win a match; upgrade only on the prep day that scores it (same-day upgrades also strengthen your squads). No need to train troops - squads fill from your trainable tier; training stays for prep Day 4. Stay in your alliance all week. WHITEOUT SURVIVAL LESSONS (unverified for Kingshot): their match times UTC - Qualifier Wed 12:00-21:00 (10 rounds), Elimination Thu 10:00, 16:00, 22:00, Pinnacle Fri 11:00 and 23:00, final Sat 11:00; permanent stats count (Heroes, gear, pets, research), city war buffs, positions, and president skills do not; stat increases still apply after the Qualifier lineup locks, so Day 3 upgrades done early Wednesday UTC may help. Squad order is disputed: most guides say keep three competitive squads and protect the second-best; Tian Ji approach sacrifices the weakest squad against the enemy's strongest when their lineup is visible. Tab tools: Participation Points Calculator, checklist (browser-only), five alliance chat posts.
 `;
 
 const SYSTEM_PROMPT = `You are the Kingdom 1625 Strategy AI for the mobile game Kingshot. Kingdom #1625 is home to multiple alliances that all play together.
@@ -11997,6 +12575,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-11-29', label: 'New Icefire Showdown League tab (Nov 30 - Dec 6) - sign up Mon-Tue at TC 30+, no troop loss, every match scores for the alliance and kingdom, a KvK prep side-by-side plan, risk-free wagers, lessons from Whiteout Survival, a Points Calculator, and five alliance chat posts.', link: '#icefire-showdown' },
   { date: '2026-11-29', label: 'New Alliance Mobilization tab - KvK-first Use vs Save mission sorter, every mission\'s point values, a green-only daily plan, troop power, gathering, and extra-attempt calculators, a daily checklist, and five alliance chat posts.', link: '#alliance-mobilization' },
   { date: '2026-11-25', label: 'New Fishing Tournament tab - the fastest path to 10,000 points (the first Season Missions reward), Line-Hook-Sinker upgrade order, Retreat and retry, Power Cast, a Points Calculator, a Bait Planner, and six alliance chat posts to copy.', link: '#fishing' },
   { date: '2026-11-22', label: 'New Harvest Celebration tab (Nov 24-30) - free Feast Bags from Beasts and gathering, featured dishes first, a day-by-day KvK-first plan, and a Feast Points Estimator. Stay in your alliance!', link: '#harvest-celebration' },
@@ -13344,6 +13923,7 @@ const TABS = [
   { id: 'fishing',        label: 'Fishing Tournament', group: 'Events', desc: 'Optimize fishing scores, equipment upgrades, and consumable usage - fastest path to 10,000 points, plus a Points Calculator and Bait Planner.', beacon: true },
   { id: 'governor-duel',  label: 'Governor Duel',     group: 'Events', desc: 'Sign up Sunday (TC 30+), set 3 squads with 9 different Heroes, then 10 challenges a day Mon-Sat.', beacon: true },
   { id: 'harvest-celebration', label: 'Harvest Celebration', group: 'Events', desc: 'Nov 24-30 cooking event - free Feast Bags from Beasts and gathering, featured dishes first, gift leftovers, stay in your alliance. Includes a Feast Points Estimator.', beacon: true },
+  { id: 'icefire-showdown', label: 'Icefire Showdown', group: 'Events', desc: 'Week-long 1v1 arena (Nov 30 - Dec 6) with no troop loss - everyone at TC 30+ signs up, every match scores for the alliance and kingdom, and KvK upgrades wait for their prep day. Includes a Points Calculator.', beacon: true },
   { id: 'moonlit',        label: 'Moonlit Promise',   group: 'Events', desc: 'Month-long special event - lanterns, blessings, and shop priority.' },
   { id: 'mystic-trial',   label: 'Mystic Trial',      group: 'Events', desc: 'Six weekly PvE zones - zone guides, Formation Lab, troubleshooter, Raid estimator, and a Winning Formations board with Omen\'s leaderboard.', beacon: true },
   { id: 'strongest-governor', label: 'Strongest Governor', group: 'Events', desc: 'Seven-day progression event - KvK-first: collect affordable milestones, protect the KvK stockpile.', beacon: true },
