@@ -1439,7 +1439,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 20px 60px; }
       <div class="auto-panel">
         <textarea id="autoInput" class="auto-input" rows="6" spellcheck="false"
           placeholder="One player per line: name, power (add SUB for substitutes)&#10;Omen, 6,442&#10;Kerv, 5210&#10;Dusk 803 SUB"></textarea>
-        <div class="auto-rules">The strongest players (about 1 in 6) become the <strong>DPS strike team</strong>: they capture buildings, hand them to the lead, and move on. The strongest of them floats: until <strong>Swordshrine</strong> opens at 15:00 they join rallies for any group that needs help (no roaming), then take it; the rest are attached to groups (Group 3 first, then Group 1, then Group 2) to capture with them and hit that group's enemy target. Every building gets a lead. Extra players go to Sanctum and the Abbeys first (up to lead + 4), while the perk buildings get lead + 1 until those are full. The next strongest lead each building and everyone else supports; Group 2's two lowest-power supporters become the <strong>Loot crew</strong>. Inside / Outside is filled in too (strike team and the stronger half Outside, the weaker half Inside the safe zone), ready if you turn it on. Only 30 players can join. Players with <strong>SUB</strong> after their power go straight to <strong>Substitutes</strong>, and anyone past 30 goes there too.</div>
+        <div class="auto-rules">The strongest players (about 1 in 6) become the <strong>DPS strike team</strong>: they capture buildings, hand them to the lead, and move on. The strongest of them roams and watches chat, leading rallies for any group that calls for help, then takes <strong>Swordshrine</strong> when it opens at 15:00; the rest are attached to groups (Group 3 first, then Group 1, then Group 2) to capture with them and hit that group's enemy target. Every building gets a lead. Extra players go to Sanctum and the Abbeys first (up to lead + 4), while the perk buildings get lead + 1 until those are full. The next strongest lead each building and everyone else supports; Group 2's two lowest-power supporters become the <strong>Loot crew</strong>. Inside / Outside is filled in too (strike team and the stronger half Outside, the weaker half Inside the safe zone), ready if you turn it on. Only 30 players can join. Players with <strong>SUB</strong> after their power go straight to <strong>Substitutes</strong>, and anyone past 30 goes there too.</div>
         <div class="auto-actions">
           <select id="autoLegion" class="auto-legion" aria-label="Legion to fill">
             <option value="0">Legion 1</option>
@@ -3126,8 +3126,8 @@ function strikeAssignLine(di) {
    in Swordland. Players should confirm the buff on their stats once appointed. */
 const APPOINTMENT_TIP = 'Before the event: sign up for a castle appointment with a slot covering the battle - Field Commander (Squads\' Lethality +15%) or Marshal (Squads\' Attack +8%). Confirm it on your stats once appointed';
 
-/* Swordshrine player: no roaming before it opens - back up every group's rallies */
-const SHRINE_JOB = 'until 15:00, do not roam - join rallies for any group that calls for help (our buildings or theirs), then move to the next call. At 15:00, take Swordshrine the moment it opens';
+/* Swordshrine player: roams before it opens, leading rallies for any group that calls for help */
+const SHRINE_JOB = 'until 15:00, roam and watch chat - lead a rally for any group that calls for help. Then move to Swordshrine and take it when it opens at 15:00';
 function shrineName(di) {
   const p = GROUPS.filter(g => !isStandby(g.id)).flatMap(g => dispatches[di][g.id] || [])
     .find(x => x.shrine && x.name && x.name.trim());
@@ -3623,7 +3623,7 @@ ${renderDispatchSection('⚔ LEGION 2', d2)}
   <div class="role-key-item"><strong>Phase 1 - Take ours:</strong> main march on your building, secondary marches on the rest of your group's buildings. Strike team captures (Bell Tower first) and moves on once the lead's marches arrive.</div>
   <div class="role-key-item"><strong>Phase 2 - Take theirs:</strong> Group 1's strike players hit the enemy Abbey while Group 2's and Group 3's hit the enemy Sanctum together. Group 3 and Group 2 hold the enemy Sanctum, Group 1 the enemy Abbey, with secondary marches. Group 2 keeps our Sanctum fully held and sends about a third of its secondary marches to back Swordshrine from 15:00.</div>
   <div class="role-key-item"><strong>Phase 3 - Loot:</strong> strike team hits the enemy building with the most banked points; the loot crew collects the Baggage Trains and gathers at the Undercellars (15:00 and 20:00 waves).</div>
-  <div class="role-key-item"><strong>Swordshrine player, first 15 minutes:</strong> do not roam. Join rallies for any group that calls for help (our buildings or theirs), then move to the next call. At 15:00, take Swordshrine the moment it opens.</div>
+  <div class="role-key-item"><strong>Swordshrine player, first 15 minutes:</strong> roam and watch chat - lead a rally for any group that calls for help. Then move to Swordshrine and take it when it opens at 15:00.</div>
   <div class="role-key-item"><strong>15:00:</strong> Swordshrine opens; Mercenary Camp strikes the enemy building we are attacking. Teleporting pulls your garrisons - the strike team does not garrison.</div>
   ${(d1.roster && d1.roster.ioMode) || (d2.roster && d2.roster.ioMode) ? `
   <div class="role-key-title" style="margin-top:8px;">Inside / Outside - first 10 minutes</div>
