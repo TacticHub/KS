@@ -1937,6 +1937,26 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 20px 60px; }
 </div>
 
 
+<!-- MAP IMAGE MODAL (Share Map fallback when the share sheet isn't available) -->
+<div class="modal-overlay" id="mapImageModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="mapImageTitle">🗺 Legion Map</div>
+      <button class="modal-close" onclick="closeMapImage()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-hint">Long-press the map to save or share it (right-click on a computer). For game chat, use <strong>Copy Map Link</strong> - players open the battle map from the link.</div>
+      <img id="mapImagePreview" alt="Legion map" style="display:block;width:100%;height:auto;border-radius:6px;">
+    </div>
+    <div class="modal-footer">
+      <button class="action-btn primary" onclick="copyText(MAP_IMAGE_URL, '🔗 Map link copied - paste it in game chat')">🔗 Copy Map Link</button>
+      <button class="action-btn" id="mapImageDownload">⬇ Download</button>
+      <button class="action-btn" onclick="closeMapImage()">Close</button>
+    </div>
+  </div>
+</div>
+
+
 <!-- ARCHIVE DRAWER -->
 <div class="archive-overlay" id="archiveDrawer" onclick="if(event.target===this)closeArchive()">
   <div class="archive-drawer">
@@ -4248,7 +4268,8 @@ function movePlayer(di, fromGid, i, toGid) {
       at the top of the Discord output and Discord shows it as an image.
    2. Share Map: draws this legion's plan onto the page's map (leads, crews,
       Swordshrine, strike targets, loot crew) as a PNG, then opens the phone's
-      share sheet (or downloads on a computer) so it can be posted to Discord.
+      share sheet. If there's no share sheet, it shows the picture in a window
+      (long-press to save, Download button, Copy Map Link for game chat).
 ══════════════════════════════════════════════════════ */
 const MAP_IMAGE_URL = 'https://tactichub.github.io/KS/images/swordland/swordland-map.png';
 
@@ -4458,11 +4479,26 @@ async function shareMapImage(di) {
     try { await navigator.share({ files: [file], title: 'Swordland Legion ' + (di + 1) + ' map' }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  showToast('🗺 Map saved - drag it into Discord');
+  showMapImage(blob, name, di);
+}
+
+/* Shows the drawn map in a window (no download) so it can be long-pressed,
+   saved or shared, with the static map link for game chat. */
+let mapImageUrl = '';
+function showMapImage(blob, name, di) {
+  if (mapImageUrl) URL.revokeObjectURL(mapImageUrl);
+  mapImageUrl = URL.createObjectURL(blob);
+  document.getElementById('mapImagePreview').src = mapImageUrl;
+  document.getElementById('mapImageTitle').textContent = '🗺 Legion ' + (di + 1) + ' Map';
+  document.getElementById('mapImageDownload').onclick = () => {
+    const a = document.createElement('a');
+    a.href = mapImageUrl; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  document.getElementById('mapImageModal').classList.add('open');
+}
+function closeMapImage() {
+  document.getElementById('mapImageModal').classList.remove('open');
 }
 
 /* ── INIT ── */
