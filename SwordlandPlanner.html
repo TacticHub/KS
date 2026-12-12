@@ -1693,7 +1693,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 20px 60px; }
       <button class="action-btn" onclick="openArchive()">📚 Archive</button>
       <button class="action-btn" onclick="openSaveModal()">💾 Save Plan</button>
       <button class="action-btn" onclick="visualExport()">🖼 Visual Export</button>
-      <button class="action-btn" onclick="shareMapImage(0)">🗺 Share Map</button>
+      <button class="action-btn" onclick="openMapLink()">🗺 Share Map</button>
       <button class="action-btn" onclick="copyChatMap(0)">💬 Copy Map for Chat</button>
       <button class="action-btn danger" onclick="clearRoster(0)">🗑 Clear Legion 1</button>
     </div>
@@ -1910,7 +1910,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 20px 60px; }
       <button class="action-btn" onclick="openArchive()">📚 Archive</button>
       <button class="action-btn" onclick="openSaveModal()">💾 Save Plan</button>
       <button class="action-btn" onclick="visualExport()">🖼 Visual Export</button>
-      <button class="action-btn" onclick="shareMapImage(1)">🗺 Share Map</button>
+      <button class="action-btn" onclick="openMapLink()">🗺 Share Map</button>
       <button class="action-btn" onclick="copyChatMap(1)">💬 Copy Map for Chat</button>
       <button class="action-btn danger" onclick="clearRoster(1)">🗑 Clear Legion 2</button>
     </div>
@@ -4459,6 +4459,13 @@ function copyChatMap(di) {
     showToast('⚠ Assign buildings in Legion ' + (di + 1) + ' first'); return;
   }
   copyText(buildChatMap(di), '✅ Copied the Legion ' + (di + 1) + ' map for in-game chat');
+}
+
+/* Share Map: opens the battle map link (the same one at the top of the
+   Discord output) and copies it so it can be pasted in game chat. */
+function openMapLink() {
+  copyText(MAP_IMAGE_URL, '🔗 Map link copied - paste it in game chat');
+  window.open(MAP_IMAGE_URL, '_blank');
 }
 
 async function shareMapImage(di) {
