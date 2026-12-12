@@ -3006,7 +3006,7 @@ function chatBody(players, listLabel, io) {
   const isLead = p => p.role === LEAD_ROLE;
   const leadList = players.filter(isLead);
   const multiB = new Set(leadList.map(p => p.building).filter(Boolean)).size > 1;
-  const leads = leadList.map(p => p.name.trim() + (multiB && p.building ? ' (' + p.building + ')' : ''));
+  const leads = leadList.map(p => p.name.trim() + (multiB && p.building ? ' (' + bName(p.building) + ')' : ''));
   const tanks = players.filter(p => !isLead(p) && getRoleCls(p.role) === 'tank').map(p => p.name.trim());
   const others = players.filter(p => getRoleCls(p.role) !== 'tank').map(p => {
     const z = io && (p.zone === 'I' || p.zone === 'O') ? ' (' + p.zone + ')' : '';
@@ -3040,8 +3040,8 @@ const OFFENSE = [
   { target: 'Enemy Sanctum', holder: 'g3', helper: 'g2' },
   { target: 'Enemy Abbey',   holder: 'g1' }
 ];
-const LOOT_JOB = 'collect Baggage Trains when we flip an enemy building; gather at the Undercellars in the 15:00 and 20:00 waves';
-const PHASE3 = 'Phase 3: hit the enemy building with the most banked points; the loot crew collects the Baggage Trains it drops';
+const LOOT_JOB = 'collect Baggage Trains from enemy buildings we flip; gather at the Undercellars at 15:00 and 20:00';
+const PHASE3 = 'Phase 3: hit the enemy building with the most banked points; loot crew grabs its Baggage Trains';
 
 /* Loot crew can be anyone: Auto Assign picks from Group 2, planners can tag more */
 function lootNames(di, gid) {
@@ -3066,22 +3066,26 @@ function buildingWhere(b) { return bName(b) + (BUILDING_WHERE[b] ? ' (' + BUILDI
 /* "Your buildings" lines for one group */
 function groupBuildingLines(gid) {
   const bs = GROUP_BUILDINGS[gid] || [];
-  return ['Your buildings - ' + GROUP_AREA[gid] + ':'].concat(bs.map(b => '• ' + buildingWhere(b)));
+  return ['Buildings (' + GROUP_AREA[gid] + '):'].concat(bs.map(b => '• ' + bName(b) + (BUILDING_WHERE[b] ? ' - ' + BUILDING_WHERE[b] : '')));
 }
 
 /* One message for the whole legion: who holds what */
+const CHAT_AREA = { g1: 'top', g2: 'home', g3: 'bottom' };
 function buildingGuideMessage() {
-  const short = { 'Hall of Reformation': 'Reformation' };
-  const line = g => groupShort(g) + ' (' + GROUP_AREA[g] + '): ' +
-    GROUP_BUILDINGS[g].map(b => (short[b] || bName(b)) + (LATE_BUILDINGS.includes(b) ? ' [15:00]' : '')).join(', ');
+  const short = { 'Hall of Reformation': 'Reformation', 'Mercenary Camp': 'Mercenary' };
+  const line = g => groupShort(g) + ' (' + CHAT_AREA[g] + '): ' +
+    GROUP_BUILDINGS[g].map(b => (short[b] || bName(b)) + (LATE_BUILDINGS.includes(b) ? '*' : '')).join(', ');
   return ['BUILDINGS BY GROUP',
     line('g1'), line('g2'), line('g3'),
-    'Strike team: no building - capture, hand off to the lead, move on',
-    'Enemy Abbey = Group 1. Enemy Sanctum = Group 3 + Group 2'].concat(SPAWN_KEY).join('\n');
+    '* opens at 15:00',
+    'Strike team: capture, hand off, move on',
+    'Attack: Group 1 on Enemy Abbey, Groups 2 + 3 on Enemy Sanctum',
+    'NW spawn: Home = NW Sanctum + Abbey 1',
+    'SE spawn: Home = SE Sanctum + Abbey 2'].join('\n');
 }
 
 function groupShort(gid) { return CHAT_GROUPS[gid] ? CHAT_GROUPS[gid].title.split(' - ')[0] : gid; }
-const STRIKE_P2 = { g1: 'the Enemy Abbey', g2: 'the Enemy Sanctum with Group 3', g3: 'the Enemy Sanctum' };
+const STRIKE_P2 = { g1: 'hits the Enemy Abbey', g2: 'hits the Enemy Sanctum with Group 3', g3: 'hits the Enemy Sanctum' };
 function strikersFor(di, gid) {
   return (dispatches[di].dps || []).filter(p => p.strikeFor === gid && p.name && p.name.trim()).map(p => p.name.trim());
 }
@@ -3098,35 +3102,35 @@ function thinnestBuildings(di, gid, exclude) {
 function groupPlanLines(di, gid, building) {
   const lines = [];
   if (building) {
-    lines.push('Main march: ' + building);
+    lines.push('Main march: ' + bName(building));
     const others = thinnestBuildings(di, gid, building);
-    if (others.length) lines.push('Secondary marches: ' + others.join(', '));
+    if (others.length) lines.push('Secondary marches: ' + others.map(bName).join(', '));
   } else {
     lines.push('Main march: your building');
-    lines.push('Secondary marches (thinnest first): ' + thinnestBuildings(di, gid).map(bName).join(', '));
+    lines.push('Secondary marches, thinnest first: ' + thinnestBuildings(di, gid).map(bName).join(', '));
   }
   /* 15:00 buildings: crew holds the group's top point building until it opens */
   const late = (GROUP_BUILDINGS[gid] || []).filter(b => LATE_BUILDINGS.includes(b) && (!building || building === b));
   if (late.length) {
     const base = (GROUP_BUILDINGS[gid] || []).slice().sort((x, y) => BUILDING_VALUE[y] - BUILDING_VALUE[x])[0];
     late.forEach(b => {
-      lines.push('Before 15:00: ' + bName(b) + ' crew holds ' + bName(base) + ', then marches over at 15:00 (do not teleport)');
+      lines.push('Before 15:00: ' + bName(b) + ' crew holds ' + bName(base) + ', then marches over (no teleport)');
     });
   }
   const off = OFFENSE.find(o => o.holder === gid);
-  if (off) lines.push('Phase 2: once ours hold, send secondary marches to hold the ' + off.target + ' after the strike team takes it' +
-    (off.helper ? ' (' + CHAT_GROUPS[off.helper].title.split(' - ')[0] + ' joins you)' : ''));
+  if (off) lines.push('Phase 2: secondary marches hold the ' + off.target + ' once the strike team takes it' +
+    (off.helper ? ' (' + CHAT_GROUPS[off.helper].title.split(' - ')[0] + ' helps)' : ''));
   if (gid === 'g2') {
-    if (!building || building === 'Sanctum') lines.push('Home Sanctum comes first - never leave it thin');
-    lines.push('Phase 2: about a third of your secondary marches back Swordshrine from 15:00; the rest join Group 3 on the Enemy Sanctum once it is taken');
+    if (!building || building === 'Sanctum') lines.push('Home Sanctum first - never leave it thin');
+    lines.push('Phase 2: a third of secondary marches back Swordshrine at 15:00; the rest help Group 3 hold the Enemy Sanctum');
   }
   const st = strikersFor(di, gid);
   if (st.length && !building)
-    lines.push('Strike support: ' + st.join(', ') + ' - captures with us, then hits ' + STRIKE_P2[gid] + ' in Phase 2');
+    lines.push('Strike support: ' + st.join(', ') + ' (Phase 2: ' + STRIKE_P2[gid] + ')');
   if (st.length && building) lines.push('Strike support: ' + st.join(', '));
   const ln = lootNames(di, gid);
   if (ln.length) lines.push('Loot crew (' + ln.join(', ') + '): ' + LOOT_JOB);
-  if (gid === 'g1' && (!building || building === 'Mercenary Camp')) lines.push('15:00: Mercenary Camp strikes the enemy building the strike team is attacking');
+  if (gid === 'g1' && (!building || building === 'Mercenary Camp')) lines.push('15:00: Mercenary Camp strikes the building the strike team is attacking');
   return lines;
 }
 
@@ -3137,14 +3141,14 @@ function strikeAssignLine(di) {
     const n = ps.filter(p => p.strikeFor === g).map(p => p.name.trim());
     return n.length ? groupShort(g) + ': ' + n.join(', ') : '';
   }).filter(Boolean);
-  const fl = ps.filter(p => !p.strikeFor).map(p => p.name.trim() + (p.shrine ? ' (Swordshrine 15:00)' : ''));
+  const fl = ps.filter(p => !p.strikeFor).map(p => p.name.trim() + (p.shrine ? ' (Swordshrine)' : ''));
   if (fl.length) parts.push('Float: ' + fl.join(', '));
   return 'Assignments - ' + parts.join(' · ');
 }
 
 /* Castle appointments (Rob-supplied, from a community guide): reported active
    in Swordland. Players should confirm the buff on their stats once appointed. */
-const APPOINTMENT_TIP = 'Before the event: sign up for a castle appointment with a slot covering the battle - Field Commander (Squads\' Lethality +15%) or Marshal (Squads\' Attack +8%). Confirm it on your stats once appointed';
+const APPOINTMENT_TIP = 'Before the event: get a castle appointment covering the battle - Field Commander (Squads\' Lethality +15%) or Marshal (Squads\' Attack +8%). Confirm it on your stats';
 
 /* Swordshrine player: roams before it opens, leading rallies for any group that calls for help */
 const SHRINE_JOB = 'until 15:00, roam and watch chat - lead a rally for any group that calls for help. Then move to Swordshrine and take it when it opens at 15:00';
@@ -3159,10 +3163,9 @@ function strikePlanLines(di) {
   const sh = di === undefined ? '' : shrineName(di);
   return (a ? [a] : []).concat([
     APPOINTMENT_TIP,
-    "Don't garrison: teleporting pulls your marches",
-    "Phase 1: take our buildings, Bell Tower first. Stay until the lead's marches arrive, then move on",
-    'Phase 2: Group 1 strikers hit the Enemy Abbey; Group 2 and Group 3 strikers hit the Enemy Sanctum together. Hold until the holding group\'s marches arrive',
-    'Each strike player captures with their group in Phase 1 and hits that group\'s target in Phase 2. Floaters answer calls for help',
+    "Don't garrison - teleporting pulls your marches",
+    "Phase 1: capture with your group, Bell Tower first. Wait for the lead's marches, then move on",
+    'Phase 2: Group 1 strikers hit the Enemy Abbey; Group 2 + 3 strikers hit the Enemy Sanctum. Hold until the group\'s marches arrive',
     'Swordshrine' + (sh ? ' (' + sh + ')' : '') + ': ' + SHRINE_JOB,
     PHASE3
   ]);
@@ -3205,7 +3208,7 @@ function buildGroupChatBlocks(di, gid) {
 function buildGroupChatBlocksBase(di, gid, d, players, io, cfg, mode, groupLabel) {
   if (isStandby(gid)) {
     const lines = players.map(p => '• ' + p.name.trim() + (p.role && p.role !== 'Unassigned' ? ' (' + p.role + ')' : '') + ' - ' + subForLabel(p.subFor));
-    return [[cfg.title + ' - ' + cfg.list + ':', ...lines].join('\n')];
+    return [['Substitutes (join only if a spot opens):', ...lines].join('\n')];
   }
 
   if (mode === 'groups' || !GROUP_BUILDINGS[gid]) {
