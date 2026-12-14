@@ -2955,6 +2955,15 @@
   .sg-plan div { text-align: center; border-radius: 8px; padding: 8px 2px; font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 700; line-height: 1.3; border: 1px solid; }
   .sg-plan b { display: block; font-size: 0.95rem; }
   @media (max-width: 520px) { .sg-plan div { font-size: 0.56rem; padding: 7px 1px; letter-spacing: 0; } }
+  /* Section links: copy-link button on every heading */
+  .sec-anchor { display: block; visibility: hidden; height: 0; width: 0; scroll-margin-top: 72px; }
+  .tab-panel h3 { scroll-margin-top: 72px !important; }
+  .sec-link-btn { background: none; border: 0; cursor: pointer; padding: 0 0 0 8px; margin: 0; font-size: 0.8em; line-height: 1; opacity: 0.55; vertical-align: middle; color: inherit; }
+  .sec-link-btn::before { content: "\1F517"; }
+  .sec-link-btn:hover, .sec-link-btn:focus-visible { opacity: 1; }
+  .sec-link-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+  .sec-link-toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 160%); z-index: 9999; background: rgba(20,38,63,0.97); color: var(--text); border: 1px solid rgba(224,163,57,0.5); border-radius: 10px; padding: 10px 16px; font-family: 'Lato', sans-serif; font-size: 0.85rem; transition: transform 0.25s ease; pointer-events: none; }
+  .sec-link-toast.show { transform: translate(-50%, 0); }
   .sg-calc { background: rgba(20,38,63,0.6); border: 1px solid rgba(224,163,57,0.3); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
   .sg-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
   .sg-calc label { display: flex; flex-direction: column; gap: 4px; font-family: 'Lato', sans-serif; font-size: 0.78rem; color: var(--text-dim); }
@@ -5508,7 +5517,7 @@
       </tbody>
     </table>
   </div>
-  <div class="sg-calc-sub" id="trial-shop">&#x1F6D2; Trial Shop priorities</div>
+  <div class="sg-calc-sub" id="trial-shop" data-sec-link>&#x1F6D2; Trial Shop priorities</div>
   <ol class="mt-shop">
     <li><strong>TG Dust</strong> - buy it every week once it shows up in your shop. It goes straight into War Academy and the KvK stockpile.</li>
     <li><strong>Mithril</strong> - when Red Hero Gear is relevant or close for you.</li>
@@ -12669,6 +12678,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-13', label: 'Share any section - tap the link icon next to a heading to copy a direct link (it starts with the tab code, like tg- for True Gold or mt- for Mystic Trial)', link: '#tg-super-refinement' },
   { date: '2026-12-13', label: 'Tempered Truegold arrives Dec 21 - new Super Refinement plan on the True Gold tab: how the weekly costs work, two routines (One a Day or Monday-Heavy), the KvK-first hold rule, and a Super Refinement Planner', link: '#super-refinement' },
   { date: '2026-12-13', label: 'Mystic Trial Trial Shop: Governor Gear chests join the shop on Dec 21 - where they fit in your shopping order', link: '#trial-shop' },
   { date: '2026-12-06', label: 'New Finder\'s Fusion scene map: San Oceana - every object outlined and labeled. Tap to zoom, and match the map to the scene picture in your game.', link: '#finders-fortune' },
@@ -14040,6 +14050,90 @@ const TABS = [
   { id: 'tools',          label: 'Tools & Calculators', group: 'Resources', desc: 'Calculators, planners, and databases on v2.kingshot.net.' },
 ];
 
+// ── SECTION LINKS ──
+// Every section heading (h3) gets a shareable link that starts with its tab's short code,
+// e.g. #tg-super-refinement or #mt-common-mistakes, plus a link button that copies it.
+// Headings with a fixed id keep it (old links keep working); the coded link uses the fixed id
+// (code + id), so it never changes. Other headings get a link built from their words - if the
+// words change, that link changes. To lock a link, give the heading (or element) an id.
+// Extra non-h3 targets can opt in with data-sec-link.
+(function() {
+  'use strict';
+  var CODES = {
+    'home': 'home', 'events': 'ev', 'all-out': 'ao', 'alliance-brawl': 'ab', 'alliance-champ': 'ac',
+    'alliance-mobilization': 'am', 'bear-hunt': 'bh', 'blizzard-brawl': 'bb', 'champagne-fair': 'cf',
+    'er': 'er', 'finders-fortune': 'ff', 'fishing': 'ft', 'governor-duel': 'gd', 'harvest-celebration': 'hc',
+    'icefire-showdown': 'is', 'moonlit': 'mp', 'mystic-trial': 'mt', 'strongest-governor': 'sg',
+    'swordland': 'sl', 'tri-alliance': 'ta', 'viking': 'vv',
+    'kvk': 'kvk', 'truegold': 'tg', 'backpack': 'bp', 'war-academy': 'wa', 'master-academy': 'ma',
+    'pets': 'pet', 'f2p': 'f2p', 'transfer': 'kt',
+    'combat': 'cm', 'heroes': 'hr', 'troops': 'tr',
+    'resources': 'cl', 'gift-codes': 'gc', 'tools': 'tc',
+    'city': 'cb', 'island': 'oi', 'research': 'rs'
+  };
+  var STOP = { the: 1, a: 1, an: 1, and: 1, of: 1, for: 1, to: 1, your: 1, per: 1, 'in': 1, on: 1, 'with': 1, vs: 1, at: 1, is: 1, it: 1, by: 1 };
+  function slug(text) {
+    var words = (text || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)
+      .filter(function(w) { return w && !STOP[w]; });
+    return words.slice(0, 4).join('-');
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  var toast;
+  function showToast(msg) {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'sec-link-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function() { toast.classList.remove('show'); }, 2200);
+  }
+  document.querySelectorAll('section.tab-panel').forEach(function(panel) {
+    var code = CODES[panel.id] || panel.id;
+    var used = {};
+    panel.querySelectorAll('h3, [data-sec-link]').forEach(function(h) {
+      var base = h.id ? h.id.replace(new RegExp('^' + code + '-'), '') : slug(h.textContent);
+      if (!base) return;
+      var cid = code + '-' + base, n = 2;
+      while (used[cid] || (document.getElementById(cid) && document.getElementById(cid) !== h)) cid = code + '-' + base + '-' + (n++);
+      used[cid] = 1;
+      if (!h.id) h.id = cid;
+      if (h.id !== cid) {
+        var target = document.createElement('span');
+        target.id = cid;
+        target.className = 'sec-anchor';
+        h.insertBefore(target, h.firstChild);
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sec-link-btn';
+      btn.setAttribute('aria-label', 'Copy link to this section');
+      btn.title = 'Copy link to this section';
+      btn.addEventListener('click', function(e) {
+        e.preventDefault(); e.stopPropagation();
+        var url = location.origin + location.pathname + '#' + cid;
+        if (history.replaceState) history.replaceState(null, '', '#' + cid);
+        copyText(url).then(function() { showToast('Link copied - paste it anywhere'); },
+          function() { showToast('Link is in the address bar - copy it from there'); });
+      });
+      h.appendChild(btn);
+    });
+  });
+})();
+
 (function() {
   'use strict';
   var bar = document.getElementById('tabBarInner');
@@ -14209,7 +14303,12 @@ const TABS = [
     show(r.tab);
     if (r.target) {
       var el = document.getElementById(r.target);
-      if (el) setTimeout(function() { el.scrollIntoView({ block: 'start' }); }, 0);
+      if (el) {
+        var jump = function() { el.scrollIntoView({ block: 'start' }); };
+        setTimeout(jump, 0);
+        // Tables and lists above the section draw after load - jump again so the link lands on its heading
+        if (initial) window.addEventListener('load', function() { setTimeout(jump, 60); });
+      }
     } else {
       if (initial) {
         // Direct link to a tab: land with the tab bar in view (after the browser's own anchor jump)
