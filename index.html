@@ -3096,6 +3096,10 @@
   #alliance-mobilization .body-note.fish-dim { margin-bottom: 10px; }
   #mobChkList .sg-calc-sub { margin-top: 12px; }
   #mobChkList .sg-calc-sub:first-child { margin-top: 0; }
+  /* ── GRAND DEFENSE ── */
+  #grand-defense .tg-table { min-width: 0; }
+  #grand-defense .body-note.fish-dim { margin-bottom: 10px; }
+  #gdfChkList .bp-check label { flex-direction: row; align-items: center; gap: 10px; font-size: 0.86rem; color: var(--text); }
   /* ── ICEFIRE SHOWDOWN LEAGUE ── */
   #icefire-showdown .tg-table { min-width: 0; }
   #icefire-showdown .body-note.fish-dim { margin-bottom: 10px; }
@@ -3226,6 +3230,7 @@
     <a href="#finders-fortune" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F50E;</span>Finder's Fortune<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#fishing" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F41F;</span>Fishing Tournament<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#governor-duel" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F93A;</span>Governor Duel<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#grand-defense" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F3F0;</span>Grand Defense<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#harvest-celebration" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F383;</span>Harvest Celebration<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#icefire-showdown" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F525;</span>Icefire Showdown<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#moonlit"><span class="nav-icon">&#x1F319;</span>Moonlit Promise</a>
@@ -4081,6 +4086,7 @@
     <li><strong>Cesares Fury:</strong> Score points each phase via building upgrades, research, troop training, and gear crafting. Queue your longest upgrades to complete <em>during</em> each fury phase - save speed-ups to double the value. <strong>Ministry:</strong> a Chief Minister slot (+15% construction, research, and training) right before you start long upgrades shortens them for free.</li>
     <li><strong>Alliance Brawl:</strong> Monthly six-stage matchup against another kingdom's alliance, alongside Merchant Empire. Win through caravans, Intel, beasts, and Terror rallies - not the KvK stockpile. See the <a href="#alliance-brawl">Alliance Brawl</a> tab.</li>
     <li><strong>Harvest Celebration:</strong> Nov 24-30, 2026 cooking event. Earn Feast Bags free from Beasts and gathering, cook featured dishes first, gift leftover ingredients, and stay in your alliance - the top 10 alliances host a festival on Dec 1. See the <a href="#harvest-celebration">Harvest Celebration</a> tab.</li>
+    <li><strong>Grand Defense:</strong> 3-day solo tower-defense event on its own stamina, Gold, and Hammers - no KvK cost. Free stamina covers 21 stages; 3-star each one (80% Base Health) for its Gem chest, level all four gear pieces together, and spend every Hammer before it ends. See the <a href="#grand-defense">Grand Defense</a> tab.</li>
     <li><strong>Icefire Showdown League:</strong> Week-long 1v1 arena, first run Nov 30 - Dec 6, 2026. Monday is a preview page; sign-up opens at reset Tuesday 00:00 UTC and runs through Wednesday - TC 30+, set 3 squads - no troop loss, and every match earns Participation Points for your alliance and kingdom. Runs alongside KvK prep, so don't upgrade just to win a match. See the <a href="#icefire-showdown">Icefire Showdown</a> tab.</li>
     <li><strong>Champagne Fair:</strong> Two-day exchange event, roughly monthly (check the calendar). Trade surplus shards from maxed Heroes and spare skill books for Trading Vouchers, buy Widgets for Heroes you're building, and bank the rest - vouchers never expire. See the <a href="#champagne-fair">Champagne Fair</a> tab.</li>
     <li><strong>Mystic Trial:</strong> Permanent weekly PvE with six zones, each testing a different system. No troop losses - push stages with natural progress, claim each zone's Raid on its first open day, and buy TG Dust in the Trial Shop. See the <a href="#mystic-trial">Mystic Trial</a> tab.</li>
@@ -9419,6 +9425,497 @@ var KVK_PREP = {
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
 
+<!-- GRAND DEFENSE -->
+<section id="grand-defense" class="tab-panel">
+  <div class="section-header">
+    <span class="section-icon">&#x1F3F0;</span>
+    <h2>Grand Defense</h2>
+  </div>
+  <p class="body-note fish-tagline">A 3-day solo tower-defense event that pays real Gems. Clear 21 stages on free stamina, 3-star every one, and walk away with up to 29,000 Gems without touching your KvK stockpile.</p>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Brand new event. Rules come from the <strong>in-game Grand Defense screens</strong>. Stamina, Gem, star, gear, and tower numbers come mainly from <strong>one community guide (Kingshot Mastery)</strong> and haven't been tested in Kingdom 1625 yet. Tower counters are <strong>ideas to test, not proven builds</strong>. Your in-game event screen always wins.</span></div>
+
+  <div class="sg-policy">
+    <div class="sg-policy-label">&#x1F6E1;&#xFE0F; Kingdom #1625 Policy - Free Gems, Zero KvK Cost</div>
+    <div class="sg-policy-quote">Grand Defense runs on its own stamina, Gold, and Hammers. Play every free stage.</div>
+    <ol>
+      <li><strong>Nothing here comes from your KvK stockpile:</strong> Battle Stamina, Gold, Grand Defense Hammers, and Grand Defense Gear only exist inside this event.</li>
+      <li><strong>Bank what it pays out:</strong> every win pays a 1h speedup (and Truegold at TC 30+). Keep them for KvK prep.</li>
+      <li><strong>Gems only where they come back:</strong> buy a stamina refill only for a stage you can 3-star. See <a href="#gdf-refills">When a Refill Pays</a>.</li>
+      <li>See <a href="#home">Rule #1 - Save for KvK</a> on the Home tab.</li>
+    </ol>
+  </div>
+
+  <!-- 1. THE BIG PICTURE -->
+  <h3 id="gdf-overview">What Grand Defense Pays</h3>
+  <div class="fish-two">
+    <div class="card card-gold">
+      <p><strong>&#x1F48E; 22,000 Gems from stages.</strong> 3-starring a stage (finishing with <strong>80% Base Health</strong>) opens its third first-clear chest. Free stamina covers 21 stages: 20 at 1,000 Gems plus stage 21 at 2,000.</p>
+    </div>
+    <div class="card card-green">
+      <p><strong>&#x2B50; 5,000 more at 50 stars.</strong> 21 stages at 3 stars give 84 Handbook stars before counting a single Handbook entry. 50 stars pays 5,000 Gems and 2 Mythic General Hero Shards.</p>
+    </div>
+    <div class="card card-blue">
+      <p><strong>&#x1F39F;&#xFE0F; 2,000 more from the free pass.</strong> The Kingdom Defense pass gives 1 point per stamina spent and finishes at 200 points (20 wins). Free stamina finishes it.</p>
+    </div>
+    <div class="card card-purple">
+      <p><strong>&#x1F504; Losing is free.</strong> Stamina is only spent on a win. A failed attempt costs nothing, so you can scout a new stage, test towers, and retry.</p>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Rule</th><th>Details</th></tr></thead>
+      <tbody id="gdfRules"></tbody>
+    </table>
+  </div>
+
+  <!-- 2. GAME PLAN -->
+  <h3 id="gdf-plan">The Free-Stamina Game Plan</h3>
+  <p class="body-note fish-dim">210 free stamina = 21 wins. The goal is simple: 21 stages, every one 3-starred.</p>
+  <div class="tg-phase-grid">
+    <div class="tg-phase-card tg-early">
+      <div class="tg-phase-label">Day 1 - 90 stamina</div>
+      <div class="tg-phase-title">Stages 1 - 9</div>
+      <div class="tg-phase-desc">Starting 30 plus the 60 login stamina. Easy stages - use them to build every tower type you can for Handbook entries, and 3-star each one.</div>
+    </div>
+    <div class="tg-phase-card tg-mid">
+      <div class="tg-phase-label">Day 2 - 60 stamina</div>
+      <div class="tg-phase-title">Stages 10 - 15</div>
+      <div class="tg-phase-desc">Bosses appear in every final wave from stage 5. Spend Hammers evenly across all four gear pieces now - the gear wall starts at stage 16.</div>
+    </div>
+    <div class="tg-phase-card tg-late">
+      <div class="tg-phase-label">Day 3 - 60 stamina</div>
+      <div class="tg-phase-title">Stages 16 - 21</div>
+      <div class="tg-phase-desc">Each stage needs one more gear level on all four pieces (Lv 1 at 16, Lv 6 at 21). Upgrade between stages. Optional: 3 refills for stages 22 - 24. Spend every Hammer before the event ends.</div>
+    </div>
+  </div>
+  <div class="callout callout-tip">
+    <span class="callout-label">&#x1F4A1; Claim the login stamina every day</span>
+    The +60 comes from the <strong>daily login mission</strong>, not an automatic refill at reset. Open the event every day and claim it.
+  </div>
+
+  <!-- 3. STAGE TACTICS -->
+  <h3 id="gdf-tactics">Winning a Stage at 80% Base Health</h3>
+  <ul class="tips">
+    <li><strong>Gold first:</strong> early Gold builds early towers, and early towers kill faster, which drops more Gold. Keep your Governor moving through the fight to pick it up.</li>
+    <li><strong>Build, then upgrade:</strong> get towers covering the path early, then push upgrades. A tower costs 250 Gold in total to reach Lv 5.</li>
+    <li><strong>Scout on a free loss:</strong> if a new stage looks tough, play it once to see the waves and the boss, then retry with a plan. Losing doesn't cost stamina.</li>
+    <li><strong>Retry for the third chest:</strong> a win below 80% Base Health still spends stamina but skips the 1,000-3,000 Gem chest. If you're losing Base Health fast, it can be worth letting the attempt fail and trying again. (Whether Handbook entries from a lost attempt still count is unconfirmed.)</li>
+    <li><strong>Plan for the boss:</strong> from stage 5, every stage ends with a boss wave (Alchemist, Warlord, Death Knight, or Annihilator). Keep single-target damage near the end of the path.</li>
+    <li><strong>New stages beat raids:</strong> a raid pays the Stage Reward only, never chest Gems. Push new stages first.</li>
+  </ul>
+
+  <aside class="omen-tip-card omen-tip-card--omen" aria-label="Omen says scout first" role="button" tabindex="0" data-pose="assets/characters/omen/omen-studying-strategy.webp" data-react="assets/characters/omen/omen-thumbs-up.webp" title="Tap Omen">
+    <div><strong>Omen says: lose on purpose</strong><p>A failed attempt is free scouting. Watch which waves leak, note the boss, then rebuild. Stamina only goes when you win - so make sure the win is a 3-star win.</p></div>
+    <img src="assets/characters/omen/omen-studying-strategy.webp" alt="Omen, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <!-- 4. TOWERS -->
+  <h3 id="gdf-towers">Towers and What to Try Against Each Rebel</h3>
+  <div class="wa-role-grid">
+    <div class="wa-role-card">
+      <div class="wa-role-title">&#x1F3F9; Arrow line</div>
+      <div class="pet-desc">Arrow Tower (Lv 1) &rarr; Ballista Tower (Lv 2) &rarr; Heavy Ballista Tower (Lv 3). At Lv 4, pick <strong>Musketeer Watchtower</strong> (single-target) or <strong>Ranger Watchtower</strong> (several targets, slows). Lv 5 is the final upgrade.</div>
+    </div>
+    <div class="wa-role-card">
+      <div class="wa-role-title">&#x1F4A3; Cannon line</div>
+      <div class="pet-desc">Cannon Tower (Lv 1) &rarr; Steel Cannon Tower (Lv 2) &rarr; Royal Cannon Tower (Lv 3). At Lv 4, pick <strong>Blazing Artillery</strong> (area damage, burning) or <strong>Frost Artillery</strong> (area damage, slows). Lv 5 is the final upgrade.</div>
+    </div>
+    <div class="wa-role-card">
+      <div class="wa-role-title">&#x1F6E1;&#xFE0F; Barracks</div>
+      <div class="pet-desc">Infantry, Cavalry, and Archer Barracks put soldiers on the field. Your Coat (Thunder Aegis) boosts soldiers and militia.</div>
+    </div>
+  </div>
+  <p class="body-note fish-dim">Counters below are a starting point from early research - nobody has proven the best build yet.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Facing</th><th>Try</th><th>Why</th></tr></thead>
+      <tbody id="gdfCounters"></tbody>
+    </table>
+  </div>
+  <p class="body-note fish-dim"><strong>Rebels reported so far:</strong> <span id="gdfEnemies"></span>.</p>
+
+  <!-- 5. GEAR -->
+  <h3 id="gdf-gear">Grand Defense Gear and Hammers</h3>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Slot</th><th>Piece</th><th>Boosts</th></tr></thead>
+      <tbody id="gdfGear"></tbody>
+    </table>
+  </div>
+  <div class="fish-two">
+    <div class="card card-gold">
+      <p><strong>&#x1F9F1; The gear wall.</strong> From stage 16, all four pieces need a minimum level: Lv 1 for stage 16, Lv 2 for 17, then one more level per stage (Lv 6 at 21, Lv 15 at 30). One weak piece blocks you.</p>
+    </div>
+    <div class="card card-blue">
+      <p><strong>&#x2696;&#xFE0F; Even is forced.</strong> No piece can pass Lv 10, 20, 30, or 40 until the other three catch up. Upgrade all four together.</p>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>All four pieces at</th><th>Total Hammers</th></tr></thead>
+      <tbody id="gdfHammerCost"></tbody>
+    </table>
+  </div>
+  <ul class="tips">
+    <li><strong>Where Hammers come from:</strong> every win or raid pays 10 Hammers times the stage number (stage 12 pays 120).</li>
+    <li><strong>The free run is covered:</strong> wins on stages 1 - 20 pay 2,100 Hammers, more than the 1,848 for Lv 10 on all four pieces - enough for stage 21 and the three refill stages after it (22 - 24 need Lv 7 - 9).</li>
+    <li><strong>Blocked by the wall?</strong> Raid your highest 3-starred stage. A raid costs 10 stamina and pays that stage's Hammers.</li>
+  </ul>
+  <aside class="omen-tip-card omen-tip-card--feline" aria-label="The Feline Flame warns about Hammers" role="button" tabindex="0" data-pose="assets/characters/feline-flame/feline-warning.webp" data-react="assets/characters/feline-flame/feline-cheering.webp" title="Tap The Feline Flame">
+    <div><strong>The Feline Flame says: spend every Hammer</strong><p>Unused Grand Defense Hammers are deleted when the event ends. Dump them into your gear before the final day closes.</p></div>
+    <img src="assets/characters/feline-flame/feline-warning.webp" alt="The Feline Flame, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <!-- 6. REFILLS -->
+  <h3 id="gdf-refills">When a Refill Pays</h3>
+  <div class="card card-blue">
+    <p>A refill costs <strong>1,000 Gems for +10 stamina</strong> (one more win), up to <strong>3 a day</strong>. The extra stage only pays Gems if you 3-star it. Because free stamina already covers stages 1 - 21, every refill effectively buys a stage <strong>after</strong> 21.</p>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Extra stage</th><th>3-star chest</th><th>Refill</th><th>Net</th></tr></thead>
+      <tbody id="gdfRefillTable"></tbody>
+    </table>
+  </div>
+  <div class="wa-role-grid">
+    <div class="wa-role-card">
+      <div class="wa-role-title">&#x1F7E2; Safe - 3 refills on Day 3</div>
+      <div class="pet-desc">Clear 1 - 21 on free stamina, then buy 3 refills for stages 22 - 24. Their gear levels (Lv 7 - 9) are covered by your Hammers. <strong>+3,000 Gems net</strong> if all three are 3-starred.</div>
+    </div>
+    <div class="wa-role-card">
+      <div class="wa-role-title">&#x1F7E1; Stretch - all 9 refills</div>
+      <div class="pet-desc">Buy 3 each day to reach stage 30, for up to <strong>+9,000 Gems net</strong>. Risk: stage 30 needs Lv 15 on all four pieces, and nobody has confirmed your Hammers reach it. A refill you can't use is 1,000 Gems gone.</div>
+    </div>
+  </div>
+  <div class="wa-placeholder-note"><span>Refill prices and chest Gems come from Kingshot Mastery and match the early research. Check the refill price and the chest preview in-game before buying.</span></div>
+
+  <!-- 7. HANDBOOK -->
+  <h3 id="gdf-handbook">Handbook Stars and Milestones</h3>
+  <p class="body-note">Stars come from three places: <strong>1 per win plus 1 per first-clear chest</strong> (a 3-star first clear = 4 stars), <strong>1 per raid</strong>, and <strong>new Handbook entries</strong> (1 - 5 stars each) for buildings you build and Rebels you face.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Stars</th><th>Reward</th></tr></thead>
+      <tbody id="gdfMilestones"></tbody>
+    </table>
+  </div>
+  <div class="callout callout-warn">
+    <span class="callout-label">&#x2753; Do stars carry over?</span>
+    Nobody has confirmed whether Handbook stars carry into the next Grand Defense. Until they do, treat 50 and 100 stars as this run's targets. The 400-star frame and 1,000-star Town Center skin carry permanent bonuses, but they're likely out of reach in one 3-day run.
+  </div>
+
+  <!-- 8. PLANNER -->
+  <h3 id="gdf-planner">Star and Gem Planner</h3>
+  <div class="sg-calc" id="gdfCalc">
+    <p class="body-note fish-dim">Enter where you are (or where you plan to finish). Stages you didn't 3-star are counted as your latest ones. Saved in this browser only.</p>
+    <div class="sg-calc-sub">Quick examples</div>
+    <div class="fish-picks" role="group" aria-label="Load an example">
+      <button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-gdf-preset="free">Free only (21)</button>
+      <button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-gdf-preset="safe">Safe refills (24)</button>
+      <button type="button" class="mt-btn mt-btn-ghost mt-btn-sm" data-gdf-preset="stretch">All refills (30)</button>
+    </div>
+    <div class="sg-calc-grid">
+      <label for="gdfStage">Highest stage cleared <input type="number" id="gdfStage" min="0" max="80" inputmode="numeric"></label>
+      <label for="gdfMiss">Stages short of 3 stars <input type="number" id="gdfMiss" min="0" max="80" inputmode="numeric"></label>
+      <label for="gdfMid">Of those, 40%+ health <input type="number" id="gdfMid" min="0" max="80" inputmode="numeric"></label>
+      <label for="gdfRaids">Raids <input type="number" id="gdfRaids" min="0" max="99" inputmode="numeric"></label>
+      <label for="gdfRefills">Gem refills bought <input type="number" id="gdfRefills" min="0" max="9" inputmode="numeric"></label>
+      <label for="gdfBook">Handbook entry stars <input type="number" id="gdfBook" min="0" max="139" inputmode="numeric"></label>
+    </div>
+    <div class="sg-calc-out" id="gdfCalcOut" aria-live="polite"></div>
+    <div class="mt-btn-row"><button type="button" class="mt-btn mt-btn-ghost" id="gdfCalcReset">Reset</button></div>
+  </div>
+  <div class="wa-placeholder-note"><span>Uses the community-reported formulas above. Raids are counted at your highest 3-starred stage. Handbook entry stars are your own count - the Handbook screen shows them.</span></div>
+
+  <!-- 9. CHECKLIST -->
+  <h3 id="gdf-checklist">Grand Defense Checklist</h3>
+  <div class="sg-calc" id="gdfChk">
+    <p class="body-note fish-dim">Tick items as you go. Progress saves automatically in this browser only.</p>
+    <div id="gdfChkList"></div>
+    <div class="fish-chk-progress" id="gdfChkProgress" aria-live="polite"></div>
+    <div class="mt-btn-row">
+      <button type="button" class="mt-btn mt-btn-ghost" id="gdfChkReset">Clear checklist</button>
+    </div>
+  </div>
+
+  <!-- 10. MISTAKES -->
+  <h3 class="omen-mistake-h3" id="gdf-mistakes"><img class="omen-mistake-face" src="assets/characters/omen/omen-facepalm.webp" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><span>Common Mistakes</span></h3>
+  <div class="tg-mistake-grid" id="gdfMistakes"></div>
+
+  <div class="card card-gold" style="margin-top:18px;">
+    <p><strong>Bottom line:</strong> claim the login stamina every day, clear 21 stages, and make every win a 3-star win. Level all four gear pieces together, spend every Hammer, and only buy a refill for a stage you know you can 3-star.</p>
+  </div>
+
+  <!-- 11. EVIDENCE -->
+  <h3 id="gdf-sources">Research Sources and Evidence</h3>
+  <div class="wa-consensus-grid">
+    <div class="wa-consensus-card wa-confirmed">
+      <div class="wa-consensus-title">&#x2705; Confirmed (In-Game Screens)</div>
+      <ul>
+        <li>Joystick-controlled Governor auto-attacks Rebels; defeated Rebels drop Gold, collected automatically nearby.</li>
+        <li>Gold builds and upgrades buildings on build tiles.</li>
+        <li>Four gear slots (Weapon, Gloves, Coat, Boots), upgraded with Grand Defense Hammers.</li>
+        <li>Challenging a stage costs stamina; none is spent on a loss.</li>
+        <li>Challenge Chests and the Stage Reward depend on remaining Base Health; all three chests unlock Raid.</li>
+        <li>Handbook stars from clears, raids, and new entries; milestones at 50, 100, 150, 200, 250, and a 400-star avatar frame.</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-anecdotal">
+      <div class="wa-consensus-title">&#x1F4AC; Community-Reported (One Main Source)</div>
+      <ul>
+        <li>3 days, 80 stages, unlocks at TC 6.</li>
+        <li>Stamina: 30 to start, +60 per daily login mission; 10 per win; refills 1,000 Gems for +10, 3 a day.</li>
+        <li>Chest thresholds (win, 40%, 80% Base Health) and 3-star Gems (1,000 / 2,000 / 3,000 by stage band).</li>
+        <li>Stars, Hammers per win, gear wall, even-level cap, Hammer costs.</li>
+        <li>Tower lines, barracks, enemy and boss names, Kingdom Defense pass, milestone rewards to 1,000 stars.</li>
+        <li>Unused Hammers are deleted at the end.</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-disputed">
+      <div class="wa-consensus-title">&#x2753; Unknown Until Players Test It</div>
+      <p><strong>Best tower build and order?</strong> No proven build yet. Frost + Blazing Artillery overlap is a popular idea to test.</p>
+      <p style="margin-top:8px;"><strong>Do Handbook stars carry over?</strong> Not confirmed either way.</p>
+      <p style="margin-top:8px;"><strong>Do tower kills drop Gold?</strong> Unconfirmed.</p>
+      <p style="margin-top:8px;"><strong>Can Hammers reach Lv 15 by stage 30?</strong> Hammer costs between Lv 10 and Lv 20 aren't published.</p>
+      <p style="margin-top:8px;"><strong>Power Bonus?</strong> Reported to start at stage 8 with a cap that rises by stage (5 at stage 8, 14 at stage 21, 30 at stage 53). How it ties to account power is unclear.</p>
+    </div>
+  </div>
+
+  <h3>Sources</h3>
+  <ul class="tips fish-sources">
+    <li><strong>Official:</strong> Kingshot in-game Grand Defense screens (How to Play, Event Rules, Event Handbook)</li>
+    <li><strong>Community:</strong> <a href="https://kingshotmastery.com/guides/grand-defense" target="_blank" rel="noopener">Kingshot Mastery - Grand Defense Guide</a> (stamina, Gems, stars, gear, towers, pass, milestones)</li>
+    <li><strong>Community:</strong> Official Kingshot announcement (teapawt)</li>
+    <li><strong>Community:</strong> Reddit - Grand Defense launch discussion</li>
+    <li><strong>Community:</strong> KingshotPro - Grand Defense Star Rating Tracker</li>
+  </ul>
+  <div class="wa-placeholder-note"><span>Screenshots from Rob's game client. This is the event's first run, so expect updates once Kingdom 1625 has played it.</span></div>
+</section>
+
+<div class="divider">&#x2756; &#x2756; &#x2756;</div>
+
+<script>
+// ── GRAND DEFENSE ──
+// GDF_DATA holds every event value for the Grand Defense tab. Edit numbers HERE only.
+const GDF_DATA = {
+  freeStamina: 210,          // 30 starting + 60 login mission x 3 days
+  staminaPerWin: 10,
+  refillCost: 1000,          // Gems per +10 stamina
+  refillMax: 9,              // 3 per day x 3 days
+  passPoints: 200,           // 1 point per stamina spent
+  passGems: 2000,            // free track total
+  hammersPerStage: 10,       // x stage number, per win or raid
+  gearWallFrom: 16,          // stage 16 needs Lv 1, then +1 per stage
+  // 3-star (third first-clear chest) Gems by stage band
+  chestBands: [ { from: 1, to: 20, gems: 1000 }, { from: 21, to: 40, gems: 2000 }, { from: 41, to: 80, gems: 3000 } ],
+  rules: [
+    ['Format', 'Solo PvE tower defense - no alliance score. 3 days, 80 stages, each needs the one before it. Unlocks at TC 6.'],
+    ['Battle Stamina', 'Start with 30, +60 from each day\'s login mission. A win costs 10; a loss costs nothing.'],
+    ['Challenge Chests', 'Chest 1 for a win, Chest 2 at 40% Base Health, Chest 3 at 80%. Chest 3 holds the Gems.'],
+    ['Stage Reward (every win or raid)', '1 star, Hammers (10 x stage number), a 1h speedup, and an XP Part (below TC 30) or Truegold (TC 30+).'],
+    ['Raid', 'Unlocks once all three chests on a stage are claimed. 10 stamina for an instant clear - Stage Reward only, no chest Gems.'],
+    ['Gem refills', '1,000 Gems for +10 stamina, up to 3 a day.'],
+    ['Kingdom Defense pass', '1 point per stamina spent, 200 points to finish. Free track: 2,000 Gems, 28h general speedups, 10 Epic + 1 Mythic General Hero Shards, 2 Lucky Hero Gear Chests, 3 Mythic Conquest Skill Books, 3 Mythic Expedition Skill Manuals, 1 Gold Key. Paid tracks add Hammers and stamina crates.'],
+    ['When it ends', 'Unused Grand Defense Hammers are deleted.']
+  ],
+  counters: [
+    ['Bosses (final wave from stage 5)', 'Musketeer Watchtower', 'Strongest single-target option'],
+    ['Big groups', 'Blazing Artillery', 'Area damage plus burning'],
+    ['Fast enemies', 'Frost Artillery + Ranger Watchtower', 'Both slow enemies down'],
+    ['Flying enemies', 'Arrow line', 'Reported to hit air and ground; the Cannon line is reported as ground only'],
+    ['Mixed waves', 'Frost + Blazing + Musketeer', 'Slow them inside the fire, finish the tough ones']
+  ],
+  enemies: 'Rebel Vanguards, Wolves, Bats, Dire Wolves, Militia, Outlaws, Brigands, Spear Throwers, Savage Hunters, Netherfiends, Rebel Cavalry, Rebel Infantry, Rebel Archers, Crows, Knights, Jungle Rangers, Battering Rams, Catapults, Giant Eagles, Heavy Rams, Heavy Catapults, Cesares units, Cesares Shieldman, Bomb Zealots, Witches, Priests, Witchdoctors, Enchanters. Bosses: Alchemist, Warlord, Death Knight, Annihilator',
+  gear: [
+    ['Weapon', 'Thunder Ripper', 'Your Governor'],
+    ['Gloves', 'Thunder\'s Gift', 'Buildings (towers)'],
+    ['Coat', 'Thunder Aegis', 'Soldiers and militia'],
+    ['Boots', 'Thunder Speed', 'Heroes and beasts in the mode']
+  ],
+  hammerCost: [ [1, 8], [5, 268], [10, 1848], [20, 17368], [30, 65788], [50, 341588] ],
+  milestones: [
+    { stars: 50, reward: '5,000 Gems + 2 Mythic General Hero Shards', gems: 5000 },
+    { stars: 100, reward: 'The Unyielding Line (island decoration)', gems: 0 },
+    { stars: 150, reward: '6,000 Gems + 2 x 8h General Speedups', gems: 6000 },
+    { stars: 200, reward: 'Guard Herald Nameplate', gems: 0 },
+    { stars: 250, reward: '7,000 Gems + 4 Forgehammers', gems: 7000 },
+    { stars: 300, reward: '2 x The Unyielding Line', gems: 0 },
+    { stars: 400, reward: 'Guard Herald Avatar Frame (Squad Defense +2%)', gems: 0 },
+    { stars: 600, reward: 'Big Strider march skin (Solo Hunting March Speed +5%)', gems: 0 },
+    { stars: 1000, reward: 'Battle Machine Town Center skin (Squad Attack +2%)', gems: 0 }
+  ],
+  presets: {
+    free:    { stage: 21, miss: 0, mid: 0, raids: 0, refills: 0, book: 0 },
+    safe:    { stage: 24, miss: 0, mid: 0, raids: 0, refills: 3, book: 0 },
+    stretch: { stage: 30, miss: 0, mid: 0, raids: 0, refills: 9, book: 0 }
+  },
+  checklist: [
+    { group: 'Every day', items: [
+      'Claim the daily login mission for +60 Battle Stamina.',
+      'Spend all stamina on new stages, not raids.',
+      'Spend Hammers evenly across all four gear pieces.'
+    ] },
+    { group: 'Every stage', items: [
+      'Scout a hard stage with a free loss before committing.',
+      'Build early, keep the Governor moving to collect Gold.',
+      'Finish with 80%+ Base Health to claim the Gem chest.',
+      'Build a tower type you haven\'t built yet when it\'s safe (Handbook stars).'
+    ] },
+    { group: 'Before it ends', items: [
+      'Reach 50 Handbook stars (5,000 Gems).',
+      'Claim every free Kingdom Defense pass level.',
+      'Decide on Day 3 refills - only for stages you can 3-star.',
+      'Spend every remaining Hammer.',
+      'Bank the speedups and Truegold for KvK.'
+    ] }
+  ],
+  mistakes: [
+    ['Winning below 80% Base Health', 'The win spends 10 stamina but skips the Gem chest. A failed retry costs nothing.'],
+    ['Leveling one gear piece', 'Stage 16 onward checks all four pieces, and no piece can pass Lv 10 alone. Level them together.'],
+    ['Raiding before you\'re stuck', 'Raids pay no chest Gems. Use them only to farm Hammers past the gear wall.'],
+    ['Skipping the login mission', 'The +60 stamina comes from the daily mission, not the reset. Miss it and you lose 6 stages.'],
+    ['Buying refills on Day 1', 'Every refill really buys a stage after 21. Only buy if you can 3-star it and meet its gear level.'],
+    ['Ending with Hammers', 'Unused Hammers are deleted when the event closes.']
+  ]
+};
+
+// Pure math for the planner (kept separate so it can be tested).
+const GdfMath = {
+  chestGems: function(stage, D) {
+    for (var i = 0; i < D.chestBands.length; i++) { var b = D.chestBands[i]; if (stage >= b.from && stage <= b.to) return b.gems; }
+    return 0;
+  },
+  plan: function(p, D) {
+    var stage = Math.max(0, Math.min(80, p.stage | 0));
+    var miss = Math.max(0, Math.min(stage, p.miss | 0));
+    var mid = Math.max(0, Math.min(miss, p.mid | 0));
+    var three = stage - miss;                    // 3-starred stages = 1..three (misses are the latest ones)
+    var raids = Math.max(0, p.raids | 0);
+    var refills = Math.max(0, Math.min(D.refillMax, p.refills | 0));
+    var book = Math.max(0, p.book | 0);
+    var chest = 0;
+    for (var s = 1; s <= three; s++) chest += GdfMath.chestGems(s, D);
+    // stars: 1 per win + 1 per chest (chest 1 = win), 1 per raid, plus Handbook entries
+    var stars = stage * 2 + mid * 1 + three * 2 + raids + book;
+    var milestoneGems = 0, next = null;
+    D.milestones.forEach(function(m) { if (stars >= m.stars) milestoneGems += m.gems; else if (!next) next = m; });
+    var used = (stage + raids) * D.staminaPerWin;
+    var have = D.freeStamina + refills * 10;
+    var passDone = used >= D.passPoints;
+    var passGems = passDone ? D.passGems : 0;
+    var hammers = D.hammersPerStage * (stage * (stage + 1) / 2) + raids * D.hammersPerStage * three;
+    var nextStage = stage + 1;
+    var gearNeeded = nextStage >= D.gearWallFrom ? nextStage - D.gearWallFrom + 1 : 0;
+    var refillGems = refills * D.refillCost;
+    return {
+      stage: stage, three: three, miss: miss, mid: mid, raids: raids, refills: refills,
+      chest: chest, stars: stars, milestoneGems: milestoneGems, next: next,
+      used: used, have: have, passDone: passDone, passPts: Math.min(used, D.passPoints), passGems: passGems,
+      hammers: hammers, nextStage: nextStage, gearNeeded: gearNeeded,
+      refillGems: refillGems, net: chest + milestoneGems + passGems - refillGems
+    };
+  }
+};
+
+(function() {
+  'use strict';
+  if (!document.getElementById('grand-defense')) return;
+  var D = GDF_DATA;
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function f(n) { return Math.round(n).toLocaleString(); }
+  function store(key, val) {
+    try {
+      if (val === undefined) { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+      if (val === null) { localStorage.removeItem(key); return null; }
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) { return null; }
+    return null;
+  }
+  function toast(msg) {
+    var t = el('giftToast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2000);
+  }
+  function bar(pct, label) { pct = Math.max(0, Math.min(100, pct)); return '<div class="fish-bar" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct + '%"></span></div>'; }
+
+  /* ---------- Static tables ---------- */
+  el('gdfRules').innerHTML = D.rules.map(function(r) { return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+  el('gdfCounters').innerHTML = D.counters.map(function(r) { return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('');
+  el('gdfEnemies').textContent = D.enemies;
+  el('gdfGear').innerHTML = D.gear.map(function(r) { return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('');
+  el('gdfHammerCost').innerHTML = D.hammerCost.map(function(r) { return '<tr><td>Lv ' + r[0] + '</td><td>' + f(r[1]) + '</td></tr>'; }).join('');
+  var refillRows = [];
+  for (var s = 22; s <= 30; s++) {
+    var g = GdfMath.chestGems(s, D);
+    refillRows.push('<tr><td>Stage ' + s + ' (gear Lv ' + (s - D.gearWallFrom + 1) + ')</td><td>' + f(g) + '</td><td>-' + f(D.refillCost) + '</td><td><strong>+' + f(g - D.refillCost) + '</strong></td></tr>');
+  }
+  el('gdfRefillTable').innerHTML = refillRows.join('');
+  el('gdfMilestones').innerHTML = D.milestones.map(function(m) { return '<tr><td><strong>' + f(m.stars) + '</strong></td><td>' + esc(m.reward) + '</td></tr>'; }).join('');
+  el('gdfMistakes').innerHTML = D.mistakes.map(function(m) { return '<div class="tg-mistake-card"><div class="tg-mistake-title">' + esc(m[0]) + '</div><div class="tg-mistake-desc">' + esc(m[1]) + '</div></div>'; }).join('');
+
+  /* ---------- Checklist (auto-saved) ---------- */
+  var CHK_KEY = 'gdf-checklist-v1';
+  var chkSaved = store(CHK_KEY) || {};
+  var total = 0;
+  el('gdfChkList').innerHTML = D.checklist.map(function(g, gi) {
+    return '<div class="sg-calc-sub">' + esc(g.group) + '</div><ul class="bp-check">' + g.items.map(function(t, ii) {
+      var id = 'gdfChk_' + gi + '_' + ii; total++;
+      return '<li><label><input type="checkbox" id="' + id + '"' + (chkSaved[id] ? ' checked' : '') + '><span>' + esc(t) + '</span></label></li>';
+    }).join('') + '</ul>';
+  }).join('');
+  function chkUpdate() {
+    var boxes = el('gdfChkList').querySelectorAll('input'), done = 0, data = {};
+    boxes.forEach(function(b) { if (b.checked) { done++; data[b.id] = 1; } });
+    store(CHK_KEY, data);
+    el('gdfChkProgress').innerHTML = bar(total ? done / total * 100 : 0, 'Checklist progress') + '<div class="fish-dim">' + done + ' of ' + total + ' done</div>';
+  }
+  el('gdfChkList').addEventListener('change', chkUpdate);
+  el('gdfChkReset').addEventListener('click', function() { el('gdfChkList').querySelectorAll('input').forEach(function(b) { b.checked = false; }); chkUpdate(); toast('Checklist cleared'); });
+  chkUpdate();
+
+  /* ---------- Star and Gem Planner ---------- */
+  var CALC_KEY = 'gdf-planner-v1';
+  var FIELDS = { stage: 'gdfStage', miss: 'gdfMiss', mid: 'gdfMid', raids: 'gdfRaids', refills: 'gdfRefills', book: 'gdfBook' };
+  function load(p) { Object.keys(FIELDS).forEach(function(k) { el(FIELDS[k]).value = String(p[k] || 0); }); }
+  function read() { var p = {}; Object.keys(FIELDS).forEach(function(k) { p[k] = Math.max(0, parseInt(el(FIELDS[k]).value, 10) || 0); }); return p; }
+  load(store(CALC_KEY) || D.presets.free);
+
+  function render() {
+    var p = read();
+    store(CALC_KEY, p);
+    var r = GdfMath.plan(p, D);
+    var warn = [];
+    if (r.used > r.have) warn.push('That needs ' + f(r.used) + ' stamina - you only have ' + f(r.have) + ' (' + f(D.freeStamina) + ' free + ' + r.refills + ' refill' + (r.refills === 1 ? '' : 's') + ').');
+    if (p.refills > D.refillMax) warn.push('Refills are capped at 3 a day, ' + D.refillMax + ' in total.');
+    if (r.raids && !r.three) warn.push('Raids need a 3-starred stage first.');
+    var out = el('gdfCalcOut');
+    out.className = 'sg-calc-out ' + (warn.length ? 'warn' : (r.stage ? 'ok' : ''));
+    var nextTxt = r.next ? (f(r.next.stars - r.stars) + ' more to ' + f(r.next.stars) + ' (' + esc(r.next.reward) + ')') : 'Every listed milestone reached';
+    var gearTxt = r.stage >= 80 ? 'All 80 stages cleared' : (r.gearNeeded ? 'Stage ' + r.nextStage + ' needs all four gear pieces at Lv ' + r.gearNeeded : 'No gear level needed for stage ' + r.nextStage);
+    out.innerHTML = bar(r.next ? r.stars / r.next.stars * 100 : 100, 'Stars toward the next milestone') +
+      '<ul class="bp-out-list">' +
+      '<li>Handbook stars: <strong>' + f(r.stars) + '</strong> - ' + nextTxt + '</li>' +
+      '<li>3-star chest Gems: <strong>' + f(r.chest) + '</strong> (' + r.three + ' stage' + (r.three === 1 ? '' : 's') + ')</li>' +
+      '<li>Star milestone Gems: <strong>' + f(r.milestoneGems) + '</strong></li>' +
+      '<li>Free pass: <strong>' + f(r.passPts) + ' / ' + f(D.passPoints) + '</strong> points' + (r.passDone ? ' - complete, ' + f(D.passGems) + ' Gems' : '') + '</li>' +
+      '<li>Refills: <strong>' + (r.refillGems ? '-' : '') + f(r.refillGems) + '</strong> Gems</li>' +
+      '<li>Net Gems: <strong>' + f(r.net) + '</strong></li>' +
+      '<li>Hammers earned: <strong>' + f(r.hammers) + '</strong></li>' +
+      '<li>Stamina used: <strong>' + f(r.used) + ' / ' + f(r.have) + '</strong></li>' +
+      '<li>' + gearTxt + '</li></ul>' +
+      (warn.length ? '<div class="fish-note">&#x26A0;&#xFE0F; ' + warn.map(esc).join(' ') + '</div>' : '') +
+      '<div class="fish-note">Net Gems leave out the Stage Reward speedups and Truegold, and any pass levels below 200 points.</div>';
+  }
+  el('gdfCalc').addEventListener('input', function(e) { if (e.target.tagName === 'INPUT') render(); });
+  el('gdfCalc').addEventListener('click', function(e) {
+    var b = e.target.closest('[data-gdf-preset]'); if (!b) return;
+    load(D.presets[b.getAttribute('data-gdf-preset')]); render();
+  });
+  el('gdfCalcReset').addEventListener('click', function() { store(CALC_KEY, null); load(D.presets.free); render(); toast('Planner reset'); });
+  render();
+})();
+</script>
+
 <!-- ICEFIRE SHOWDOWN LEAGUE -->
 <section id="icefire-showdown" class="tab-panel">
   <div class="section-header">
@@ -12471,6 +12968,7 @@ WAR ACADEMY (LIVE in Kingdom 1625, a KvK-priority kingdom): Long-term progressio
 STRATAGAMESLOTH: Dedicated Kingshot YouTube channel at youtube.com/@StratGameSloth. 100% Kingshot content, verified strategy. Source of our Combat Mechanics deep dive section. Community-verified as reliable. Calculators - Hero Shard Calculator (plan roulette for HoG), Troop Training Calculator (HoG train day planning), Building Calculator (upgrade costs/time), Forgehammer Calculator (gear mastery planning from Bear Hunt), Governor Gear Calculator, VIP Calculator, Truegold Simulator, Truegold Planner. Planning tools - War Academy interactive tech tree with research cost calculator, Event Calendar, Appointment Planner (ministry rotations for R4/R5), Transfer Planner, KvK Match Tracker (K#1625 data included), Kingdom Age Tracker (426+ kingdoms), Interactive Game Map, Message Templates. Databases - Buildings Database, Pets Database, War Academy Database, Hero Stat Comparison tool. Gift Codes - live list with auto-redeem at v2.kingshot.net/auto-redeem.
 
 ALLIANCE MOBILIZATION (new tab, Nov 2026, #alliance-mobilization; rules from the official Kingshot Help Center, point values and league rewards from KingShot Toolkit, vouchers from Kingshot Wiki, some mechanics community-reported - verify in-game): 6-day event every 2 weeks; TC 10 and 15 alliance members required; 9 free mission attempts a day; 4 exclusive missions a day (one 200%, three 120%); public missions on the shared alliance board are 100% and anyone can take them. Unused exclusive missions reportedly don't carry over; refresh cooldowns reportedly about 2 then 5 minutes, then locked until reset once all four are used. EXTRA ATTEMPTS (community-reported, Reddit): grouped prices - attempts 1-3 cost 50 Gems each (150), attempts 4-6 cost 200 each (600), so 6 extras = 750 Gems a day or 4,500 over 6 days (90 missions total with the 9 free); higher attempts cost 1,000 Gems (verify limits in-game). Kingdom 1625 Gem rule: buy 1-3 when you have green missions, think before 4-6, skip 1,000-Gem attempts (save Gems for Hero Roulette on KvK prep Days 2-3). Bonus chests every 200 points after the qualifying personal milestone; chest Gems are random - an offset, not profit. CUSTOM MISSION VOUCHERS: 2 free from alliance monument rewards (eligibility applies), more in paid packs; first eligible pick is 200% if the daily double-points mission is still available, later picks 120%; vouchers don't raise the exclusive limit; use on hard-to-roll green missions only. KINGDOM 1625 POLICY (KvK-first): Mobilization never overlaps KvK prep, so nothing spent here scores twice - refresh missions that want the KvK stockpile. GREEN (take every time): Terror rallies (join and auto-join), gathering, troop training from natural queues (no speedups), beast hunting with natural stamina, the daily 200% and three 120% exclusives. YELLOW (only if already planned): Gem spending missions, top-up missions for packs you were already buying, planned troop promotion, extra attempts 1-6. RED (refresh it): construction/research/general/Master skill speedups (KvK prep Days 1, 2, 5), training speedups (Day 4), Truegold/Tempered Truegold/Truegold Dust (Days 1, 2, 5), Forgehammers (Days 4, 5), Mythic Hero Shards (Days 2, 3), Governor Gear materials (Day 5), Governor Charm materials (Days 1, 3, 4), stamina items (reserve). Example: a 120-hour speedup mission pays 900 points at 200%, but those 7,200 minutes are worth 216,000 KvK prep points. MISSION POINTS (base / 120% / 200%): Terrors 5 = 200/240/400, 10 = 300/360/600; gather 30 million = 240/290/480; troop power 15,000 = 130/160/260, 30,000 = 210/260/420, 120,000 = 430/520/860; beasts 5 = 120/150/240, 10 = 160/200/320, 15 = 200/240/400, 20 = 240/290/480, 30 = 300/360/600; Gems spent 5,000 = 200/240/400, 10,000 = 280/340/560, 15,000 = 360/440/720, 30,000 = 460/560/920, 50,000 = 670/810/1,340; top-up 2,500 = 240/290/480, 7,500 = 400/480/800, 12,500 = 500/600/1,000, 25,000 = 750/900/1,500, 50,000 = 1,050/1,260/2,100; construction speedups 15h = 160 (320 at 200%), 30h = 220 (440), 60h = 300 (600), 120h = 450 (900); Truegold 50 = 290/350/580, 80 = 380/460/760, 100 = 420/510/840, 150 = 500/600/1,000; Forgehammers 10 = 300/360/600, 20 = 400/480/800, 35 = 550/660/1,100; Mythic Hero Shards (specific, General excluded) 10 = 200/240/400, 30 = 320/390/640, 68 = 490/590/980; Governor Gear score 3,000 = 250/300/500, 6,000 = 350/420/700, 8,900 = 430/520/860; Governor Charm score 600 = 200/240/400, 1,200 = 260/320/520, 2,500 = 340/410/680, 4,900 = 440/530/880. GREEN-ONLY DAILY PLAN (example, developed account, natural training only): 200% train 120,000 power 860; 120% 10 Terrors 360; 120% train 30,000 power 260; 120% gather 30M 290; 100% 10 Terrors 300 twice; 100% 10 Beasts 160; 100% gather 30M 240; 100% train 30,000 power 210 = 2,980 a day, 17,880 over 6 days (needs 180,000 troop power a day). TIPS: open Mobilization and accept the mission BEFORE collecting troops or sending marches; join Terror rallies instead of leading (other rally targets don't count); auto-join when offline; gathering great overnight, marches must return before the timer ends; community-reported gathering weights Bread 1x, Wood 1x, Stone 5x, Iron 20x (6M Bread + 6M Wood + 1.2M Stone + 0.3M Iron = 24M toward 30M) - check your counter; accept beast missions before finishing beast Intel missions. Anecdotal: refreshing for four 120,000 troop missions = 2,420 points a day but needs 480,000 power a day - only with natural queues. REWARDS: personal milestones, alliance monuments, personal and alliance ranking, bonus chests, league advancement; leagues Rookie, Junior, Senior, Elite, Legendary; first-place personal ranking rewards Rookie 5 Mythic General Hero Shards + 4,000 Gems, Junior 8 + 5,000, Senior 10 + 6,000, Elite 15 + 8,000, Legendary 20 + 10,000 (plus speedups). Final day: push only for a real reward (next monument, personal milestone, league promotion, avoiding relegation, a clearly better ranking reward) and never with the KvK stockpile. Master Wilson boosts Mobilization scoring - exact values unverified. Tab tools: Troop Power Mission Calculator, Weighted Gathering Calculator, Extra Attempts calculator, Daily Mobilization Checklist (all browser-only), five alliance chat posts.
+GRAND DEFENSE (new tab, Dec 2026, #grand-defense; rules from the in-game Grand Defense screens; numbers mainly from one community guide, Kingshot Mastery - brand new event, untested in Kingdom 1625, verify in-game): 3-day solo PvE tower-defense event, no alliance score, 80 stages in order, unlocks at TC 6. You move your Governor with a joystick; it auto-attacks Rebels, which drop Gold collected nearby; Gold builds and upgrades buildings on build tiles. KINGDOM 1625 POLICY (KvK-first): the event runs on its own Battle Stamina, Gold, Hammers, and Grand Defense Gear - no KvK stockpile cost, so play every free stage; bank the 1h speedups and Truegold it pays for KvK; only buy a stamina refill for a stage you can 3-star. BATTLE STAMINA: start with 30, +60 from each day's login mission (not an automatic reset refill) = 210 free = 21 wins; a win costs 10, a loss costs nothing (failed attempts are free scouting). Gem refills: 1,000 Gems for +10 stamina, up to 3 a day (9 total). CHESTS: Chest 1 = win, Chest 2 = 40% Base Health, Chest 3 = 80% Base Health; Chest 3 Gems on first clear: stages 1-20 = 1,000, 21-40 = 2,000, 41-80 = 3,000. 3-starring all 21 free stages = 22,000 Gems. STAGE REWARD (every win or raid): 1 star, Grand Defense Hammers (10 x stage number), a 1h speedup, and an XP Part (below TC 30) or Truegold (TC 30+). RAID: unlocks once all three chests on a stage are claimed; 10 stamina, Stage Reward only, no chest Gems - use raids only to farm Hammers when stuck. FREE PLAN: Day 1 90 stamina = stages 1-9; Day 2 60 = stages 10-15; Day 3 60 = stages 16-21. REFILLS: each refill effectively buys a stage after 21 (2,000 Gem chest, net +1,000 if 3-starred). Safe option: 3 refills on Day 3 for stages 22-24 (+3,000 net; gear Lv 7-9 is covered by Hammers). Stretch: all 9 for stages 22-30 (+9,000 net), but stage 30 needs Lv 15 on all gear and Hammer coverage past Lv 10 is unconfirmed. GEAR: Weapon Thunder Ripper (Governor), Gloves Thunder's Gift (buildings), Coat Thunder Aegis (soldiers and militia), Boots Thunder Speed (heroes and beasts in the mode). Gear wall from stage 16: stage 16 needs all four pieces at Lv 1, +1 per stage (Lv 6 at 21, Lv 15 at 30). No piece can pass Lv 10, 20, 30, or 40 until the other three reach it - level evenly. Total Hammers to level all four evenly: Lv 1 = 8, Lv 5 = 268, Lv 10 = 1,848, Lv 20 = 17,368, Lv 30 = 65,788, Lv 50 = 341,588. Wins on stages 1-20 pay 2,100 Hammers. Unused Hammers are deleted when the event ends - spend them all. TOWERS: Arrow line - Arrow Tower, Ballista Tower, Heavy Ballista Tower, then Lv 4 branch Musketeer Watchtower (single-target) or Ranger Watchtower (multiple targets, slows), Lv 5 final. Cannon line - Cannon Tower, Steel Cannon Tower, Royal Cannon Tower, then Lv 4 branch Blazing Artillery (area, burning) or Frost Artillery (area, slows), Lv 5 final. 250 Gold to max a tower. Troop buildings: Infantry, Cavalry, Archer Barracks. Counters to TEST (not proven): bosses - Musketeer; big groups - Blazing Artillery; fast enemies - Frost Artillery + Ranger; flying enemies - Arrow line (reported to hit air and ground; Cannon reported ground only); mixed waves - Frost + Blazing + Musketeer. Bosses in the final wave of every stage from 5: Alchemist, Warlord, Death Knight, Annihilator. HANDBOOK STARS: 1 per win + 1 per first-clear chest (3-star first clear = 4 stars), 1 per raid, plus 1-5 per new Handbook entry (buildings built, Rebels faced). 21 stages 3-starred = 84 stars. Milestones: 50 = 5,000 Gems + 2 Mythic General Hero Shards; 100 = The Unyielding Line (island decoration); 150 = 6,000 Gems + 2 x 8h General Speedups; 200 = Guard Herald Nameplate; 250 = 7,000 Gems + 4 Forgehammers; 300 = 2 x The Unyielding Line; 400 = Guard Herald Avatar Frame (Squad Defense +2%); 600 = Big Strider march skin (Solo Hunting March Speed +5%); 1,000 = Battle Machine Town Center skin (Squad Attack +2%). Whether stars carry over to future runs is NOT confirmed. KINGDOM DEFENSE PASS: 1 point per stamina spent, 200 points (20 wins) completes it; free track totals 2,000 Gems, 28h general speedups, 10 Epic + 1 Mythic General Hero Shards, 2 Lucky Hero Gear Chests, 3 Mythic Conquest Skill Books, 3 Mythic Expedition Skill Manuals, 1 Gold Key. Free total: up to 29,000 Gems (22,000 chests + 5,000 at 50 stars + 2,000 pass). UNKNOWN: best tower build and order, star carryover, whether tower kills drop Gold, whether Handbook entries from lost attempts count, Hammer costs between Lv 10 and 20, how the Power Bonus (reported from stage 8, cap rising by stage) ties to account power. Tab tools: Star and Gem Planner, checklist (browser-only).
 ICEFIRE SHOWDOWN LEAGUE (new tab, Nov 2026, #icefire-showdown; rules and points from the in-game Rules page and event mail; brand new event, first run Nov 30 - Dec 6, 2026 UTC; strategy partly from Whiteout Survival's matching Icefire Warhymn League - unverified for Kingshot): week-long solo 1v1 arena. Joining cannot kill or injure real soldiers; soldiers auto-fill with your highest trainable level. SCHEDULE (all times UTC, server time - the guide uses UTC only; the Rules page describes a Monday-Saturday week, but this run opens with a preview day, so each phase lands one day later - based on the in-game countdown and the Dec 6 end date, confirm on the event screen): Mon Nov 30 preview page only (KvK prep Day 1 already running); sign-up Tue Dec 1 - Wed Dec 2, opens at reset 00:00 UTC, Town Center Lv. 30+, set the formation right after or it is an automatic defeat; Qualifier Thu Dec 3 - up to 12 matches in your Zone, out after 3 losses, matchmaking pairs equal win counts; Elimination Fri Dec 4 - top 64 to top 8, best of three; Pinnacle - quarterfinals and semifinals Sat Dec 5, final Sun Dec 6, best of three; formations lock in the final minute before each match. MATCH: 3 squads fight one by one in deployment order, each once, most squad wins takes the match. PARTICIPATION POINTS (added to your current alliance and kingdom; same basis regardless of formation Power; points stay with the alliance or kingdom where earned if you transfer): Qualifier matches 1-3 win 10 / loss 2, 4-6 15/4, 7-9 20/6, 10-12 30/10 (max 225 for 12 wins; 3 straight losses = 6); Elimination match 1 600/400, 2 900/600, 3 1,200/800; Pinnacle match 1 (QF) 1,800/1,200, 2 (SF) 3,000/2,000, 3 (final) 5,000/2,000; champion total 12,725. Alliance and kingdom ranking rewards by mail to members at TC 20+ who log in during the event, based on alliance/kingdom at event end; top Governors ranked on Elimination and Pinnacle results, event-exclusive skin for top ranks. WAGERS: Elimination and Pinnacle; correct = 2x stake, wrong = full refund; Showdown Sigils are not recycled when the event ends (they carry over) - bet on every match. How Sigils are earned is not in the Kingshot rules (in Whiteout Survival: missions, battle mail, win-count chests, ranking; bets up to 200 per entry, 5 entries per matchup; League Shop). KINGDOM 1625 POLICY (KvK-first): this week overlaps KvK prep (Mon-Fri = prep Days 1-5: Mon preview/Day 1, Tue sign-up/Day 2, Wed sign-up/Day 3, Thu Qualifier/Day 4, Fri Elimination/Day 5, Sat QF+SF and Sun final after prep). Everyone TC 30+ should sign up - it costs nothing. Do NOT upgrade Heroes, gear, pets, or Charms to win a match; upgrade only on the prep day that scores it (same-day upgrades also strengthen your squads). No need to train troops - squads fill from your trainable tier; training stays for prep Day 4. Stay in your alliance all week. WHITEOUT SURVIVAL LESSONS (unverified for Kingshot): their match times UTC - Qualifier Wed 12:00-21:00 (10 rounds), Elimination Thu 10:00, 16:00, 22:00, Pinnacle Fri 11:00 and 23:00, final Sat 11:00; permanent stats count (Heroes, gear, pets, research), city war buffs, positions, and president skills do not; stat increases still apply after the Qualifier lineup locks, so Day 4 upgrades done right after reset Thursday may help the Qualifier and Day 5 upgrades the Elimination; if Kingshot uses the same hours this week, the Qualifier runs Thu 12:00-21:00, Elimination Fri 10:00/16:00/22:00, Pinnacle Sat 11:00/23:00, final Sun 11:00. Squad order is disputed: most guides say keep three competitive squads and protect the second-best; Tian Ji approach sacrifices the weakest squad against the enemy's strongest when their lineup is visible. Tab tools: Participation Points Calculator, checklist (browser-only), five alliance chat posts.
 TRUE GOLD - SUPER REFINEMENT / TEMPERED TRUEGOLD (True Gold tab, #super-refinement; community data from ks.h5joy-games.com and Kingshot Guide, Dec 2026 - verify in-game): Tempered Truegold arrives in Kingdom 1625 on Dec 21, 2026. Super Refinement in the Truegold Crucible turns regular Truegold into Tempered Truegold, the material TG6-TG8 building upgrades need; it is the only regular source and is capped at 100 refinements a week. Each refinement gives a random amount. Cost climbs through the week: Tier 1 refinements 1-20 cost 20 Truegold each (avg 1.45 Tempered), Tier 2 21-40 cost 50 (avg 2.15), Tier 3 41-60 cost 100 (avg 3.18), Tier 4 61-80 cost 130 (avg 3.44), Tier 5 81-100 cost 160 (avg 3.71). The first refinement each day is half price at whatever tier the player has reached that week. The weekly count is assumed to reset Monday 00:00 UTC (unconfirmed). The guide shows TWO routines and does not pick one for everyone: Option A One a Day - only the half-price refinement each day, 10 Truegold each, about 70 Truegold a week for about 10 Tempered (about 7 Truegold per Tempered, cheapest), best for players still finishing TG1-TG5 buildings or short on Truegold, slow. Option B Monday-Heavy - Monday all 20 Tier 1 refinements (first half price) = 390 Truegold, then Tuesday-Sunday one half-price Tier 2 refinement a day = 150, total about 540 Truegold for about 42 Tempered a week (about 13 per Tempered), best when main buildings are at TG5 and Truegold is piling up; nearly 8x the Truegold for about 4x the Tempered. Why stop at 26 a week: event point tables score one Tempered Truegold upgrade at 15x a regular Truegold upgrade (Strongest Governor 30,000 vs 2,000; Alliance Brawl 18,750 vs 1,250); both options keep every refinement under 15 Truegold per Tempered, while full-price Tier 2 and above cost more - go past 26 only for speed. KINGDOM 1625 RULE: refining scores nothing; only using Tempered Truegold in a building upgrade scores (30,000 each on KvK prep Days 1, 2, 5). Refine all week, hold Tempered Truegold, spend it on those prep days; never in Strongest Governor, Alliance Brawl, or Alliance Mobilization. Exact Tempered costs per TG6-TG8 upgrade are not listed in the guide - check the building's upgrade screen. The tab has a Super Refinement Planner (Truegold available, optional weekly Truegold income, Tempered goal, Tempered owned; compares weeks and Truegold needed for Option A and Option B; browser-only).
 `;
@@ -12678,6 +13176,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-15', label: 'New Grand Defense tab - the free-stamina plan for 21 stages and up to 29,000 Gems, 3-star tactics, tower counters to test, the gear wall, when a Gem refill pays, Handbook milestones, a Star and Gem Planner, and a checklist.', link: '#grand-defense' },
   { date: '2026-12-13', label: 'Share any section - tap the link icon next to a heading to copy a direct link (it starts with the tab code, like tg- for True Gold or mt- for Mystic Trial)', link: '#tg-super-refinement' },
   { date: '2026-12-13', label: 'Tempered Truegold arrives Dec 21 - new Super Refinement plan on the True Gold tab: how the weekly costs work, two routines (One a Day or Monday-Heavy), the KvK-first hold rule, and a Super Refinement Planner', link: '#super-refinement' },
   { date: '2026-12-13', label: 'Mystic Trial Trial Shop: Governor Gear chests join the shop on Dec 21 - where they fit in your shopping order', link: '#trial-shop' },
@@ -14029,6 +14528,7 @@ const TABS = [
   { id: 'finders-fortune', label: "Finder's Fortune", group: 'Events', desc: '3-day hidden-object event - spend Bones, keep Focusbells, and team up in Finder\'s Fusion.', beacon: true },
   { id: 'fishing',        label: 'Fishing Tournament', group: 'Events', desc: 'Optimize fishing scores, equipment upgrades, and consumable usage - fastest path to 10,000 points, plus a Points Calculator and Bait Planner.', beacon: true },
   { id: 'governor-duel',  label: 'Governor Duel',     group: 'Events', desc: 'Sign up Sunday (TC 30+), set 3 squads with 9 different Heroes, then 10 challenges a day Mon-Sat.', beacon: true },
+  { id: 'grand-defense',  label: 'Grand Defense',     group: 'Events', desc: '3-day solo tower defense on its own stamina - 21 free stages, 3-star every one for Gem chests, level gear evenly, and only buy refills that pay back. Includes a Star and Gem Planner.', beacon: true },
   { id: 'harvest-celebration', label: 'Harvest Celebration', group: 'Events', desc: 'Nov 24-30 cooking event - free Feast Bags from Beasts and gathering, featured dishes first, gift leftovers, stay in your alliance. Includes a Feast Points Estimator.', beacon: true },
   { id: 'icefire-showdown', label: 'Icefire Showdown', group: 'Events', desc: 'Week-long 1v1 arena (Nov 30 - Dec 6) with no troop loss - everyone at TC 30+ signs up, every match scores for the alliance and kingdom, and KvK upgrades wait for their prep day. Includes a Points Calculator.', beacon: true },
   { id: 'moonlit',        label: 'Moonlit Promise',   group: 'Events', desc: 'Month-long special event - lanterns, blessings, and shop priority.' },
@@ -14062,7 +14562,7 @@ const TABS = [
   var CODES = {
     'home': 'home', 'events': 'ev', 'all-out': 'ao', 'alliance-brawl': 'ab', 'alliance-champ': 'ac',
     'alliance-mobilization': 'am', 'bear-hunt': 'bh', 'blizzard-brawl': 'bb', 'champagne-fair': 'cf',
-    'er': 'er', 'finders-fortune': 'ff', 'fishing': 'ft', 'governor-duel': 'gd', 'harvest-celebration': 'hc',
+    'er': 'er', 'finders-fortune': 'ff', 'fishing': 'ft', 'governor-duel': 'gd', 'grand-defense': 'gdf', 'harvest-celebration': 'hc',
     'icefire-showdown': 'is', 'moonlit': 'mp', 'mystic-trial': 'mt', 'strongest-governor': 'sg',
     'swordland': 'sl', 'tri-alliance': 'ta', 'viking': 'vv',
     'kvk': 'kvk', 'truegold': 'tg', 'backpack': 'bp', 'war-academy': 'wa', 'master-academy': 'ma',
