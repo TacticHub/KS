@@ -9198,7 +9198,7 @@ var KVK_PREP = {
     <table class="tg-table">
       <thead><tr><th>Item</th><th>Purpose</th><th>Expires?</th><th>Recommended Action</th></tr></thead>
       <tbody>
-        <tr class="tg-highlight"><td><strong>Buttery Bones</strong></td><td>Pay for stage attempts</td><td><span class="tg-badge tg-warn">Yes</span></td><td>Spend before the event ends</td></tr>
+        <tr class="tg-highlight"><td><strong>Buttery Bones</strong></td><td>Pay for stage attempts</td><td><span class="tg-badge tg-warn">Yes</span></td><td>Spend before the event ends (or trade for Focusbells once Express Mode is unlocked)</td></tr>
         <tr><td><strong>Focusbells</strong></td><td>Purchase extra time</td><td><span class="tg-badge tg-good">No</span></td><td>Save unless needed</td></tr>
         <tr><td><strong>Royal Cans</strong></td><td>Event-related resource</td><td><span class="tg-badge tg-good">No</span></td><td>Keep for future use</td></tr>
         <tr><td><strong>Finder XP</strong></td><td>Reward-track progression</td><td>Event-specific</td><td>Earn through stages</td></tr>
@@ -9239,6 +9239,24 @@ var KVK_PREP = {
     </table>
   </div>
   <div class="wa-placeholder-note">Advisory guidance only, not an official game formula.</div>
+
+  <h3>Express Mode (New - Dec 2026 Update)</h3>
+  <p>Express Mode lets you skip the searching: spend <strong>Focusbells</strong> to clear the current chapter's challenges instantly and claim its rewards.</p>
+  <ul class="tips">
+    <li><strong>Unlock:</strong> Finder's Fortune has to be on its <strong>second run in Kingdom 1625</strong>, and your <strong>[Finder's Way] must reach Lv. 12</strong>.</li>
+    <li><strong>Timing:</strong> switch to Express Mode <strong>before a chapter opens</strong> - you choose per chapter, not mid-stage.</li>
+    <li><strong>New exchange:</strong> once Express Mode is unlocked, the event's main screen has an option to trade <strong>Buttery Bones for Focusbells</strong>.</li>
+    <li>The update also gives objects <strong>larger tap areas</strong> and makes level transitions faster, so manual play is easier too.</li>
+  </ul>
+  <div class="callout callout-tip">
+    <span class="callout-label">&#x1F4A1; Don't Let Bones Expire</span>
+    Buttery Bones vanish when the event ends, but Focusbells carry forward. Once you have Express Mode, trade any Bones you can't use on Day 3 into Focusbells instead of losing them - they'll pay for Extra Time or Express clears next run. Check the exchange rate on the event screen first.
+  </div>
+  <div class="callout callout-info">
+    <span class="callout-label">&#x2696; Express or Play It?</span>
+    Express trades Focusbells for time. Use it on chapters you'd struggle with or don't have time for. Play chapters you can clear by hand yourself and keep the Focusbells. Focusbell costs per chapter aren't confirmed yet - compare the Express cost with what you'd spend on retries and Extra Time.
+  </div>
+  <div class="wa-placeholder-note">From the Dec 2026 update notes - not yet tested in Kingdom 1625. Verify costs and the exchange rate in-game.</div>
 
   <h3>Daily Missions</h3>
   <div class="tg-table-wrap">
@@ -9346,7 +9364,7 @@ var KVK_PREP = {
     </li>
     <li>
       <div class="wa-roadmap-title">Day 3 - Finish and Collect</div>
-      <div class="wa-roadmap-goal">Spend all remaining Buttery Bones before they expire. Finish reachable chapter and co-op milestones, claim every reward, and keep unused Focusbells and Royal Cans.</div>
+      <div class="wa-roadmap-goal">Spend all remaining Buttery Bones before they expire - or, with Express Mode unlocked, trade the leftovers for Focusbells. Finish reachable chapter and co-op milestones, claim every reward, and keep unused Focusbells and Royal Cans.</div>
     </li>
   </ol>
   <div class="card card-gold">
@@ -9358,7 +9376,7 @@ var KVK_PREP = {
       <li>Complete daily object-finding missions</li>
       <li>Participate in Finder's Fusion</li>
       <li>Collect chapter, co-op, and pass rewards</li>
-      <li>Spend Buttery Bones before expiration</li>
+      <li>Spend Buttery Bones before expiration (or trade leftovers for Focusbells with Express Mode)</li>
       <li>Keep Focusbells and Royal Cans</li>
       <li>Save valuable progression items for KvK</li>
     </ul>
@@ -9377,7 +9395,7 @@ var KVK_PREP = {
         <tr><td>Truegold, if available</td><td>Save for the applicable KvK construction or progression phase</td></tr>
         <tr><td>Resource Chests</td><td>Keep unopened until needed</td></tr>
         <tr><td>Focusbells</td><td>Carry forward when not needed</td></tr>
-        <tr class="tg-highlight"><td>Buttery Bones</td><td><strong>Spend during Finder's Fortune</strong></td></tr>
+        <tr class="tg-highlight"><td>Buttery Bones</td><td><strong>Spend during Finder's Fortune</strong> - trade leftovers for Focusbells once Express Mode is unlocked</td></tr>
       </tbody>
     </table>
   </div>
@@ -13190,6 +13208,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-20', label: 'Finder\'s Fortune: new Express Mode - spend Focusbells to clear a chapter instantly (unlocks on the event\'s second run with Finder\'s Way Lv. 12), and trade leftover Buttery Bones for Focusbells instead of letting them expire.', link: '#finders-fortune' },
   { date: '2026-12-20', label: 'Patch notes: skins now earn Hall of Glory Medallions that boost combat stats (Combat tab), Swordland Battle Records show every member\'s points, and allies can put out fires in a teammate\'s burning Town (KvK tab - but not during Viking Vengeance). New Ancient Trial event coming soon - a guide will follow.', link: '#combat' },
   { date: '2026-12-15', label: 'New Grand Defense tab - the free-stamina plan for 21 stages and up to 29,000 Gems, 3-star tactics, tower counters to test, the gear wall, when a Gem refill pays, Handbook milestones, a Star and Gem Planner, and a checklist.', link: '#grand-defense' },
   { date: '2026-12-13', label: 'Share any section - tap the link icon next to a heading to copy a direct link (it starts with the tab code, like tg- for True Gold or mt- for Mystic Trial)', link: '#tg-super-refinement' },
