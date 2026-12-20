@@ -3244,6 +3244,7 @@
 
     <div class="sidebar-divider">Strategy</div>
     <a href="#backpack" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F392;</span>Backpack<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#governor-advisor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F9ED;</span>Governor Advisor<span class="nav-beacon" aria-hidden="true"></span></a>
     <a href="#f2p"><span class="nav-icon">&#x1F4B0;</span>F2P Strategy</a>
     <a href="#transfer"><span class="nav-icon">&#x1F30D;</span>Kingdom Transfer</a>
     <a href="#kvk"><span class="nav-icon">&#x2694;</span>KvK</a>
@@ -8420,6 +8421,23 @@
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
 
 <!-- BACKPACK RESOURCE MANAGEMENT -->
+<!-- GOVERNOR ADVISOR (code lives in advisor/advisor.js and advisor.css, loaded when the tab opens) -->
+<section id="governor-advisor" class="tab-panel">
+  <div class="section-header">
+    <span class="section-icon">&#x1F9ED;</span>
+    <h2>Governor Advisor</h2>
+  </div>
+  <div class="callout callout-info">
+    <span class="callout-label">&#x2139; What This Does</span>
+    Upload a few Backpack screenshots and get a personal read on what to <strong>hold</strong>, what to <strong>use</strong>, and what is actually worth <strong>buying</strong> - without typing in your whole inventory. Pick <strong>KvK readiness</strong> or <strong>Progression</strong> and the advice changes to match.
+  </div>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>New - inventory only for now (speedups, gems, Truegold, Hero XP, stamina, resources). Governor Gear, Charms and Heroes come next. Screenshots are read by AI through our server and are not stored. Advice uses the guide's KvK data and your scan - always double-check big spending decisions in-game.</span></div>
+  <div id="gaApp" aria-live="polite"><p class="ga-intro-loading">Loading the advisor...</p></div>
+  <noscript><p>The Governor Advisor needs JavaScript.</p></noscript>
+</section>
+
+<div class="divider">&#x2756; &#x2756; &#x2756;</div>
+
 <section id="backpack" class="tab-panel">
   <div class="section-header">
     <span class="section-icon">&#x1F392;</span>
@@ -14035,6 +14053,7 @@ WAR ACADEMY (LIVE in Kingdom 1625, a KvK-priority kingdom): Long-term progressio
 STRATAGAMESLOTH: Dedicated Kingshot YouTube channel at youtube.com/@StratGameSloth. 100% Kingshot content, verified strategy. Source of our Combat Mechanics deep dive section. Community-verified as reliable. Calculators - Hero Shard Calculator (plan roulette for HoG), Troop Training Calculator (HoG train day planning), Building Calculator (upgrade costs/time), Forgehammer Calculator (gear mastery planning from Bear Hunt), Governor Gear Calculator, VIP Calculator, Truegold Simulator, Truegold Planner. Planning tools - War Academy interactive tech tree with research cost calculator, Event Calendar, Appointment Planner (ministry rotations for R4/R5), Transfer Planner, KvK Match Tracker (K#1625 data included), Kingdom Age Tracker (426+ kingdoms), Interactive Game Map, Message Templates. Databases - Buildings Database, Pets Database, War Academy Database, Hero Stat Comparison tool. Gift Codes - live list with auto-redeem at v2.kingshot.net/auto-redeem.
 
 ALLIANCE MOBILIZATION (new tab, Nov 2026, #alliance-mobilization; rules from the official Kingshot Help Center, point values and league rewards from KingShot Toolkit, vouchers from Kingshot Wiki, some mechanics community-reported - verify in-game): 6-day event every 2 weeks; TC 10 and 15 alliance members required; 9 free mission attempts a day; 4 exclusive missions a day (one 200%, three 120%); public missions on the shared alliance board are 100% and anyone can take them. Unused exclusive missions reportedly don't carry over; refresh cooldowns reportedly about 2 then 5 minutes, then locked until reset once all four are used. EXTRA ATTEMPTS (community-reported, Reddit): grouped prices - attempts 1-3 cost 50 Gems each (150), attempts 4-6 cost 200 each (600), so 6 extras = 750 Gems a day or 4,500 over 6 days (90 missions total with the 9 free); higher attempts cost 1,000 Gems (verify limits in-game). Kingdom 1625 Gem rule: buy 1-3 when you have green missions, think before 4-6, skip 1,000-Gem attempts (save Gems for Hero Roulette on KvK prep Days 2-3). Bonus chests every 200 points after the qualifying personal milestone; chest Gems are random - an offset, not profit. CUSTOM MISSION VOUCHERS: 2 free from alliance monument rewards (eligibility applies), more in paid packs; first eligible pick is 200% if the daily double-points mission is still available, later picks 120%; vouchers don't raise the exclusive limit; use on hard-to-roll green missions only. KINGDOM 1625 POLICY (KvK-first): Mobilization never overlaps KvK prep, so nothing spent here scores twice - refresh missions that want the KvK stockpile. GREEN (take every time): Terror rallies (join and auto-join), gathering, troop training from natural queues (no speedups), beast hunting with natural stamina, the daily 200% and three 120% exclusives. YELLOW (only if already planned): Gem spending missions, top-up missions for packs you were already buying, planned troop promotion, extra attempts 1-6. RED (refresh it): construction/research/general/Master skill speedups (KvK prep Days 1, 2, 5), training speedups (Day 4), Truegold/Tempered Truegold/Truegold Dust (Days 1, 2, 5), Forgehammers (Days 4, 5), Mythic Hero Shards (Days 2, 3), Governor Gear materials (Day 5), Governor Charm materials (Days 1, 3, 4), stamina items (reserve). Example: a 120-hour speedup mission pays 900 points at 200%, but those 7,200 minutes are worth 216,000 KvK prep points. MISSION POINTS (base / 120% / 200%): Terrors 5 = 200/240/400, 10 = 300/360/600; gather 30 million = 240/290/480; troop power 15,000 = 130/160/260, 30,000 = 210/260/420, 120,000 = 430/520/860; beasts 5 = 120/150/240, 10 = 160/200/320, 15 = 200/240/400, 20 = 240/290/480, 30 = 300/360/600; Gems spent 5,000 = 200/240/400, 10,000 = 280/340/560, 15,000 = 360/440/720, 30,000 = 460/560/920, 50,000 = 670/810/1,340; top-up 2,500 = 240/290/480, 7,500 = 400/480/800, 12,500 = 500/600/1,000, 25,000 = 750/900/1,500, 50,000 = 1,050/1,260/2,100; construction speedups 15h = 160 (320 at 200%), 30h = 220 (440), 60h = 300 (600), 120h = 450 (900); Truegold 50 = 290/350/580, 80 = 380/460/760, 100 = 420/510/840, 150 = 500/600/1,000; Forgehammers 10 = 300/360/600, 20 = 400/480/800, 35 = 550/660/1,100; Mythic Hero Shards (specific, General excluded) 10 = 200/240/400, 30 = 320/390/640, 68 = 490/590/980; Governor Gear score 3,000 = 250/300/500, 6,000 = 350/420/700, 8,900 = 430/520/860; Governor Charm score 600 = 200/240/400, 1,200 = 260/320/520, 2,500 = 340/410/680, 4,900 = 440/530/880. GREEN-ONLY DAILY PLAN (example, developed account, natural training only): 200% train 120,000 power 860; 120% 10 Terrors 360; 120% train 30,000 power 260; 120% gather 30M 290; 100% 10 Terrors 300 twice; 100% 10 Beasts 160; 100% gather 30M 240; 100% train 30,000 power 210 = 2,980 a day, 17,880 over 6 days (needs 180,000 troop power a day). TIPS: open Mobilization and accept the mission BEFORE collecting troops or sending marches; join Terror rallies instead of leading (other rally targets don't count); auto-join when offline; gathering great overnight, marches must return before the timer ends; community-reported gathering weights Bread 1x, Wood 1x, Stone 5x, Iron 20x (6M Bread + 6M Wood + 1.2M Stone + 0.3M Iron = 24M toward 30M) - check your counter; accept beast missions before finishing beast Intel missions. Anecdotal: refreshing for four 120,000 troop missions = 2,420 points a day but needs 480,000 power a day - only with natural queues. REWARDS: personal milestones, alliance monuments, personal and alliance ranking, bonus chests, league advancement; leagues Rookie, Junior, Senior, Elite, Legendary; first-place personal ranking rewards Rookie 5 Mythic General Hero Shards + 4,000 Gems, Junior 8 + 5,000, Senior 10 + 6,000, Elite 15 + 8,000, Legendary 20 + 10,000 (plus speedups). Final day: push only for a real reward (next monument, personal milestone, league promotion, avoiding relegation, a clearly better ranking reward) and never with the KvK stockpile. Master Wilson boosts Mobilization scoring - exact values unverified. Tab tools: Troop Power Mission Calculator, Weighted Gathering Calculator, Extra Attempts calculator, Daily Mobilization Checklist (all browser-only), five alliance chat posts.
+GOVERNOR ADVISOR (new tab, Dec 2026, #governor-advisor): players upload Backpack screenshots (Speedups tab, Resources tab top, optional Overview: Resources) and get personal Prioritize / Evaluate / Maintain-Save / Defer / Not-enough-info cards, choosing KvK readiness or Progression. Phase 1 reads inventory only (speedups by type, packaged gems, Truegold and Dust after the player confirms them, Hero XP, stamina, resources); Governor Gear, Charms and Heroes come in a later update. KvK mode uses the KvK tab's 30 prep points per speedup minute and daily chest targets. Screenshots are read by AI through the guide's server and not stored; only confirmed numbers can be saved, in the player's own browser. 10 scans a day per device. The AI chat also has a 10-questions-a-day limit per device (resets 00:00 UTC).
 FLAMEDRAGON TYRANT (new tab, Dec 2026, #flamedragon; COMING SOON - Kingdom 1625 hasn't had it yet; rules from the official Kingshot Help Center, Aerie bonuses, Crystal Skills, prep bonuses, mission values, and shop prices from community references - verify in-game): cross-Kingdom alliance PvP. Qualifying alliances in a Zone (grouped by development: Hero generation, Truegold buildings, War Academy, Governor Gear and Charms, Pets) fight over the Flamedragon Palace; the Governor with the longest personal occupation time as the occupying rally captain becomes Flamedragon Tyrant (30-day reign, community-reported). Only the occupying rally captain gets personal time; joiners and reinforcers don't; captains can hand off inside the Palace and later time goes to the new captain; put time on one captain. Alliance ranking = combined captains' time. Up to 60 dispatched Governors per qualifying alliance (not per kingdom); TC requirement varies by Zone; joining after sign-up closes = ineligible. REAL ARMY: Palace/Aerie fights cause injuries; direct Town attacks can cause permanent losses and earn no Personal Points; healing costs resources; leaving doesn't heal; unlimited Infirmary only during battle; after exit, overflow above normal capacity can die if injured again. Schedule (UTC): preview ~1 week before; sign-up Mon-Tue; Combatant Dispatch Wed-Thu; Champions' Eve Wed-Sat ending at reset; Eve of Battle Fri-Sun; battlefield opens Sun 11:00 (first 5 minutes locked); Battle Phase Sun 12:00-18:00 (older guides say 5 hours); post-battle 18:00-19:00 no attacks; Tyrant's Gift/Dragon Banquet Sun 18:00-Mon 24:00; Rearmament Sun 18:00-Tue 24:00 (community: Healing Speed +500%, Cost -30%). Champions' Eve: missions -> Governor Chests -> alliance prep progress -> battlefield healing bonuses (community: L1 speed +100%, L2 cost -10%, L3 speed +150%, L4 cost -20%, L5 speed +200%, L6 cost -30%; 50,000 points per stage). Entry: dispatched, squads home, Barricade not burning, nobody in your Embassy. Regions: Border (shields allowed, mines and escorts), Magma Sanctum (shields removed, can't activate), Palace, four Aeries. Aeries alternate ~30 min open/30 min protected; most occupation time in the round wins the next half hour's bonus (community: Blade +50% Attack, Dragon +50% Lethality, Shield +50% Defense, Life +50% Health). Dragonborn Escorts appear when the Palace battle begins and every 30 min (solo marches, no Stamina); Pyrocrystal Mines 15 min after, every 30 min; both in Border Regions; Pyrocrystals reset after the event. Crystal Skills (R4/R5, community data, duration/cooldown): Banner of Dragonroar +25% rally/deployment capacity 30/60 min; Dragonscale Armor +15% Atk/Def for Palace/Aerie defenders 30/60; Dragonblood Healing 10/60; Swiftwing Express +100% march speed 10/30; Dragonborn Gathering +50% 10/30; Dragonsoul Revival 10/30; Dragonbreath Fury 10/20; Firebreath Shield 10/30. Currencies: Dragonclaw Marks (missions, predictions -> Tyrant Prediction and Prediction Shop), Dragon Essence (-> Dragon's Caravan, free Ashen Bounty Pack daily), Pyrocrystals. Daily missions (community): log in 200 Marks, 25 alliance contributions 100, 100,000 training/promotion power 200, gather 10M 100, 10 Terror rallies 200, 10 Beasts 200 = 1,000 Marks + 30 Essence a day, ~6 days. Tyrant Prediction: back up to 3 alliances at 1,000 Marks each (community: 10,000 if right, 500 refund if wrong); free trivia 1,000 Marks per correct answer, close Sun 11:00 UTC. Shop examples: Custom Mythic Hero Gear Chest 10,000 (1), Mithril 4,000 (3), Mythic General Hero Shard 2,000 (5), Forgehammer 1,000 (10), Artisan's Vision 400 (50), Truegold 200 (50), Gilded Threads 80 (250), 1h General Speedup 320 (100). Titles (community): Tyrant +10% Atk/Def/Leth/HP, +5,000 deployment; Bloodwyrm Warlord HP +20%, Wyrmbreath Overlord Lethality +20%, Dragonscale Guard Defense +20%, Dragontooth General Attack +20%, each +2,000 deployment; stack with King/High King; appointments 1-hour cooldown. Dragon Banquet: one hour-long feast by the Tyrant, Sun 18:00-Mon 24:00, can't cancel; 4 table tiers, sit once per table; up to 5 daily likes to the Zone's Tyrant during Rearmament. Battle reports are grouped together since the Dec 2026 update. KINGDOM 1625: works across alliances - VIP, KVK, and MAS may all be on the battlefield; Palace time and Aerie buffs don't pool across alliances; agree before battle which alliance goes for the Palace and which Aeries so they don't fight each other. POLICY (KvK-first): set a healing budget; attacking Towns is a judgment call - ask whether it helps or hurts the next KvK battle (Town attacks score no Personal Points and can kill troops); heal in Rearmament, not with speedups; check Infirmary overflow before other PvP or KvK; Champions' Eve from normal play. Tab tool: Dragonclaw Marks Planner.
 SWORDLAND SUMMIT LEAGUE (new tab, Dec 2026, #swordland-summit; rules from the official Kingshot Help Center FAQ, battlefield values from cross-checked Swordland Showdown guides, season scoring and reward bands community-reported - verify in-game): seasonal Legion tournament on the Swordland Showdown battlefield, same combat and buffs. Six competition weeks plus a seventh display week; no fixed recurring start date - watch Kingdom 1625's event notice. Up to 2 Legions per alliance (Legion 2 needs alliance level 6+ and 40 total member logins in the first event week); 30 Combatants + 20 Substitutes per Legion; Substitutes can enter after the first 3 minutes if there's space. Eligibility: Town Center 16+, not offline more than 5 days before assignment. R5/R4 register; members request one Legion at a time and can change until registration closes; after that the roster and battle windows can't change. Summit shares Legion slots with Showdown: a Summit Legion can't sign up for Showdown until its League matches finish, and a Qualifier loss doesn't free it (it moves to Points Battle). Time slots (UTC): 02:00, 07:00, 12:00, 14:00, 19:00; leadership picks 3 windows, the system sets the match time from both Legions' choices, so be available for all three. Zone up to 192 Legions, min 16; tiers: 0-15 none; 16-127 Royal (top 64 or fewer); 128-191 Royal 1-64, Master 65-128; 192+ adds Diamond 129-192; full tier = four 16-Legion Qualifier groups. Matchmaking Points from the top 20 registered Governors' Squad Power (Combatants and Substitutes; Governor Gear, Hero Gear, Battle Tech, Master Power), snapshot when the roster locks; win rate is NOT a factor. Calendar: preview Fri-Sat before; vote Sun-Mon before registration; Week 1 Tue-Thu sign-up, Fri matchmaking, Sat-Sun Qualifier 1; Weeks 2-4 Qualifiers 2-4 with Points Battles 1-3 on Sundays; Week 5 Championship begins, Points Battle 4 Sunday; Week 6 Championship concludes, Points Battle 5 Friday; Week 7 results. Qualifier: one loss = permanent move to Points Battle (5 rounds, placement only); four straight wins in a full group = Championship (3 rounds, Weeks 5-6; Mythic loss drops to Elite, Elite loss ends the run; last Mythic and Elite teams meet for the title). Community-reported League Points (one guide, provisional): Qualifier win 4/loss 2, Points Battle 2/1, Championship 6 or 12 / 3 or 6 by path; ranking after the top four by League Points, then net Relic Points, then registration Squad Power. Match won by higher Alliance Relic Points. Buildings (first-control alliance pts each / alliance per min / personal per min base): Swordshrine x1 opens ~15 min 9,000/1,800/900; Sanctum x2 6,000/1,200/600; Abbey x4 3,000/600/300; Bell Tower and Royal Stables x1 each 1,200/240/120 at start; Hall of Reformation and Mercenary Camp x1 each 1,200/240/120, open ~15 min; Undercellars spawn later for gathering (community planner: 4,800 pts each; Hall of Reformation 15% reported but unconfirmed). Kills give Personal Relic Points only, no alliance points. Stored points: buildings keep half their generated alliance points; when flipped, that comes off your total and drops as Baggage Trains either side can collect - up to a 20,000-point swing on a 10,000 reserve. Two Sanctums (2,400/min) out-earn the Swordshrine (1,800/min). No permanent troop losses; unlimited event Infirmary; leaving restores troops, 12-minute return wait; Pet battle skill cooldowns reset 00:00 UTC on match day and the next day; alliance territory bonuses don't apply. Match Prediction: up to 3 matches per round, up to 5,000 League Tokens each; right = stake back plus 2x profit, wrong = half the stake back; break-even 20%. Champion Prediction (Champion Tokens) opens on the first day of Qualifier Round 3; failed picks refunded in two halves. Match Missions run 42 days, refresh Monday 00:00 UTC. Shop: tokens not recycled at event end; community priority Mithril and guaranteed Mythic Hero Gear first, then scarce Governor Gear/Charm/Hero Gear materials; Truegold and pet materials rated poor value in July/August 2026 discussions. Transferring kingdoms after sign-up removes you from the roster and its rewards; joining after roster lock doesn't make you eligible; Combatant rewards need actual battle participation. KINGDOM 1625 POLICY (KvK-first): fight free - heal by leaving, not with healing speedups or Gems unless R4/R5 call for it; free teleports first; don't upgrade to win a match; bank shop buys for the KvK prep day where they score. Tab tool: Prediction Calculator.
 DEC 2026 PATCH NOTES (from the in-game update mail, Dec 2026): HALL OF GLORY unlocks at Town Center Lv 15 - permanent skins earn Gallery Points, which raise Gallery Level (level rewards) and hit milestones that award Medallions boosting combat stats; temporary skins don't count. POPULARITY: Likes from profiles, some events, and leaderboards; only Likes after the update count, except earlier Oasis Island Likes. ANCIENT TRIAL (new event, coming soon, no guide tab yet): the Ancient Keeper appears in the Wilderness once the kingdom reaches the required progress; eligible Governors challenge it each day after 00:30 UTC; daily rank is based on the highest damage in a single challenge that day; Daily Participation, Daily Ranking, and Achievement rewards. FORMATIONS can be shared from Town Center Lv 16 and applied straight to a preset. SWORDLAND SHOWDOWN Battle Records show each member's points per battle. SWORDLAND SUMMIT LEAGUE prediction screen and Points Battle tab now have a UTC/local toggle. GUARD STATION: allies can extinguish fires in other Governors' burning Towns on the World Map (Kingdom 1625 guide: don't put out fires during Viking Vengeance). ALLIANCE AFFILIATIONS: R4/R5 can mark other alliances Friendly or Hostile once their alliance reaches Lv 5; map labels color-coded. FINDER'S FORTUNE Express Mode: unlocks on the event's second run in the kingdom with Finder's Way Lv 12; spend Focusbells to clear a chapter instantly; Buttery Bones trade for Focusbells. CHAMPAGNE FAIR has Exchange All for Hero Shards. TRUEGOLD: large Gold-to-Truegold Dust exchanges ask for a second confirmation. BEAR HUNT scheduled trap times have a UTC/local toggle. KINGDOM TRANSFER list shows which kingdoms are in range.
@@ -14121,10 +14140,24 @@ function addBubble(role, html, isLoading) {
   return div;
 }
 
+function deviceToken() {
+  try {
+    var t = JSON.parse(localStorage.getItem('mt-token') || 'null');
+    if (t && /^[a-f0-9]{32}$/.test(t)) return t;
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    t = Array.prototype.map.call(a, function(b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    localStorage.setItem('mt-token', JSON.stringify(t));
+    return t;
+  } catch (e) { return null; }
+}
+
 async function sendToWorker(payloadMessages) {
+  const headers = { 'Content-Type': 'application/json' };
+  const tok = deviceToken();
+  if (tok) headers['X-MT-Token'] = tok;
   return fetch(WORKER_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: headers,
     body: JSON.stringify({ messages: payloadMessages })
   });
 }
@@ -14192,7 +14225,8 @@ async function askAI() {
     let response = await sendToWorker(fullPayload);
 
     if (response.status === 429) {
-      const err = await response.json().catch(() => ({}));
+      const err = await response.clone().json().catch(() => ({}));
+      if (err.limit === 'daily') throw new Error(err.error || 'Daily limit reached. It resets at 00:00 UTC.');
       const waitMatch = /try again in ([\d.]+)s/i.exec(err.error || '');
       const waitSeconds = waitMatch ? Math.ceil(parseFloat(waitMatch[1])) + 1 : 10;
       responseBubble.innerHTML = '&#x23F3; Busy right now - retrying in ' + waitSeconds + 's\u2026';
@@ -14203,6 +14237,7 @@ async function askAI() {
 
     if (!response.ok) {
       const err = await response.json().catch(() => ({}));
+      if (response.status === 429 && err.limit === 'daily') throw new Error(err.error || 'Daily limit reached. It resets at 00:00 UTC.');
       if (response.status === 429) {
         throw new Error('Still busy after retrying. Please wait a moment and ask again.');
       }
@@ -14223,8 +14258,10 @@ async function askAI() {
   } catch (err) {
     responseBubble.className = 'chat-bubble assistant';
     setOmen('error');
-    responseBubble.innerHTML = '<strong>Error:</strong> ' + err.message +
-      '<br><small>Check that your Cloudflare Worker URL is configured correctly.</small>';
+    var daily = /^Daily limit/.test(err.message || '');
+    responseBubble.innerHTML = daily
+      ? '&#x23F3; ' + String(err.message).replace(/</g, '&lt;') + '<br><small>The guide itself is always available - try the search or the tabs.</small>'
+      : '<strong>Error:</strong> ' + err.message + '<br><small>Check that your Cloudflare Worker URL is configured correctly.</small>';
   }
 
   btn.disabled = false;
@@ -14246,6 +14283,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-21', label: 'New Governor Advisor tab - upload your Backpack screenshots and get personal hold / use / buy advice for speedups, gems, Truegold, Hero XP and more. Choose KvK readiness or Progression. Gear and heroes come next.', link: '#governor-advisor' },
   { date: '2026-12-20', label: 'New Flamedragon Tyrant tab (coming soon to Kingdom 1625) - the cross-Kingdom Palace battle that uses your real army: one-captain Tyrant timer, the four Aeries, Pyrocrystals and Crystal Skills, how VIP, KVK, and MAS can work together, healing and Rearmament, predictions and shop, and a Dragonclaw Marks Planner.', link: '#flamedragon' },
   { date: '2026-12-20', label: 'New Swordland Summit tab - the six-week Legion tournament: roster lock and eligibility, tiers and matchmaking, the season calendar, building values and the 20,000-point stored-points swing, a battle plan by phase, predictions and a Prediction Calculator, shop priorities, and transfer risks. Fight free, bank the rest for KvK.', link: '#swordland-summit' },
   { date: '2026-12-20', label: 'Finder\'s Fortune: new Express Mode - spend Focusbells to clear a chapter instantly (unlocks on the event\'s second run with Finder\'s Way Lv. 12), and trade leftover Buttery Bones for Focusbells instead of letting them expire.', link: '#finders-fortune' },
@@ -15674,6 +15712,7 @@ const TABS = [
   { id: 'tri-alliance',   label: 'Tri-Alliance Clash',group: 'Events', desc: 'Three alliances fight for territory and the Temple of Tides.' },
   { id: 'viking',         label: 'Viking Vengeance',  group: 'Events', desc: 'Biweekly 20-wave alliance defense event over roughly 40 minutes.' },
   { id: 'backpack',       label: 'Backpack',          group: 'Strategy', desc: 'What every Backpack item does, which KvK prep day it scores on, hidden Gems, and private planning calculators.', beacon: true },
+  { id: 'governor-advisor', label: 'Governor Advisor', group: 'Strategy', desc: 'Upload Backpack screenshots and get personal hold / use / buy advice - KvK readiness or Progression.', beacon: true },
   { id: 'f2p',            label: 'F2P Strategy',      group: 'Strategy', desc: 'Consistency and efficiency over speed.' },
   { id: 'transfer',       label: 'Kingdom Transfer',  group: 'Strategy', desc: 'You are already in the best kingdom - plus how to recruit strong players (not bullies) to 1625.' },
   { id: 'kvk',            label: 'KvK',               group: 'Strategy', desc: 'Day-by-day prep plan, what to save for which day, minister sign-ups, and battle survival rules.' },
@@ -15701,7 +15740,7 @@ const TABS = [
     'er': 'er', 'finders-fortune': 'ff', 'fishing': 'ft', 'flamedragon': 'fdt', 'governor-duel': 'gd', 'grand-defense': 'gdf', 'harvest-celebration': 'hc',
     'icefire-showdown': 'is', 'moonlit': 'mp', 'mystic-trial': 'mt', 'strongest-governor': 'sg',
     'swordland': 'sl', 'swordland-summit': 'ssl', 'tri-alliance': 'ta', 'viking': 'vv',
-    'kvk': 'kvk', 'truegold': 'tg', 'backpack': 'bp', 'war-academy': 'wa', 'master-academy': 'ma',
+    'kvk': 'kvk', 'truegold': 'tg', 'backpack': 'bp', 'governor-advisor': 'ga', 'war-academy': 'wa', 'master-academy': 'ma',
     'pets': 'pet', 'f2p': 'f2p', 'transfer': 'kt',
     'combat': 'cm', 'heroes': 'hr', 'troops': 'tr',
     'resources': 'cl', 'gift-codes': 'gc', 'tools': 'tc',
@@ -15909,6 +15948,7 @@ const TABS = [
       }
     });
     current = id;
+    try { window.dispatchEvent(new CustomEvent('tabshown', { detail: id })); } catch (e) {}
     var activeBtn = document.getElementById('tabbtn-' + id);
     if (activeBtn && bar.scrollWidth > bar.clientWidth) {
       bar.scrollLeft = activeBtn.offsetLeft - bar.clientWidth / 2 + activeBtn.offsetWidth / 2;
@@ -17630,5 +17670,22 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
+<script>
+/* Governor Advisor: load its code only when the tab is opened */
+(function() {
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var v = '20261220a';
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'advisor/advisor.css?v=' + v; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'advisor/advisor.js?v=' + v; js.defer = true;
+    js.onerror = function() { var a = document.getElementById('gaApp'); if (a) a.innerHTML = '<p class="ga-intro-loading">The advisor could not load. Check your connection and reload.</p>'; loaded = false; };
+    document.body.appendChild(js);
+  }
+  window.addEventListener('tabshown', function(e) { if (e.detail === 'governor-advisor') load(); });
+  var p = document.getElementById('governor-advisor');
+  if (p && p.classList.contains('active')) load();
+})();
+</script>
 </body>
 </html>
