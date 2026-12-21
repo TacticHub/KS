@@ -49,3 +49,10 @@
 .ga-details summary { cursor: pointer; color: var(--gold-light); font-weight: 700; }
 .ga-intro-loading { color: var(--text-dim); font-size: 0.9rem; }
 @media (max-width: 420px) { .ga-goals { grid-template-columns: 1fr; } }
+.ga-goals-3 { grid-template-columns: 1fr 1fr 1fr; }
+.ga-goals-3 .ga-goal { min-height: 48px; justify-content: center; text-align: center; }
+.ga-group { margin-bottom: 16px; }
+.ga-group-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; border-left: 0 !important; }
+.ga-group-head .ga-badge { font-size: 0.78rem; padding: 5px 12px; }
+.ga-sub { font-size: 0.8rem; color: var(--text-dim); }
+@media (max-width: 420px) { .ga-goals-3 { grid-template-columns: 1fr 1fr 1fr; } .ga-goals-3 .ga-goal strong { font-size: 0.8rem; } }

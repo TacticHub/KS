@@ -1,14 +1,17 @@
 /*
- * Kingdom 1625 Governor Advisor - Phase 1 (inventory)
+ * Kingdom 1625 Governor Advisor
  * Loaded on demand when the Governor Advisor tab opens.
  *
- * How it works:
+ * Answers one question: what should this governor focus on BUYING -
+ * for KvK prep, or for natural progression?
+ *
  *   1. The player picks screenshots; they are shrunk in the browser.
  *   2. The Worker (/advisor/extract) asks gpt-4.1 to TRANSCRIBE them:
- *      icons, denominations, counts, overview rows - text only, no math.
- *   3. Everything below does the math (deterministic, testable) and the
- *      advice, using the guide's own KvK prep data (KVK_PREP).
- * Screenshots are never stored. Only the confirmed numbers can be saved,
+ *      icons, counts, gear pieces, hero cards - text only, no math.
+ *   3. Everything below does the math and the advice (deterministic and
+ *      tested), using the guide's own data: KVK_PREP (prep points, days,
+ *      chest targets) and HERO_DATA (generations, recommended stars).
+ * Screenshots are never stored. Only the transcription can be saved,
  * and only in this browser.
  */
 (function (root) {
@@ -16,44 +19,42 @@
 
   /* ================= CORE (no DOM - also used by tests) ================= */
 
-  var BAND_ORDER = ['prioritize', 'evaluate', 'maintain', 'defer', 'info'];
-  var BAND_LABEL = {
-    prioritize: 'Prioritize', evaluate: 'Evaluate', maintain: 'Maintain / Save',
-    defer: 'Defer buying', info: 'Not enough info'
-  };
-
-  var ICON_KEY = {
-    gems: 'gems', truegold_nugget: 'truegold', truegold_dust_pile: 'truegoldDust',
-    hero_xp_potion: 'heroXp', stamina_meat: 'stamina', pet_food: 'petFood',
-    bread: 'bread', wood: 'wood', stone: 'stone', iron: 'iron', gold_coins: 'gold',
-    speedup_general: 'spGeneral', speedup_construction: 'spConstruction',
-    speedup_training: 'spTraining', speedup_research: 'spResearch',
-    speedup_healing: 'spHealing', speedup_learning: 'spLearning'
-  };
-  var SPEEDUP_KEYS = ['spGeneral', 'spConstruction', 'spResearch', 'spTraining', 'spHealing', 'spLearning'];
+  var RULES_VERSION = '2026-12-20.2';
   var NAMES = {
     gems: 'Gems', truegold: 'Truegold', truegoldDust: 'Truegold Dust', heroXp: 'Hero XP',
-    stamina: 'Governor Stamina', petFood: 'Pet Food', bread: 'Bread', wood: 'Wood', stone: 'Stone',
-    iron: 'Iron', gold: 'Gold', spGeneral: 'General speedups', spConstruction: 'Construction speedups',
-    spResearch: 'Research speedups', spTraining: 'Training speedups', spHealing: 'Healing speedups',
-    spLearning: 'Learning speedups'
+    stamina: 'Governor Stamina', petFood: 'Pet Food', bread: 'Bread', wood: 'Wood', stone: 'Stone', iron: 'Iron', gold: 'Gold',
+    spGeneral: 'General speedups', spConstruction: 'Construction speedups', spResearch: 'Research speedups',
+    spTraining: 'Training speedups', spHealing: 'Healing speedups', spLearning: 'Learning speedups',
+    mithril: 'Mithril', forgehammer: 'Forgehammers', widget: 'Widgets', advTaming: 'Advanced Taming Marks', commonTaming: 'Common Taming Marks',
+    shardMythic: 'General Mythic Hero Shards', shardEpic: 'General Epic Hero Shards', shardRare: 'General Rare Hero Shards',
+    portraitMythic: 'Hero-specific Mythic shards', portraitEpic: 'Hero-specific Epic shards', portraitRare: 'Hero-specific Rare shards',
+    satin: 'Satin', gildedThreads: 'Gilded Threads', artisansVision: "Artisan's Vision", gearXp: 'Hero Gear enhancement XP'
   };
-  /* Items whose identity is guessed from an icon alone - always confirmed by the player */
+  var ICON_KEY = {
+    gems: 'gems', truegold_nugget: 'truegold', truegold_dust_pile: 'truegoldDust', hero_xp_potion: 'heroXp',
+    stamina_meat: 'stamina', pet_food: 'petFood', bread: 'bread', wood: 'wood', stone: 'stone', iron: 'iron', gold_coins: 'gold',
+    speedup_general: 'spGeneral', speedup_construction: 'spConstruction', speedup_training: 'spTraining',
+    speedup_research: 'spResearch', speedup_healing: 'spHealing', speedup_learning: 'spLearning',
+    mithril: 'mithril', forgehammer: 'forgehammer', widget: 'widget', adv_taming_mark: 'advTaming', common_taming_mark: 'commonTaming',
+    satin: 'satin', gilded_threads: 'gildedThreads', artisans_vision: 'artisansVision', gear_enhancement_xp: 'gearXp'
+  };
+  var SHARD_RARITY = { orange: 'Mythic', purple: 'Epic', blue: 'Rare' };
+  var HERO_RARITY = { orange: 'Legendary', purple: 'Epic', blue: 'Rare' };
+  var COLOR_RANK = { grey: 0, green: 1, blue: 2, purple: 3, orange: 4, red: 5, none: -1 };
+  var COLOR_WORD = { grey: 'grey', green: 'green', blue: 'blue', purple: 'purple (Epic)', orange: 'orange', red: 'red', none: 'unknown' };
+  var SPEEDUP_KEYS = ['spGeneral', 'spConstruction', 'spResearch', 'spTraining', 'spHealing', 'spLearning'];
   var ALWAYS_CONFIRM = { truegold: 1, truegoldDust: 1 };
   var CONF_RANK = { high: 2, medium: 1, low: 0 };
+  var SLOT_ROW = { top_left: 'top', top_right: 'top', middle_left: 'middle', middle_right: 'middle', bottom_left: 'bottom', bottom_right: 'bottom' };
 
-  /* "308,492" -> 308492 | "13.21K" -> 13210 (approx) | "" -> null */
   function parseNumber(text) {
     var t = String(text == null ? '' : text).replace(/\s+/g, '').replace(/,/g, '');
     if (!t) return null;
     var m = /^(\d+(?:\.\d+)?)([KMB])?$/i.exec(t);
     if (!m) return null;
     var mult = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] || '').toUpperCase()] || 1;
-    var value = Math.round(parseFloat(m[1]) * mult);
-    return { value: value, approx: !!m[2] };
+    return { value: Math.round(parseFloat(m[1]) * mult), approx: !!m[2] };
   }
-
-  /* "85 day(s)6 hr(s)42 min(s)" -> 122802 minutes | "1 hr(s)" -> 60 */
   function parseDuration(text) {
     var t = String(text == null ? '' : text).toLowerCase();
     var re = /(\d+(?:\.\d+)?)\s*(day|d\b|hr|hour|h\b|min|m\b)/g, m, total = 0, found = false;
@@ -64,117 +65,159 @@
     }
     return found ? Math.round(total) : null;
   }
-
-  /* Tile denomination: "1 K" -> 1000, "" -> 1 (no label = count is the amount) */
   function parseDenomination(text) {
     var t = String(text == null ? '' : text).trim();
     if (!t) return 1;
     var n = parseNumber(t);
     return n ? n.value : null;
   }
-
   function worse(a, b) { return CONF_RANK[a] <= CONF_RANK[b] ? a : b; }
+  function squash(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
 
   /*
-   * screens: the Worker's transcription. confirmations: { key: { value } | { rejected: true } }
-   * Returns a snapshot of normalized values with evidence, coverage, conflicts, and review items.
+   * Overlapping screenshots repeat tiles and cards. The same item can't
+   * appear twice in ONE screenshot unless it really is two items, so for
+   * each signature we keep the highest count seen in any single image.
    */
-  function buildSnapshot(screens, confirmations) {
+  function dedupe(list, sigOf) {
+    var perImage = {}, order = [], first = {};
+    list.forEach(function (x) {
+      var sig = sigOf(x), k = sig + '@' + x._img;
+      if (!(sig in first)) { first[sig] = []; order.push(sig); }
+      perImage[k] = (perImage[k] || 0) + 1;
+      if (first[sig].length < perImage[k]) first[sig].push(x);
+    });
+    var out = [], dropped = list.length;
+    order.forEach(function (sig) { out = out.concat(first[sig]); });
+    return { items: out, duplicates: dropped - out.length };
+  }
+
+  function starsOf(c) { return (c.stars_full || 0) + (c.stars_partial ? 0.5 : 0); }
+
+  function heroCandidates(card, heroData) {
+    var gen = parseInt(String(card.season_badge || '').replace(/\D/g, ''), 10);
+    if (!gen || !heroData) return [];
+    var cls = String(card.troop_class || '').toLowerCase(), rar = HERO_RARITY[card.rarity_color];
+    return heroData.filter(function (h) {
+      return h.generation === gen && String(h.troopType).toLowerCase() === cls && (!rar || h.rarity === rar);
+    });
+  }
+
+  function buildSnapshot(screens, confirmations, heroData) {
     confirmations = confirmations || {};
-    var grid = {}, gridConf = {}, gridEvidence = {};
-    var overview = {}, seenGridTile = {};
-    var types = {}, unidentified = 0, chests = 0, duplicates = 0, partialResourceTiles = 0;
+    var heroPick = confirmations.heroes || {};
+    var tiles = [], rows = {}, gearRaw = [], cardRaw = [], types = {};
+    var unidentified = 0, chests = 0, partialResourceTiles = 0;
 
     (screens || []).forEach(function (s) {
       types[s.screen_type] = (types[s.screen_type] || 0) + 1;
       (s.entries || []).forEach(function (e) {
-        var key = ICON_KEY[e.icon];
-        if (e.kind === 'grid_item') {
-          var sig = s.screen_type + '|' + e.icon + '|' + String(e.denomination_text).replace(/\s+/g, '') + '|' + String(e.count_text).replace(/\s+/g, '');
-          if (seenGridTile[sig]) { duplicates++; return; }
-          seenGridTile[sig] = 1;
-          var count = parseNumber(e.count_text);
-          if (e.icon === 'resource_chest' || e.icon === 'gold_bar_mystery_chest') { if (count) chests += count.value; return; }
-          if (!key || !count) { unidentified++; return; }
-          var amount;
-          if (key.indexOf('sp') === 0) {
-            var mins = parseDuration(e.denomination_text);
-            if (mins === null) { unidentified++; return; }
-            amount = mins * count.value;
-          } else {
-            if (/^(bread|wood|stone|iron|gold)$/.test(key)) { partialResourceTiles++; return; } /* overview is the reliable total */
-            var d = parseDenomination(e.denomination_text);
-            if (d === null) { unidentified++; return; }
-            amount = d * count.value;
-          }
-          grid[key] = (grid[key] || 0) + amount;
-          gridConf[key] = gridConf[key] ? worse(gridConf[key], e.confidence) : e.confidence;
-          (gridEvidence[key] = gridEvidence[key] || []).push((e.denomination_text ? e.denomination_text + ' x ' : '') + e.count_text);
-        } else if (e.kind === 'overview_row') {
-          if (!key) { unidentified++; return; }
-          var row = { conf: e.confidence, label: e.label_text };
-          if (key.indexOf('sp') === 0) {
-            row.minutes = parseDuration(e.count_text);
-            row.raw = e.count_text;
-          } else {
-            row.items = parseNumber(e.items_text);
-            row.inStock = parseNumber(e.in_stock_text);
-            row.raw = 'Items ' + (e.items_text || 'blank') + ', In Stock ' + (e.in_stock_text || 'blank');
-          }
-          overview[key] = row;
-        }
+        var x = Object.assign({ _img: s.image_index, _screen: s.screen_type }, e);
+        if (e.kind === 'grid_item') tiles.push(x);
+        else if (e.kind === 'overview_row') rows[ICON_KEY[e.icon] || ('?' + e.label_text)] = x;
+        else if (e.kind === 'gear_piece') gearRaw.push(x);
+        else if (e.kind === 'hero_card') cardRaw.push(x);
       });
     });
 
+    var dt = dedupe(tiles, function (t) { return t._screen + '|' + t.icon + '|' + (t.rarity_color || '') + '|' + squash(t.denomination_text) + '|' + squash(t.count_text); });
+    var grid = {}, gridConf = {}, gridEvidence = {};
+    function add(key, amount, conf, ev) {
+      grid[key] = (grid[key] || 0) + amount;
+      gridConf[key] = gridConf[key] ? worse(gridConf[key], conf) : conf;
+      (gridEvidence[key] = gridEvidence[key] || []).push(ev);
+    }
+    dt.items.forEach(function (e) {
+      var count = parseNumber(e.count_text);
+      if (!count) { unidentified++; return; }
+      if (e.icon === 'chest') { chests += count.value; return; }
+      if (e.icon === 'hero_shard_general' || e.icon === 'hero_shard_portrait') {
+        var r = SHARD_RARITY[e.rarity_color];
+        if (!r) { unidentified++; return; }
+        add((e.icon === 'hero_shard_general' ? 'shard' : 'portrait') + r, count.value, e.confidence, e.count_text);
+        return;
+      }
+      var key = ICON_KEY[e.icon];
+      if (!key) { unidentified++; return; }
+      if (key.indexOf('sp') === 0) {
+        var mins = parseDuration(e.denomination_text);
+        if (mins === null) { unidentified++; return; }
+        add(key, mins * count.value, e.confidence, e.denomination_text + ' x ' + e.count_text);
+        return;
+      }
+      if (/^(bread|wood|stone|iron|gold)$/.test(key)) { partialResourceTiles++; return; }
+      var d = parseDenomination(e.denomination_text);
+      if (d === null) { unidentified++; return; }
+      add(key, d * count.value, e.confidence, (e.denomination_text ? e.denomination_text + ' x ' : '') + e.count_text);
+    });
+
     var values = {}, conflicts = [];
-    function put(key, v) { values[key] = v; }
-
     SPEEDUP_KEYS.forEach(function (k) {
-      var g = grid[k], o = overview[k];
+      var g = grid[k], o = rows[k], om = o ? parseDuration(o.count_text) : null;
       if (g != null) {
-        put(k, { value: g, unit: 'min', approx: false, source: 'Backpack Speedups tab', conf: gridConf[k], evidence: gridEvidence[k] });
-        if (o && o.minutes != null && Math.abs(o.minutes - g) > Math.max(5, g * 0.01)) {
-          conflicts.push({ key: k, a: g, b: o.minutes, note: 'Speedups tab and Overview disagree' });
-        }
-      } else if (o && o.minutes != null) {
-        put(k, { value: o.minutes, unit: 'min', approx: false, source: 'Overview: Speedups', conf: o.conf, evidence: [o.raw] });
+        values[k] = { value: g, unit: 'min', source: 'Backpack Speedups tab', conf: gridConf[k], evidence: gridEvidence[k] };
+        if (om != null && Math.abs(om - g) > Math.max(5, g * 0.01)) conflicts.push({ key: k, a: g, b: om });
+      } else if (om != null) {
+        values[k] = { value: om, unit: 'min', source: 'Overview: Speedups', conf: o.confidence, evidence: [o.count_text] };
       }
     });
-
-    ['gems', 'truegold', 'truegoldDust'].forEach(function (k) {
-      if (grid[k] != null) put(k, { value: grid[k], approx: false, source: 'Backpack Resources tab', conf: gridConf[k], evidence: gridEvidence[k] });
+    Object.keys(grid).forEach(function (k) {
+      if (values[k] || /^(heroXp|stamina|petFood)$/.test(k)) return;
+      values[k] = { value: grid[k], source: 'Backpack', conf: gridConf[k], evidence: gridEvidence[k] };
     });
-
-    /* Resources: Overview "In Stock" is the total available; Items is backpack items only. Never add them. */
     ['heroXp', 'stamina', 'petFood', 'bread', 'wood', 'stone', 'iron', 'gold'].forEach(function (k) {
-      var o = overview[k], g = grid[k];
-      if (o && (o.inStock || o.items)) {
-        var main = o.inStock || o.items;
-        put(k, { value: main.value, approx: main.approx, source: 'Overview: Resources (' + (o.inStock ? 'In Stock' : 'Items') + ')',
-          conf: o.conf, evidence: [o.raw], itemsValue: o.items ? o.items.value : null, backpackExact: g != null ? g : null });
+      var o = rows[k], g = grid[k];
+      var items = o ? parseNumber(o.items_text) : null, stock = o ? parseNumber(o.in_stock_text) : null;
+      if (stock || items) {
+        var main = stock || items;
+        values[k] = { value: main.value, approx: main.approx, source: 'Overview: Resources (' + (stock ? 'In Stock' : 'Items') + ')', conf: o.confidence, evidence: [o.items_text + ' / ' + o.in_stock_text], itemsValue: items ? items.value : null };
       } else if (g != null) {
-        put(k, { value: g, approx: false, source: 'Backpack Resources tab (items only)', conf: gridConf[k], evidence: gridEvidence[k], itemsOnly: true });
-      } else if (o) {
-        put(k, { value: null, blank: true, source: 'Overview: Resources', conf: o.conf, evidence: [o.raw] });
+        values[k] = { value: g, source: 'Backpack (items only)', conf: gridConf[k], evidence: gridEvidence[k], itemsOnly: true };
       }
     });
 
-    /* Player confirmations */
+    /* Governor Gear: one piece per slot (keep the most confident reading) */
+    var gear = {};
+    gearRaw.forEach(function (g) {
+      if (!SLOT_ROW[g.slot]) return;
+      if (!gear[g.slot] || CONF_RANK[g.confidence] > CONF_RANK[gear[g.slot].confidence]) gear[g.slot] = g;
+    });
+    var gearList = Object.keys(gear).map(function (slot) {
+      var g = gear[slot], tier = parseInt(String(g.tier_text || '').replace(/\D/g, ''), 10) || 0;
+      return { slot: slot, row: SLOT_ROW[slot], color: g.rarity_color, tier: tier, stars: g.stars_full || 0, charms: g.charm_count || 0,
+        rank: (COLOR_RANK[g.rarity_color] || 0) * 100 + tier * 10 + (g.stars_full || 0), conf: g.confidence };
+    });
+
+    /* Heroes */
+    var dc = dedupe(cardRaw, function (c) { return [c.troop_class, c.rarity_color, squash(c.season_badge), squash(c.level_text), c.stars_full, c.stars_partial, c.locked, squash(c.shard_progress_text)].join('|'); });
+    var sigCount = {};
+    var heroes = dc.items.map(function (c) {
+      var sig = [c.troop_class, c.rarity_color, squash(c.season_badge), squash(c.level_text), c.stars_full, c.stars_partial, c.locked].join('|');
+      sigCount[sig] = (sigCount[sig] || 0) + 1;
+      var id = sig + '#' + sigCount[sig];
+      var cands = heroCandidates(c, heroData), name = null, ambiguous = false;
+      if (heroPick[id]) name = heroPick[id];
+      else if (cands.length === 1) name = cands[0].name;
+      else if (cands.length > 1) ambiguous = true;
+      var lv = parseInt(String(c.level_text || '').replace(/\D/g, ''), 10) || null;
+      return { id: id, cls: c.troop_class, color: c.rarity_color, gen: parseInt(String(c.season_badge || '').replace(/\D/g, ''), 10) || null,
+        level: lv, stars: starsOf(c), locked: !!c.locked, progress: c.shard_progress_text || '', name: name, ambiguous: ambiguous,
+        candidates: cands.map(function (h) { return h.name; }) };
+    });
+
     var review = [];
     Object.keys(values).forEach(function (k) {
-      var v = values[k], c = confirmations[k];
-      if (c && c.rejected) { delete values[k]; return; }
-      if (c && typeof c.value === 'number') { v.value = c.value; v.confirmed = true; v.conf = 'high'; return; }
-      if (v.blank) return;
-      if (ALWAYS_CONFIRM[k] || v.conf !== 'high') {
-        review.push({ key: k, name: NAMES[k], value: v.value, unit: v.unit || '', reason: ALWAYS_CONFIRM[k] ? 'identity' : 'readability' });
-      }
+      var v = values[k], cf = confirmations[k];
+      if (cf && cf.rejected) { delete values[k]; return; }
+      if (cf && typeof cf.value === 'number') { v.value = cf.value; v.confirmed = true; v.conf = 'high'; return; }
+      if (ALWAYS_CONFIRM[k] || v.conf !== 'high') review.push({ key: k, name: NAMES[k] || k, value: v.value, unit: v.unit || '', reason: ALWAYS_CONFIRM[k] ? 'identity' : 'readability' });
+    });
+    heroes.forEach(function (h) {
+      if (h.ambiguous) review.push({ key: 'hero:' + h.id, hero: true, name: 'Season ' + h.gen + ' ' + h.cls + ' hero (' + h.stars + ' stars)', options: h.candidates });
     });
 
-    return {
-      at: Date.now(), types: types, values: values, conflicts: conflicts, review: review,
-      unidentified: unidentified, chests: chests, duplicates: duplicates, partialResourceTiles: partialResourceTiles
-    };
+    return { at: Date.now(), types: types, values: values, gear: gearList, heroes: heroes, conflicts: conflicts, review: review,
+      unidentified: unidentified, chests: chests, duplicates: dt.duplicates + dc.duplicates, partialResourceTiles: partialResourceTiles };
   }
 
   function sumKeys(values, keys) {
@@ -182,7 +225,6 @@
     keys.forEach(function (k) { if (values[k] && values[k].value != null) { t += values[k].value; any = true; } });
     return any ? t : null;
   }
-
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   function days(min) {
     var d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = Math.round(min % 60);
@@ -192,159 +234,218 @@
     if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
     if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
     if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
-    return String(n);
+    return String(Math.round(n));
   }
 
-  /*
-   * Recommendation rules (versioned). goal: 'kvk' | 'progression'.
-   * kvk = KVK_PREP from the guide (points per speedup minute, chest targets, scoring days).
-   */
-  var RULES_VERSION = '2026-12-20.1';
+  /* ---------- KvK prep coverage ---------- */
+  /* Which inventory keys score in prep, using the guide's own points and days */
+  var PREP_ITEMS = [
+    { key: 'mithril', pts: 'mithril' }, { key: 'widget', pts: 'widget' }, { key: 'forgehammer', pts: 'forgehammer' },
+    { key: 'advTaming', pts: 'advTaming' }, { key: 'commonTaming', pts: 'commonTaming' },
+    { key: 'shardMythic', pts: 'mythicShard' }, { key: 'shardEpic', pts: 'epicShard' }, { key: 'shardRare', pts: 'rareShard' },
+    { key: 'truegold', pts: 'truegold', confirm: true }, { key: 'truegoldDust', pts: 'tgDust', confirm: true },
+    { key: 'spConstruction', pts: 'speedupMin', scores: 'speedConstruction' }, { key: 'spResearch', pts: 'speedupMin', scores: 'speedResearch' },
+    { key: 'spTraining', pts: 'speedupMin', scores: 'speedTraining' }, { key: 'spGeneral', pts: 'speedupMin', scores: 'speedGeneral' }
+  ];
 
-  function evaluate(snapshot, goal, kvk) {
-    var v = snapshot.values, cards = [];
-    var speedPts = 30, topAll = 0, top125 = 0, top4 = 0, ptsSource = 'the KvK tab';
-    if (kvk && kvk.points) {
-      kvk.points.forEach(function (p) { if (p.key === 'speedupMin' && p.pts) speedPts = p.pts; });
-      kvk.chests.forEach(function (c) { var t = c.t[c.t.length - 1]; topAll += t; if (c.day === 1 || c.day === 2 || c.day === 5) top125 += t; if (c.day === 4) top4 = t; });
+  function prepCoverage(values, kvk) {
+    if (!kvk || !kvk.points || !kvk.chests) return null;
+    var pts = {}; kvk.points.forEach(function (p) { pts[p.key] = p; });
+    var need = {}, target = {}, used = {};
+    kvk.chests.forEach(function (c) { target[c.day] = c.t[c.t.length - 1]; need[c.day] = target[c.day]; used[c.day] = []; });
+    var items = [];
+    PREP_ITEMS.forEach(function (it) {
+      var v = values[it.key], p = pts[it.pts];
+      if (!v || !v.value || !p || !p.pts) return;
+      if (it.confirm && !v.confirmed) return;
+      var d = (it.scores && kvk.scores && kvk.scores[it.scores]) || p.days;
+      items.push({ key: it.key, qty: v.value, each: p.pts, days: d.slice(), total: v.value * p.pts });
+    });
+    /* Least flexible items first, then highest value; each unit fills the neediest day it can score on */
+    items.sort(function (a, b) { return a.days.length - b.days.length || b.each - a.each; });
+    var surplus = 0;
+    items.forEach(function (it) {
+      var left = it.qty;
+      while (left > 0) {
+        var best = null;
+        it.days.forEach(function (d) { if (need[d] > 0 && (best === null || need[d] > need[best])) best = d; });
+        if (best === null) break;
+        var units = Math.min(left, Math.ceil(need[best] / it.each));
+        need[best] -= units * it.each; left -= units;
+        used[best].push({ key: it.key, pts: units * it.each });
+        if (need[best] < 0) need[best] = 0;
+      }
+      surplus += left * it.each;
+    });
+    var total = items.reduce(function (s, it) { return s + it.total; }, 0);
+    var rows = Object.keys(target).map(Number).sort().map(function (d) {
+      return { day: d, target: target[d], short: need[d], covered: Math.min(1, (target[d] - need[d]) / target[d]), from: used[d] };
+    });
+    return { rows: rows, total: total, surplus: surplus, topAll: rows.reduce(function (s, r) { return s + r.target; }, 0), items: items };
+  }
+
+  function bestBuysForDay(day, kvk) {
+    return kvk.points.filter(function (p) { return p.pts && p.days.indexOf(day) >= 0; })
+      .sort(function (a, b) { return b.pts - a.pts; }).slice(0, 3);
+  }
+
+  /* ---------- Hero targets from the Heroes tab ---------- */
+  function targetStars(hero, spend) {
+    var ri = hero && hero.recommendedInvestment;
+    if (!ri) return { stars: null, text: '' };
+    var key = spend === 'big' ? 'whale' : spend === 'mid' ? 'midSpender' : 'f2p';
+    var t = ri[key] || ri.f2p || '';
+    if (/^max\b/i.test(t)) return { stars: 5, text: t };
+    if (/^skip/i.test(t)) return { stars: 0, text: t };
+    var m = /(\d)\s*-?\s*star/i.exec(t);
+    return { stars: m ? Number(m[1]) : null, text: t };
+  }
+
+  /* ---------- Recommendations ---------- */
+  function evaluate(snapshot, goal, spend, kvk, heroData) {
+    var v = snapshot.values, kvkMode = goal === 'kvk';
+    var first = [], next = [], skip = [], check = [];
+    var byName = {}; (heroData || []).forEach(function (h) { byName[h.name] = h; });
+
+    var cov = prepCoverage(v, kvk);
+    var shortDays = cov ? cov.rows.filter(function (r) { return r.short > 0; }) : [];
+
+    /* Gear analysis */
+    var gear = snapshot.gear || [], gearCard = null;
+    if (gear.length >= 4) {
+      var rowsG = {};
+      gear.forEach(function (g) { (rowsG[g.row] = rowsG[g.row] || []).push(g); });
+      var pairs = Object.keys(rowsG).map(function (r) {
+        var a = rowsG[r]; return { row: r, avg: a.reduce(function (s, g) { return s + g.rank; }, 0) / a.length, pieces: a };
+      }).sort(function (a, b) { return a.avg - b.avg; });
+      var weakest = pairs[0], strongest = pairs[pairs.length - 1];
+      var desc = function (g) { return COLOR_WORD[g.color] + (g.tier ? ' T' + g.tier : '') + ' ' + g.stars + '\u2605'; };
+      var gearEv = gear.map(function (g) { return g.slot.replace('_', ' ') + ': ' + desc(g); });
+      ['satin', 'gildedThreads', 'artisansVision'].forEach(function (k) { if (v[k]) gearEv.push('You hold ' + fmt(v[k].value) + ' ' + NAMES[k]); });
+      var uneven = strongest.avg - weakest.avg >= 5;
+      gearCard = { key: 'gear', title: 'Governor Gear materials', link: '#combat', evidence: gearEv,
+        why: 'Gear is permanent Attack and Defense for every march. Your weakest pair is the ' + weakest.row + ' row (' + weakest.pieces.map(desc).join(', ') + ')' +
+          (uneven ? ' - behind your ' + strongest.row + ' row, so it\'s the cheapest place to gain.' : '. Your pieces are fairly even, so upgrade pairs together.') +
+          ' Tap that piece in-game to see which material actually blocks the next upgrade - buy that one, not the others.' +
+          (kvkMode ? ' Do the upgrade on prep Day 5, when Governor Gear scores. The Mystic Trial store adds Governor Gear chests from Dec 21.' : ''),
+        strong: uneven || gear.every(function (g) { return COLOR_RANK[g.color] <= 3; }) };
+    } else {
+      check.push({ key: 'gear', title: 'Governor Gear', link: '#combat', evidence: [], why: 'Add your Governor Profile screenshot to see which gear to buy materials for.' });
     }
-    var kvkMode = goal === 'kvk';
 
-    /* --- Speedups that score in prep (General, Construction, Research, Training) --- */
-    var prepKeys = ['spGeneral', 'spConstruction', 'spResearch', 'spTraining'];
-    var prepMin = sumKeys(v, prepKeys);
+    /* Hero analysis */
+    var heroes = snapshot.heroes || [], heroCard = null, xpCard = null;
+    if (heroes.length) {
+      var maxGen = heroes.reduce(function (m, h) { return Math.max(m, h.gen || 0); }, 0);
+      var gaps = [], locked = [];
+      heroes.forEach(function (h) {
+        if (h.locked) { if (h.gen && h.gen === maxGen) locked.push(h); return; }
+        if (!h.name) return;
+        var t = targetStars(byName[h.name], spend);
+        if (t.stars && h.stars < t.stars) gaps.push({ h: h, target: t.stars, gap: t.stars - h.stars, text: t.text });
+        else if (t.stars === null && h.gen === maxGen && h.stars < 5) gaps.push({ h: h, target: null, gap: 5 - h.stars, text: t.text });
+      });
+      gaps.sort(function (a, b) { return (b.h.gen || 0) - (a.h.gen || 0) || b.gap - a.gap; });
+      var lockedNames = locked.map(function (h) {
+        var c = heroCandidates({ season_badge: 'S' + h.gen, troop_class: h.cls, rarity_color: h.color }, heroData);
+        return (c.length === 1 ? c[0].name : 'Season ' + h.gen + ' ' + h.cls) + (h.progress ? ' (' + h.progress + ')' : '');
+      });
+      if (gaps.length || locked.length) {
+        var top = gaps.slice(0, 3);
+        var ev = top.map(function (g) { return g.h.name + ': ' + g.h.stars + '\u2605' + (g.target ? ' - Heroes tab target ' + g.target + '\u2605 for your spending' : (g.text ? ' - Heroes tab: ' + g.text : '')); });
+        if (lockedNames.length) ev.push('Not unlocked yet: ' + lockedNames.join(', '));
+        var genShards = sumKeys(v, ['shardMythic']);
+        if (genShards) ev.push('You already hold ' + fmt(genShards) + ' general Mythic shards');
+        heroCard = { key: 'heroes', title: 'Hero shards' + (top.length ? ' for ' + top.map(function (g) { return g.h.name; }).join(', ') : ''), link: '#heroes', evidence: ev,
+          why: (top.length ? 'These heroes are furthest below the star level the Heroes tab recommends for your spending' + (top[0].h.gen === maxGen ? ', starting with your newest generation' : '') + '. ' : '') +
+            (lockedNames.length ? 'You also have newest-generation heroes still locked: ' + lockedNames.join(', ') + '. ' : '') +
+            (genShards ? 'Spend your ' + fmt(genShards) + ' general Mythic shards on them before buying more. ' : '') +
+            (kvkMode ? 'Ascend on prep Days 2-3, when shards score (Mythic 3,040 each).' : 'Buy shards for the heroes you actually march with.'),
+          strong: top.length > 0 && (top[0].gap >= 1.5 || top[0].h.gen === maxGen) };
+      }
+      var unlocked = heroes.filter(function (h) { return !h.locked && h.level; });
+      var at80 = unlocked.filter(function (h) { return h.level >= 80; }).length;
+      if (unlocked.length) {
+        var share = at80 / unlocked.length;
+        xpCard = { key: 'heroXp', title: 'Hero XP', link: '#heroes',
+          evidence: [at80 + ' of ' + unlocked.length + ' scanned heroes are Lv. 80'].concat(v.heroXp ? ['You hold ' + big(v.heroXp.value) + ' Hero XP'] : []),
+          why: share >= 0.7 ? 'Most of your scanned heroes are already Lv. 80, so XP is not what\'s holding you back.' : 'Several scanned heroes are below Lv. 80 - level the ones you march with before buying anything else for them.',
+          skip: share >= 0.7 };
+      }
+    } else {
+      check.push({ key: 'heroes', title: 'Hero shards', link: '#heroes', evidence: [], why: 'Add your Heroes screenshots (sorted by Power) to see whose shards are worth buying.' });
+    }
+
+    /* KvK prep */
+    if (kvkMode) {
+      if (!cov || !cov.items.length) {
+        check.push({ key: 'prep', title: 'KvK prep items', link: '#kvk', evidence: [], why: 'Add your Backpack Speedups, Resources and Other screenshots to see which prep days you\'re short on.' });
+      } else if (shortDays.length) {
+        shortDays.sort(function (a, b) { return b.short - a.short; }).forEach(function (r, i) {
+          var buys = bestBuysForDay(r.day, kvk);
+          (i < 2 ? first : next).push({ key: 'prep' + r.day, title: 'Day ' + r.day + ' prep items', link: '#kvk',
+            evidence: buys.map(function (b) { return b.label + ': ' + fmt(b.pts) + ' pts each - about ' + fmt(Math.ceil(r.short / b.pts)) + ' would close the gap'; }),
+            why: 'Your backpack reaches about ' + Math.round(r.covered * 100) + '% of Day ' + r.day + '\'s top personal chest (' + big(r.target) + '), short by about ' + big(r.short) + '. ' +
+              'Highest points per item that day: ' + buys.map(function (b) { return b.label + ' (' + fmt(b.pts) + ')'; }).join(', ') + '.' +
+              (snapshot.chests ? ' Check your ' + fmt(snapshot.chests) + ' unopened chests first - a choice chest may already cover it.' : '') });
+        });
+      }
+      if (cov && cov.items.length && !shortDays.length) {
+        skip.push({ key: 'prep', title: 'Extra prep items', link: '#kvk',
+          evidence: cov.rows.map(function (r) { return 'Day ' + r.day + ': top chest ' + big(r.target) + ' - covered'; }),
+          why: 'Your backpack already reaches every day\'s top personal chest - about ' + (cov.total / cov.topAll).toFixed(1) + 'x the ' + big(cov.topAll) + ' needed across all five days. Only buy prep items if you\'re chasing ranking; Mithril (40,000) and Tempered Truegold (30,000) score the most per item.' });
+      }
+      /* With prep covered, battle strength is what to buy */
+      if (heroCard) (heroCard.strong && !shortDays.length ? first : next).push(heroCard);
+      if (gearCard) (gearCard.strong && !shortDays.length ? first : next).push(gearCard);
+      if (!v.spHealing && v.spGeneral) next.push({ key: 'healing', title: 'Healing speedups', link: '#kvk', evidence: [], why: 'No healing speedups were read. The KvK tab keeps them for battle day - worth having some before KvK.' });
+    } else {
+      if (heroCard) (heroCard.strong ? first : next).push(heroCard);
+      if (gearCard) (gearCard.strong ? first : next).push(gearCard);
+      if (v.truegold && v.truegold.confirmed) next.push({ key: 'truegold', title: 'Truegold', link: '#truegold',
+        evidence: ['Truegold: ' + fmt(v.truegold.value)].concat(v.truegoldDust && v.truegoldDust.confirmed ? ['Truegold Dust: ' + fmt(v.truegoldDust.value)] : []),
+        why: 'Compare your Truegold with your next building\'s cost on the True Gold tab. If it falls short, this is often the real progression wall. Do the upgrade on a KvK prep day so it also scores.' });
+      check.push({ key: 'charms', title: 'Governor Charms', link: '#combat', evidence: [],
+        why: 'Charms add Health and Lethality (gear adds Attack and Defense). Their levels aren\'t shown on the profile screen - tap a gear piece to compare charms with your gear before buying charm materials.' });
+    }
+
+    /* Speedups */
+    var prepMin = sumKeys(v, ['spGeneral', 'spConstruction', 'spResearch', 'spTraining']);
     if (prepMin !== null) {
-      var pts = prepMin * speedPts;
-      var cover = topAll ? pts / topAll : null;
-      var ev = prepKeys.filter(function (k) { return v[k]; }).map(function (k) { return NAMES[k] + ': ' + days(v[k].value); });
-      if (v.spLearning) ev.push('Learning: ' + days(v.spLearning.value) + ' (not counted - check whether it scores as Master skill speedups)');
-      ev.push('About ' + big(pts) + ' prep points at ' + speedPts + ' per minute (' + ptsSource + ')');
-      var trainingNote = v.spTraining && top4 ? ' Training speedups alone (' + days(v.spTraining.value) + ') are worth about ' + big(v.spTraining.value * speedPts) + ' - Day 4\'s top chest is ' + big(top4) + '.' : '';
-      var card = { key: 'speedups', title: 'Speedups (prep-scoring)', evidence: ev, link: '#kvk' };
-      if (cover !== null && cover >= 1) {
-        card.band = kvkMode ? 'maintain' : 'defer';
-        card.reason = kvkMode
-          ? 'Your speedups alone are worth about ' + cover.toFixed(1) + 'x every top personal prep chest combined (' + big(topAll) + ' across all 5 days), before any other item. Don\'t buy speedups for KvK - hold them for the prep days.' + trainingNote
-          : 'You have deep speedup reserves - time is not your bottleneck. Materials and Truegold usually are. Don\'t buy more speedups; use Construction and Research ones on KvK prep Days 1, 2 and 5 so they score while you upgrade.';
-        card.next = kvkMode ? 'Construction and Research on Days 1, 2, 5; Training on Day 4. Check the KvK tab\'s day plan.' : 'Scan an upgrade screen (coming next) to find what actually blocks you.';
-      } else if (cover !== null && cover >= 0.5) {
-        card.band = 'maintain';
-        card.reason = 'Your speedups cover about ' + Math.round(cover * 100) + '% of all top prep chests on their own - other prep items usually make up the rest. Save them for prep days rather than buying more.' + trainingNote;
-        card.next = 'Compare with the Backpack tab\'s planners before buying any speedups.';
-      } else {
-        card.band = 'evaluate';
-        card.reason = 'Your speedups cover about ' + Math.round((cover || 0) * 100) + '% of the top prep chests by themselves. Before buying more, check what other prep items you have - Truegold, Mithril, shards, and training also score.' + trainingNote;
-        card.next = 'Use the Backpack tab\'s KvK planners to see your full prep picture.';
-      }
-      cards.push(card);
-    } else {
-      cards.push({ key: 'speedups', title: 'Speedups', band: 'info', reason: 'No speedup screenshot was read.', next: 'Add Backpack > Speedups (scroll to show every tile).', evidence: [], link: '#backpack' });
+      skip.push({ key: 'speedups', title: 'Speedups', link: '#kvk',
+        evidence: ['spGeneral', 'spConstruction', 'spResearch', 'spTraining', 'spHealing'].filter(function (k) { return v[k]; }).map(function (k) { return NAMES[k] + ': ' + days(v[k].value); }),
+        why: 'You hold ' + days(prepMin) + ' of building, research and training speedups' + (kvkMode && cov ? ' - they score prep Days 1, 2 and 5 (training also Day 4)' : '') + '. Time isn\'t your bottleneck - don\'t buy more.' });
     }
+    if (xpCard) (xpCard.skip ? skip : next).push(xpCard);
+    else if (v.heroXp) skip.push({ key: 'heroXp', title: 'Hero XP', link: '#heroes', evidence: ['You hold ' + big(v.heroXp.value)], why: 'You have a solid XP reserve. Add your Heroes screenshots to check who still needs levels.' });
+    var res = ['bread', 'wood', 'stone', 'iron', 'gold'].filter(function (k) { return v[k] && v[k].value != null; });
+    if (res.length) skip.push({ key: 'resources', title: 'Resources', link: '#city',
+      evidence: res.map(function (k) { return NAMES[k] + ': ' + big(v[k].value); }).concat(snapshot.chests ? ['Plus ' + fmt(snapshot.chests) + ' unopened chests'] : []),
+      why: 'Nothing scanned shows a shortage. Buy resource packs only if an upgrade screen shows you\'re short.' });
+    if (v.stamina) skip.push({ key: 'stamina', title: 'Stamina', link: '#backpack', evidence: [fmt(v.stamina.value) + ' ' + (v.stamina.itemsOnly ? 'in items' : 'in stock')], why: 'A solid reserve for hunts and events.' });
 
-    /* --- Healing speedups: KvK battle-day reserve --- */
-    if (v.spHealing) {
-      cards.push({ key: 'healing', title: 'Healing speedups', band: 'maintain', link: '#kvk',
-        reason: 'You hold ' + days(v.spHealing.value) + ' of healing speedups. The guide keeps these for KvK battle day (and events like Flamedragon Tyrant that use your real army). Nothing scanned tells us your battle needs, so hold - don\'t buy.',
-        next: 'Check against your alliance\'s battle plan before KvK.', evidence: ['Healing: ' + days(v.spHealing.value)] });
-    } else if (prepMin !== null) {
-      cards.push({ key: 'healing', title: 'Healing speedups', band: 'evaluate', link: '#kvk',
-        reason: 'No healing speedups were read. If your scan showed every speedup tile, you have none saved for KvK battle day.',
-        next: 'Make sure the Speedups screenshot shows every tile.', evidence: [] });
-    }
-
-    /* --- Truegold and Dust --- */
-    var tg = v.truegold, dust = v.truegoldDust;
-    if (tg || dust) {
-      var unconfirmed = (tg && !tg.confirmed) || (dust && !dust.confirmed);
-      var tev = [];
-      if (tg) tev.push('Truegold: ' + fmt(tg.value) + (tg.confirmed ? '' : ' (needs your confirmation)'));
-      if (dust) tev.push('Truegold Dust: ' + fmt(dust.value) + (dust.confirmed ? '' : ' (needs your confirmation)'));
-      if (unconfirmed) {
-        cards.push({ key: 'truegold', title: 'Truegold and Dust', band: 'info', link: '#truegold', evidence: tev,
-          reason: 'These were read from icons only. Confirm them in the review step before they count.', next: 'Confirm the two gold-colored items.' });
-      } else if (kvkMode) {
-        cards.push({ key: 'truegold', title: 'Truegold and Dust', band: 'maintain', link: '#kvk', evidence: tev,
-          reason: 'Truegold and Dust score on prep Days 1, 2 and 5 when you spend them on Truegold building upgrades and Dust research. Save your next upgrades for those days.',
-          next: 'Check the True Gold tab for what your next upgrade costs.' });
-      } else {
-        cards.push({ key: 'truegold', title: 'Truegold and Dust', band: 'evaluate', link: '#truegold', evidence: tev,
-          reason: 'Whether this is enough depends on your next True Gold upgrade. This is often the real progression bottleneck, so it\'s worth checking before buying anything else.',
-          next: 'Compare with your next upgrade\'s cost on the True Gold tab. Do the upgrade on a KvK prep day so it also scores.' });
-      }
-    }
-
-    /* --- Gems --- */
-    if (v.gems) {
-      cards.push({ key: 'gems', title: 'Gems', band: 'maintain', link: '#backpack',
-        evidence: ['Packaged gems in the Backpack: ' + fmt(v.gems.value), 'Gems already in your wallet are not included'],
-        reason: 'You hold ' + fmt(v.gems.value) + ' gems in packages. Keep them for a specific goal - nothing scanned shows a shortage that gems should fix.',
-        next: 'Spend on a planned target, not on generic bundles.' });
-    }
-
-    /* --- Hero XP --- */
-    if (v.heroXp) {
-      var hx = v.heroXp;
-      cards.push({ key: 'heroXp', title: 'Hero XP', band: 'maintain', link: '#heroes',
-        evidence: [big(hx.value) + ' ' + (hx.itemsOnly ? 'in Backpack items' : 'in stock') + (hx.itemsValue ? ' (' + big(hx.itemsValue) + ' as items)' : '')],
-        reason: 'You hold ' + big(hx.value) + ' Hero XP. Don\'t buy more until you know which heroes need it - the hero roster scan in the next update will tell you.',
-        next: 'Level the heroes you actually march with first.' });
-    }
-
-    /* --- Stamina --- */
-    if (v.stamina) {
-      cards.push({ key: 'stamina', title: 'Governor Stamina', band: 'maintain', link: '#backpack',
-        evidence: [fmt(v.stamina.value) + (v.stamina.approx ? ' (approximate)' : '') + ' ' + (v.stamina.itemsOnly ? 'in Backpack items' : 'in stock')],
-        reason: 'A solid reserve for hunts and events. Events can raise the need, but nothing scanned shows a shortage.', next: 'Keep for event weeks.' });
-    }
-
-    /* --- Basic resources and Gold --- */
-    var resKeys = ['bread', 'wood', 'stone', 'iron', 'gold'], seenRes = resKeys.filter(function (k) { return v[k] && v[k].value != null; });
-    if (seenRes.length) {
-      cards.push({ key: 'resources', title: 'Bread, Wood, Stone, Iron and Gold', band: 'defer', link: '#city',
-        evidence: seenRes.map(function (k) { return NAMES[k] + ': ' + big(v[k].value) + (v[k].approx ? ' (approx.)' : ''); }).concat(snapshot.chests ? ['Plus ' + fmt(snapshot.chests) + ' unopened resource chests (not counted)'] : []),
-        reason: 'Big reserves aren\'t proof you have enough for every upgrade, but nothing scanned shows a shortage. Don\'t buy resource packs unless an upgrade screen shows you\'re short.',
-        next: 'Check an upgrade\'s cost before buying resources.' });
-    } else {
-      cards.push({ key: 'resources', title: 'Bread, Wood, Stone, Iron and Gold', band: 'info', link: '#backpack', evidence: [],
-        reason: 'Not scanned. The Backpack grid only shows these in pieces, so they aren\'t totaled.',
-        next: 'Optional: add Backpack > chart icon > Overview: Resources (top and bottom).' });
-    }
-
-    if (v.petFood && v.petFood.value != null) {
-      cards.push({ key: 'petFood', title: 'Pet Food', band: 'info', link: '#pets', evidence: [big(v.petFood.value) + ' in stock'],
-        reason: 'We can see your Pet Food but not your pets yet, so there\'s no way to judge whether it\'s enough.', next: 'Pet scans may come in a later update.' });
-    }
-
-    /* Coming next: gear and heroes */
-    cards.push({ key: 'gear', title: 'Governor Gear, Charms and Heroes', band: 'info', link: '#combat', evidence: [],
-      reason: (snapshot.types.governor_profile || snapshot.types.heroes_roster)
-        ? 'We recognized your Governor Profile or Heroes screenshots, but reading gear and heroes is the next update. These are often where the real gains are.'
-        : 'Gear, Charms and Heroes aren\'t read yet - that\'s the next update. These are often where the real gains are.',
-      next: 'Until then, check the Combat and Heroes tabs.' });
-
-    cards.forEach(function (c, i) { c.order = i; });
-    cards.sort(function (a, b) { return BAND_ORDER.indexOf(a.band) - BAND_ORDER.indexOf(b.band) || a.order - b.order; });
-    return { goal: goal, rulesVersion: RULES_VERSION, cards: cards };
+    var gemsNote = v.gems ? 'You hold ' + fmt(v.gems.value) + ' packaged gems - use them on your Buy first items before spending money.' : '';
+    return { goal: goal, spend: spend, rulesVersion: RULES_VERSION, first: first, next: next, skip: skip, check: check, coverage: kvkMode ? cov : null, gemsNote: gemsNote };
   }
 
-  var core = {
-    parseNumber: parseNumber, parseDuration: parseDuration, parseDenomination: parseDenomination,
-    buildSnapshot: buildSnapshot, evaluate: evaluate, sumKeys: sumKeys, BAND_LABEL: BAND_LABEL, NAMES: NAMES
-  };
+  var core = { parseNumber: parseNumber, parseDuration: parseDuration, parseDenomination: parseDenomination, buildSnapshot: buildSnapshot,
+    evaluate: evaluate, prepCoverage: prepCoverage, targetStars: targetStars, sumKeys: sumKeys, NAMES: NAMES };
   if (typeof module !== 'undefined' && module.exports) { module.exports = core; return; }
   root.GovernorAdvisorCore = core;
 
   /* ================= UI ================= */
 
-  var STORE_KEY = 'ga-snapshot-v1';
-  var MAX_IMAGES = 6, MAX_SIDE = 2000;
+  var STORE_KEY = 'ga-snapshot-v2';
+  var MAX_IMAGES = 12, MAX_SIDE = 2000;
   var app = document.getElementById('gaApp');
   if (!app) return;
 
-  var state = { files: [], screens: null, confirmations: {}, snapshot: null, goal: null, busy: false, remaining: null, saved: null };
+  var state = { files: [], screens: null, confirmations: {}, snapshot: null, goal: null, spend: null, busy: false, remaining: null, saved: null, adding: false };
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function workerUrl() { try { return WORKER_URL; } catch (e) { return 'https://bbq-kingshot.burseer.workers.dev'; } }
+  function heroData() { try { return HERO_DATA; } catch (e) { return []; } }
+  function kvkData() { try { return KVK_PREP; } catch (e) { return null; } }
   function deviceToken() {
     try {
       var t = JSON.parse(localStorage.getItem('mt-token') || 'null');
@@ -357,11 +458,9 @@
   }
   function loadSaved() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
   function save(obj) { try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); return true; } catch (e) { return false; } }
-  function clearSaved() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
-  function ageText(at) {
-    var d = Math.floor((Date.now() - at) / 86400000);
-    return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
-  }
+  function clearSaved() { try { localStorage.removeItem(STORE_KEY); localStorage.removeItem('ga-snapshot-v1'); } catch (e) {} }
+  function ageText(at) { var d = Math.floor((Date.now() - at) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; }
+  function rebuild() { state.snapshot = buildSnapshot(state.screens, state.confirmations, heroData()); }
 
   function shrink(file) {
     return new Promise(function (resolve, reject) {
@@ -378,117 +477,140 @@
     });
   }
 
-  /* ---------- Rendering ---------- */
   function render() {
     var h = '';
-    var saved = state.saved;
-    if (saved && !state.snapshot) {
-      h += '<div class="ga-card ga-saved"><strong>Saved scan from ' + esc(new Date(saved.at).toLocaleDateString()) + '</strong> (' + ageText(saved.at) + ')' +
-        (Date.now() - saved.at > 7 * 86400000 ? '<div class="ga-stale">This is over a week old - inventories change fast. Consider a fresh scan.</div>' : '') +
+    if (state.saved && !state.snapshot) {
+      var s = state.saved;
+      h += '<div class="ga-card ga-saved"><strong>Saved scan from ' + esc(new Date(s.at).toLocaleDateString()) + '</strong> (' + ageText(s.at) + ')' +
+        (Date.now() - s.at > 7 * 86400000 ? '<div class="ga-stale">Over a week old - inventories change fast. Consider a fresh scan.</div>' : '') +
         '<div class="ga-actions"><button type="button" class="ga-btn" data-act="open-saved">View results</button>' +
         '<button type="button" class="ga-btn ga-btn-ghost" data-act="delete-saved">Delete saved scan</button></div></div>';
     }
-
-    if (!state.snapshot) {
-      h += renderChecklist() + renderUpload();
-    } else {
+    if (!state.snapshot || state.adding) h += renderChecklist() + renderUpload();
+    if (state.snapshot && !state.adding) {
       if (state.snapshot.review.length) h += renderReview();
-      h += renderGoal();
-      if (state.goal && !state.snapshot.review.length) h += renderResults();
+      h += renderChoices();
+      if (state.goal && state.spend && !state.snapshot.review.length) h += renderResults();
     }
     app.innerHTML = h;
     bind();
   }
 
   function renderChecklist() {
-    return '<div class="ga-card"><div class="ga-step">Step 1 - Take your screenshots</div>' +
-      '<p class="ga-p">Read this list first, then take them all in one trip into the game.</p>' +
-      '<ol class="ga-list">' +
-      '<li><strong>Backpack &gt; Speedups tab.</strong> Show every tile - scroll and take a second screenshot if they don\'t all fit.</li>' +
-      '<li><strong>Backpack &gt; Resources tab,</strong> scrolled to the top (Gems, Truegold, Hero XP).</li>' +
-      '<li><em>Optional:</em> <strong>Backpack &gt; chart icon (top right) &gt; Resources</strong>, top and bottom of the list. Adds Bread, Wood, Stone, Iron and Gold totals.</li>' +
-      '</ol>' +
-      '<p class="ga-note">Governor Profile and Heroes screenshots are recognized but not read yet - gear and heroes come in the next update. You can blur your name and ID; we don\'t need them.</p></div>';
+    if (state.adding) return '<div class="ga-card"><div class="ga-step">Add screenshots to this scan</div><p class="ga-p">Add only what was missing - it merges into your current results. This counts as one scan.</p></div>';
+    return '<div class="ga-card"><div class="ga-step">Step 1 - Take your screenshots (up to 12)</div>' +
+      '<p class="ga-p">Read the list first, then take them all in one trip into the game.</p><ol class="ga-list">' +
+      '<li><strong>Governor Profile</strong> (tap your avatar). You can blur your name and ID.</li>' +
+      '<li><strong>Heroes</strong>, sorted by <strong>Power</strong>. Scroll and take a second one so your newest heroes show.</li>' +
+      '<li><strong>Backpack &gt; Speedups</strong> - every tile.</li>' +
+      '<li><strong>Backpack &gt; Resources</strong>, top of the list.</li>' +
+      '<li><strong>Backpack &gt; Other</strong> - scroll top to bottom, 3-4 screenshots, keeping one row of overlap each time. This is where Mithril, Taming Marks, Forgehammers and Hero Shards live.</li>' +
+      '<li><em>Optional:</em> Backpack &gt; chart icon &gt; Overview: Resources, for Bread/Wood/Stone/Iron/Gold totals.</li>' +
+      '</ol></div>';
   }
 
   function renderUpload() {
     var thumbs = state.files.map(function (f, i) {
       return '<div class="ga-thumb"><img src="' + f.preview + '" alt="Screenshot ' + (i + 1) + '"><button type="button" class="ga-x" data-act="remove" data-i="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '">&times;</button></div>';
     }).join('');
-    return '<div class="ga-card"><div class="ga-step">Step 2 - Upload</div>' +
+    return '<div class="ga-card"><div class="ga-step">' + (state.adding ? 'Upload' : 'Step 2 - Upload') + '</div>' +
       '<label class="ga-btn ga-file">Choose screenshots<input type="file" id="gaFiles" accept="image/png,image/jpeg,image/webp" multiple></label>' +
       '<span class="ga-count">' + state.files.length + ' of ' + MAX_IMAGES + '</span>' +
       (thumbs ? '<div class="ga-thumbs">' + thumbs + '</div>' : '') +
       '<label class="ga-consent"><input type="checkbox" id="gaConsent"' + (state.consent ? ' checked' : '') + '> Send these screenshots to the AI reader (OpenAI, through our server) to read the numbers. They are not stored.</label>' +
-      '<button type="button" class="ga-btn ga-go" data-act="scan"' + (state.files.length && state.consent && !state.busy ? '' : ' disabled') + '>' + (state.busy ? 'Reading your screenshots...' : 'Read my screenshots') + '</button>' +
+      '<button type="button" class="ga-btn ga-go" data-act="scan"' + (state.files.length && state.consent && !state.busy ? '' : ' disabled') + '>' + (state.busy ? 'Reading your screenshots - this takes up to a minute...' : 'Read my screenshots') + '</button>' +
+      (state.adding ? '<button type="button" class="ga-btn ga-btn-ghost ga-go" data-act="cancel-add">Back to results</button>' : '') +
       (state.error ? '<div class="sg-calc-out warn ga-msg">' + esc(state.error) + '</div>' : '') +
-      (state.remaining != null ? '<p class="ga-note">' + state.remaining + ' scan' + (state.remaining === 1 ? '' : 's') + ' left today on this device.</p>' : '<p class="ga-note">10 scans a day per device. Resets at 00:00 UTC.</p>') +
-      '</div>';
+      '<p class="ga-note">' + (state.remaining != null ? state.remaining + ' scan' + (state.remaining === 1 ? '' : 's') + ' left today on this device.' : '10 scans a day per device. Resets at 00:00 UTC.') + '</p></div>';
   }
 
   function renderReview() {
     var rows = state.snapshot.review.map(function (r) {
-      var isMin = r.unit === 'min';
+      if (r.hero) {
+        return '<div class="ga-review-row"><div><strong>' + esc(r.name) + '</strong><div class="ga-note">Two heroes fit this card - which one is it?</div></div>' +
+          '<div class="ga-actions">' + r.options.map(function (o) { return '<button type="button" class="ga-btn ga-btn-ghost" data-act="hero" data-key="' + esc(r.key) + '" data-name="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
+      }
       return '<div class="ga-review-row"><div><strong>' + esc(r.name) + '</strong>' +
-        '<div class="ga-note">' + (r.reason === 'identity' ? 'We read this from the icon - is this the right item and amount?' : 'This reading was hard to see - is it right?') + '</div></div>' +
-        '<label class="ga-inline">' + (isMin ? 'Minutes' : 'Amount') + ' <input type="number" min="0" inputmode="numeric" data-review="' + esc(r.key) + '" value="' + esc(r.value) + '"></label>' +
+        '<div class="ga-note">' + (r.reason === 'identity' ? 'Read from the icon - is this the right item and amount?' : 'This reading was hard to see - is it right?') + '</div></div>' +
+        '<label class="ga-inline">' + (r.unit === 'min' ? 'Minutes' : 'Amount') + ' <input type="number" min="0" inputmode="numeric" data-review="' + esc(r.key) + '" value="' + esc(r.value) + '"></label>' +
         '<div class="ga-actions"><button type="button" class="ga-btn" data-act="confirm" data-key="' + esc(r.key) + '">Looks right</button>' +
         '<button type="button" class="ga-btn ga-btn-ghost" data-act="reject" data-key="' + esc(r.key) + '">Not this item</button></div></div>';
     }).join('');
     return '<div class="ga-card"><div class="ga-step">Step 3 - Check ' + state.snapshot.review.length + ' reading' + (state.snapshot.review.length === 1 ? '' : 's') + '</div>' + rows + '</div>';
   }
 
-  function renderGoal() {
-    function opt(id, label, sub) {
-      return '<button type="button" class="ga-goal' + (state.goal === id ? ' on' : '') + '" data-act="goal" data-goal="' + id + '" aria-pressed="' + (state.goal === id) + '"><strong>' + label + '</strong><span>' + sub + '</span></button>';
+  function renderChoices() {
+    function opt(group, id, label, sub) {
+      var on = state[group] === id;
+      return '<button type="button" class="ga-goal' + (on ? ' on' : '') + '" data-act="' + group + '" data-v="' + id + '" aria-pressed="' + on + '"><strong>' + label + '</strong>' + (sub ? '<span>' + sub + '</span>' : '') + '</button>';
     }
-    return '<div class="ga-card"><div class="ga-step">' + (state.snapshot.review.length ? 'Then - ' : 'Step 3 - ') + 'Pick your goal</div>' +
-      '<div class="ga-goals">' + opt('kvk', 'KvK readiness', 'What to hold for prep days and battle') + opt('progression', 'Progression', 'What\'s really holding your account back') + '</div>' +
-      (state.goal ? '' : '<p class="ga-note">Your results appear once you pick one. You can switch anytime.</p>') + '</div>';
+    return '<div class="ga-card"><div class="ga-step">What are you buying for?</div>' +
+      '<div class="ga-goals">' + opt('goal', 'kvk', 'KvK prep', 'Reach the prep chests, then battle strength') + opt('goal', 'progression', 'Natural progression', 'Gear, heroes and buildings') + '</div>' +
+      '<div class="ga-step" style="margin-top:14px;">How do you usually spend?</div>' +
+      '<div class="ga-goals ga-goals-3">' + opt('spend', 'f2p', 'Free-to-play', '') + opt('spend', 'mid', 'Mid spender', '') + opt('spend', 'big', 'Big spender', '') + '</div>' +
+      (state.goal && state.spend ? '' : '<p class="ga-note">Pick both to see your buy list. The spending level sets the hero star targets from the Heroes tab. You can switch anytime.</p>') + '</div>';
+  }
+
+  function card(c) {
+    return '<div class="ga-result ga-band-' + c._band + '"><div class="ga-result-head"><strong>' + esc(c.title) + '</strong></div>' +
+      '<p class="ga-p">' + esc(c.why) + '</p>' +
+      (c.evidence && c.evidence.length ? '<details class="ga-ev"><summary>What this is based on</summary><ul>' + c.evidence.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></details>' : '') +
+      (c.link ? '<p class="ga-next"><a href="' + c.link + '">Open guide section</a></p>' : '') + '</div>';
+  }
+  function group(label, sub, list, band) {
+    if (!list.length) return '';
+    return '<div class="ga-group"><div class="ga-group-head ga-band-' + band + '"><span class="ga-badge">' + label + '</span>' + (sub ? '<span class="ga-sub">' + sub + '</span>' : '') + '</div>' +
+      list.map(function (c) { c._band = band; return card(c); }).join('') + '</div>';
   }
 
   function renderResults() {
-    var res = evaluate(state.snapshot, state.goal, root.KVK_PREP || (typeof KVK_PREP !== 'undefined' ? KVK_PREP : null));
+    var r = evaluate(state.snapshot, state.goal, state.spend, kvkData(), heroData());
     var snap = state.snapshot;
-    var top = res.cards.filter(function (c) { return c.band === 'prioritize' || c.band === 'evaluate'; });
-    var hold = res.cards.filter(function (c) { return c.band === 'maintain' || c.band === 'defer'; });
-    var summary = (hold.length ? 'Your scan shows strong reserves in ' + hold.map(function (c) { return c.title.toLowerCase(); }).slice(0, 3).join(', ') + ' - no need to buy more of those. ' : '') +
-      (top.length ? 'Worth a closer look: ' + top.map(function (c) { return c.title.toLowerCase(); }).join(', ') + '.' : 'Nothing scanned needs buying right now.');
-    var h = '<div class="ga-card ga-summary"><div class="ga-step">Your results - ' + (state.goal === 'kvk' ? 'KvK readiness' : 'Progression') + '</div><p class="ga-p">' + esc(summary) + '</p>' +
-      (state.goal === 'kvk' ? '<p class="ga-note">Kingdom 1625 is KvK-first: this view uses the KvK tab\'s prep points and chest targets.</p>' : '') + '</div>';
-    h += res.cards.map(function (c) {
-      return '<div class="ga-result ga-band-' + c.band + '"><div class="ga-result-head"><span class="ga-badge">' + BAND_LABEL[c.band] + '</span><strong>' + esc(c.title) + '</strong></div>' +
-        '<p class="ga-p">' + esc(c.reason) + '</p>' +
-        (c.evidence && c.evidence.length ? '<details class="ga-ev"><summary>What this is based on</summary><ul>' + c.evidence.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></details>' : '') +
-        '<p class="ga-next"><strong>Next:</strong> ' + esc(c.next) + (c.link ? ' <a href="' + c.link + '">Open guide section</a>' : '') + '</p></div>';
-    }).join('');
+    var lead = r.first.length ? 'Buy first: ' + r.first.map(function (c) { return c.title; }).join('; ') + '.' : 'Nothing scanned needs buying first.';
+    var h = '<div class="ga-card ga-summary"><div class="ga-step">Your buy list - ' + (state.goal === 'kvk' ? 'KvK prep' : 'Natural progression') + '</div><p class="ga-p">' + esc(lead) +
+      (r.skip.length ? ' Skip buying: ' + esc(r.skip.map(function (c) { return c.title.toLowerCase(); }).join(', ')) + '.' : '') + '</p>' +
+      (r.gemsNote ? '<p class="ga-note">' + esc(r.gemsNote) + '</p>' : '') + '</div>';
 
-    var cov = [];
-    var labels = { backpack_resources_grid: 'Backpack Resources', backpack_speedups_grid: 'Backpack Speedups', overview_resources: 'Overview: Resources', overview_speedups: 'Overview: Speedups', governor_profile: 'Governor Profile (next update)', heroes_roster: 'Heroes (next update)', backpack_other_tab: 'Other Backpack tab (not used)', not_kingshot_or_unknown: 'Not recognized' };
-    Object.keys(snap.types).forEach(function (t) { cov.push(esc(labels[t] || t) + (snap.types[t] > 1 ? ' x' + snap.types[t] : '')); });
+    if (r.coverage && r.coverage.items.length) {
+      h += '<div class="ga-card"><div class="ga-step">Prep days - what your backpack already covers</div><div class="tg-table-wrap"><table class="tg-table"><thead><tr><th>Day</th><th>Top chest</th><th>Covered</th><th>Short by</th></tr></thead><tbody>' +
+        r.coverage.rows.map(function (x) { return '<tr' + (x.short ? ' class="tg-highlight"' : '') + '><td>Day ' + x.day + '</td><td>' + big(x.target) + '</td><td>' + Math.round(x.covered * 100) + '%</td><td>' + (x.short ? big(x.short) : '-') + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="ga-note">Uses the KvK tab\'s points per item and top personal chest targets. Counts Mithril, Widgets, Forgehammers, Taming Marks, general Hero Shards, confirmed Truegold and Dust, and speedups. Hero-specific shards and unopened chests are not counted.</p></div>';
+    }
+    h += group('Buy first', 'Your biggest gaps', r.first, 'prioritize');
+    h += group('Buy next', 'Once the first ones are covered', r.next, 'evaluate');
+    h += group('Skip buying', 'You already have plenty', r.skip, 'defer');
+    h += group('Add a screenshot', 'To complete the picture', r.check, 'info');
+
+    var labels = { backpack_resources_grid: 'Backpack Resources', backpack_speedups_grid: 'Backpack Speedups', backpack_other_grid: 'Backpack Other', backpack_gear_grid: 'Backpack Gear', backpack_bonuses_grid: 'Backpack Bonuses', overview_resources: 'Overview: Resources', overview_speedups: 'Overview: Speedups', governor_profile: 'Governor Profile', heroes_roster: 'Heroes', not_kingshot_or_unknown: 'Not recognized' };
+    var cov = Object.keys(snap.types).map(function (t) { return esc(labels[t] || t) + (snap.types[t] > 1 ? ' x' + snap.types[t] : ''); });
     var vals = Object.keys(snap.values).map(function (k) {
       var x = snap.values[k];
-      return '<tr><td>' + esc(core.NAMES[k] || k) + '</td><td>' + (x.value == null ? 'blank' : (x.unit === 'min' ? days(x.value) : fmt(x.value)) + (x.approx ? ' (approx.)' : '')) + '</td><td>' + esc(x.source) + (x.confirmed ? ' - confirmed by you' : '') + '</td></tr>';
+      return '<tr><td>' + esc(NAMES[k] || k) + '</td><td>' + (x.value == null ? 'blank' : (x.unit === 'min' ? days(x.value) : fmt(x.value)) + (x.approx ? ' (approx.)' : '')) + '</td><td>' + esc(x.source) + (x.confirmed ? ' - confirmed' : '') + '</td></tr>';
+    }).join('');
+    var heroesRows = (snap.heroes || []).map(function (x) {
+      return '<tr><td>' + esc(x.name || (x.gen ? 'Season ' + x.gen + ' ' : '') + x.cls) + '</td><td>' + (x.locked ? 'Locked ' + esc(x.progress) : 'Lv. ' + (x.level || '?') + ', ' + x.stars + '\u2605') + '</td></tr>';
     }).join('');
     h += '<details class="ga-card ga-details"><summary>Scan details</summary>' +
       '<p class="ga-note"><strong>Screens read:</strong> ' + (cov.join(', ') || 'none') + '</p>' +
-      (snap.duplicates ? '<p class="ga-note">' + snap.duplicates + ' repeated tile' + (snap.duplicates === 1 ? '' : 's') + ' from overlapping screenshots counted once.</p>' : '') +
+      (snap.duplicates ? '<p class="ga-note">' + snap.duplicates + ' repeated item' + (snap.duplicates === 1 ? '' : 's') + ' from overlapping screenshots counted once.</p>' : '') +
       (snap.unidentified ? '<p class="ga-note">' + snap.unidentified + ' item' + (snap.unidentified === 1 ? '' : 's') + ' couldn\'t be identified and were left out.</p>' : '') +
-      (snap.conflicts.length ? '<p class="ga-note">Screens disagreed on: ' + snap.conflicts.map(function (c) { return esc(core.NAMES[c.key] || c.key); }).join(', ') + ' - we used the Backpack tab.</p>' : '') +
+      (snap.chests ? '<p class="ga-note">' + fmt(snap.chests) + ' unopened chests seen (contents unknown, not counted).</p>' : '') +
+      (state.failed && state.failed.length ? '<p class="ga-note">' + state.failed.length + ' screenshot(s) couldn\'t be read this time - use "Add screenshots" to retry them.</p>' : '') +
       '<div class="tg-table-wrap"><table class="tg-table"><thead><tr><th>Item</th><th>Amount</th><th>From</th></tr></thead><tbody>' + vals + '</tbody></table></div>' +
-      '<p class="ga-note">Rules version ' + RULES_VERSION + '. Advice is based on the guide\'s KvK data and what you scanned - not on game data we can\'t see.</p></details>';
+      (heroesRows ? '<div class="tg-table-wrap"><table class="tg-table"><thead><tr><th>Hero</th><th>Level / stars</th></tr></thead><tbody>' + heroesRows + '</tbody></table></div>' : '') +
+      '<p class="ga-note">Rules version ' + RULES_VERSION + '. Advice uses the guide\'s KvK and Heroes data plus what you scanned - not game data we can\'t see.</p></details>';
 
     h += '<div class="ga-card"><div class="ga-actions">' +
-      '<button type="button" class="ga-btn" data-act="save">Save on this device</button>' +
+      '<button type="button" class="ga-btn" data-act="add">Add screenshots</button>' +
+      '<button type="button" class="ga-btn ga-btn-ghost" data-act="save">Save on this device</button>' +
       '<button type="button" class="ga-btn ga-btn-ghost" data-act="export">Export</button>' +
       '<label class="ga-btn ga-btn-ghost ga-file">Import<input type="file" id="gaImport" accept="application/json,.json"></label>' +
       '<button type="button" class="ga-btn ga-btn-ghost" data-act="restart">New scan</button>' +
       '</div>' + (state.flash ? '<p class="ga-note">' + esc(state.flash) + '</p>' : '') +
-      '<p class="ga-note">Saving keeps only the numbers above, in this browser. No screenshots, names or IDs.</p></div>';
+      '<p class="ga-note">Saving keeps only what was read from your screenshots, in this browser. No images, names or IDs.</p></div>';
     return h;
   }
 
-  /* ---------- Events ---------- */
   function bind() {
     var f = document.getElementById('gaFiles');
     if (f) f.addEventListener('change', function () { addFiles(f.files); });
@@ -505,7 +627,7 @@
     state.flash = '';
     if (act === 'remove') { state.files.splice(Number(b.getAttribute('data-i')), 1); render(); }
     else if (act === 'scan') scan();
-    else if (act === 'goal') { state.goal = b.getAttribute('data-goal'); render(); }
+    else if (act === 'goal' || act === 'spend') { state[act] = b.getAttribute('data-v'); render(); }
     else if (act === 'confirm' || act === 'reject') {
       var key = b.getAttribute('data-key');
       if (act === 'reject') state.confirmations[key] = { rejected: true };
@@ -515,17 +637,23 @@
         if (!isFinite(n)) return;
         state.confirmations[key] = { value: n };
       }
-      state.snapshot = buildSnapshot(state.screens, state.confirmations);
-      render();
+      rebuild(); render();
     }
+    else if (act === 'hero') {
+      state.confirmations.heroes = state.confirmations.heroes || {};
+      state.confirmations.heroes[b.getAttribute('data-key').slice(5)] = b.getAttribute('data-name');
+      rebuild(); render();
+    }
+    else if (act === 'add') { state.adding = true; state.files = []; state.error = ''; render(); app.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else if (act === 'cancel-add') { state.adding = false; state.files = []; render(); }
     else if (act === 'save') {
-      var ok = save({ v: 1, at: state.snapshot.at, screens: state.screens, confirmations: state.confirmations, goal: state.goal });
+      var ok = save({ v: 2, at: state.snapshot.at, screens: state.screens, confirmations: state.confirmations, goal: state.goal, spend: state.spend });
       state.saved = ok ? loadSaved() : state.saved;
       state.flash = ok ? 'Saved on this device.' : 'Could not save - your browser may block storage.';
       render();
     }
     else if (act === 'export') exportSnapshot();
-    else if (act === 'restart') { state.snapshot = null; state.screens = null; state.confirmations = {}; state.files = []; state.error = ''; render(); }
+    else if (act === 'restart') { state.snapshot = null; state.screens = null; state.confirmations = {}; state.files = []; state.error = ''; state.adding = false; render(); }
     else if (act === 'open-saved') openSaved(state.saved);
     else if (act === 'delete-saved') { clearSaved(); state.saved = null; render(); }
   });
@@ -556,15 +684,22 @@
         state.busy = false;
         if (!x.ok) { state.error = x.d.error || 'Something went wrong reading the screenshots.'; render(); return; }
         state.remaining = x.d.remaining;
-        state.screens = x.d.screens || [];
-        state.confirmations = {};
-        state.snapshot = buildSnapshot(state.screens, state.confirmations);
-        var useful = Object.keys(state.snapshot.values).length;
-        if (!useful) {
-          state.snapshot = null;
-          state.error = 'We couldn\'t find any Backpack numbers in those screenshots. Check the list in Step 1 and try again.';
+        state.failed = x.d.failedImages || [];
+        var incoming = x.d.screens || [];
+        if (state.adding && state.screens) {
+          var offset = state.screens.reduce(function (m, s) { return Math.max(m, s.image_index); }, -1) + 1;
+          incoming = incoming.map(function (s) { return Object.assign({}, s, { image_index: s.image_index + offset }); });
+          state.screens = state.screens.concat(incoming);
         } else {
-          state.files = [];
+          state.screens = incoming; state.confirmations = {};
+        }
+        rebuild();
+        var snap = state.snapshot;
+        if (!Object.keys(snap.values).length && !snap.gear.length && !snap.heroes.length) {
+          state.snapshot = state.adding ? state.snapshot : null;
+          state.error = 'We couldn\'t find any Kingshot numbers in those screenshots. Check the list in Step 1 and try again.';
+        } else {
+          state.files = []; state.adding = false;
         }
         render();
         app.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -574,20 +709,17 @@
 
   function openSaved(s) {
     if (!s || !s.screens) return;
-    state.screens = s.screens; state.confirmations = s.confirmations || {}; state.goal = s.goal || null;
-    state.snapshot = buildSnapshot(state.screens, state.confirmations);
-    state.snapshot.at = s.at;
+    state.screens = s.screens; state.confirmations = s.confirmations || {}; state.goal = s.goal || null; state.spend = s.spend || null;
+    rebuild(); state.snapshot.at = s.at; state.adding = false;
     render();
   }
-
   function exportSnapshot() {
-    var data = JSON.stringify({ v: 1, app: 'kingdom1625-governor-advisor', at: state.snapshot.at, screens: state.screens, confirmations: state.confirmations, goal: state.goal }, null, 2);
+    var data = JSON.stringify({ v: 2, app: 'kingdom1625-governor-advisor', at: state.snapshot.at, screens: state.screens, confirmations: state.confirmations, goal: state.goal, spend: state.spend }, null, 2);
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
     a.download = 'governor-advisor-' + new Date(state.snapshot.at).toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a); a.click(); a.remove();
   }
-
   function importFile(file) {
     if (!file) return;
     file.text().then(function (t) {
