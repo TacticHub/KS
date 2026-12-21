@@ -327,7 +327,7 @@
         why: 'Gear is permanent Attack and Defense for every march. Your weakest pair is the ' + weakest.row + ' row (' + weakest.pieces.map(desc).join(', ') + ')' +
           (uneven ? ' - behind your ' + strongest.row + ' row, so it\'s the cheapest place to gain.' : '. Your pieces are fairly even, so upgrade pairs together.') +
           ' Tap that piece in-game to see which material actually blocks the next upgrade - buy that one, not the others.' +
-          (kvkMode ? ' Do the upgrade on prep Day 5, when Governor Gear scores. The Mystic Trial store adds Governor Gear chests from Dec 21.' : ''),
+          (kvkMode ? ' Do the upgrade on prep Day 5, when Governor Gear scores. The Mystic Trial store also sells Governor Gear chests.' : ''),
         strong: uneven || gear.every(function (g) { return COLOR_RANK[g.color] <= 3; }) };
     } else {
       check.push({ key: 'gear', title: 'Governor Gear', link: '#combat', evidence: [], why: 'Add your Governor Profile screenshot to see which gear to buy materials for.' });

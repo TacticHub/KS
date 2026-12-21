@@ -363,6 +363,17 @@
     -webkit-appearance: none;
     line-height: 1.4;
   }
+  .ga-example { position: relative; border: 2px dashed rgba(224,163,57,0.45); border-radius: 12px; padding: 16px 16px 14px; background: rgba(20,38,63,0.55); font-family: 'Merriweather', Georgia, serif; font-size: 0.9rem; line-height: 1.55; }
+  .ga-example-tag { position: absolute; top: -11px; right: 14px; background: var(--gold); color: #1a1205; font-family: 'Lato', sans-serif; font-weight: 800; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+  .ga-example-group { display: inline-block; margin: 14px 0 8px; font-family: 'Lato', sans-serif; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+  .ga-example-first { background: rgba(224,90,74,0.25); color: #ffb3a8; }
+  .ga-example-skip { background: rgba(74,163,236,0.2); color: #b6dbff; }
+  .ga-example-card { border-left: 5px solid #e05a4a; background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .ga-example-table { width: 100%; border-collapse: collapse; font-family: 'Lato', sans-serif; font-size: 0.85rem; }
+  .ga-example-table th { text-align: left; color: var(--gold); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 8px; border-bottom: 1px solid rgba(224,163,57,0.35); }
+  .ga-example-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .ga-example-table td:last-child { color: #7fd38a; font-weight: 700; }
+  .ga-example-card p { margin: 4px 0 0; color: var(--text); }
   .ga-ai-promo { display: block; margin-top: 12px; text-align: center; text-decoration: none; border-color: var(--gold) !important; color: var(--gold-light) !important; font-weight: 700; }
   .ai-quick-btn:hover {
     background: rgba(201,168,76,0.18);
@@ -8769,6 +8780,40 @@
       <div class="pet-desc">Finds your weakest Governor Gear pair and the heroes furthest below the star targets on the <a href="#heroes" style="color:var(--gold);">Heroes</a> tab for how you spend - and tells you what not to waste money on.</div>
     </div>
   </div>
+
+  <h3 id="ga-example">See an Example</h3>
+  <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Real results from one Kingdom 1625 mid spender's scan, with <strong>KvK prep</strong> picked as the goal. Your list is built from your own screenshots, so it will look different.</p>
+  <div class="ga-example" aria-label="Example Governor Advisor results">
+    <div class="ga-example-tag">Example</div>
+    <p style="margin:0 0 10px;"><strong>Your buy list - KvK prep.</strong> Buy first: hero shards for Vivian, Alcar and Rosa; Governor Gear materials. Skip buying: extra prep items, speedups, Hero XP, stamina.</p>
+    <table class="ga-example-table">
+      <thead><tr><th>Prep day</th><th>Top chest</th><th>Covered</th></tr></thead>
+      <tbody>
+        <tr><td>Day 1</td><td>200K</td><td>100%</td></tr>
+        <tr><td>Day 2</td><td>270K</td><td>100%</td></tr>
+        <tr><td>Day 3</td><td>300K</td><td>100%</td></tr>
+        <tr><td>Day 4</td><td>300K</td><td>100%</td></tr>
+        <tr><td>Day 5</td><td>250K</td><td>100%</td></tr>
+      </tbody>
+    </table>
+    <div class="ga-example-group ga-example-first">Buy first</div>
+    <div class="ga-example-card">
+      <strong>Hero shards for Vivian, Alcar, Rosa</strong>
+      <p>Furthest below the star level the Heroes tab recommends for a mid spender, starting with the newest generation. Thrud and Long Fei are still locked. Use the 436 general Mythic shards already in the backpack first, and ascend on prep Days 2-3, when shards score.</p>
+    </div>
+    <div class="ga-example-card">
+      <strong>Governor Gear materials</strong>
+      <p>The weakest pair is the top row (Epic 2&#x2605; and Epic 1&#x2605;) - behind the middle row, so it's the cheapest place to gain. Tap the piece in-game to see which material blocks the next upgrade and buy that one. Upgrade on prep Day 5, when gear scores.</p>
+    </div>
+    <div class="ga-example-group ga-example-skip">Skip buying</div>
+    <ul class="tips" style="margin:0;">
+      <li><strong>Extra prep items</strong> - the backpack already reaches every top prep chest, about 14.7x over.</li>
+      <li><strong>Speedups</strong> - 133 days of building, research and training speedups. Time isn't the bottleneck.</li>
+      <li><strong>Hero XP and stamina</strong> - most scanned heroes are already Lv. 80, and stamina is well stocked.</li>
+    </ul>
+    <p class="body-note" style="color:var(--text-dim);margin:10px 0 0;">Every card in your real results also has a "What this is based on" list with the exact numbers read from your screenshots.</p>
+  </div>
+  <p style="margin-top:10px;"><a href="#ga-advisor" style="color:var(--gold);">Start your own scan &#x2193;</a></p>
 
   <h3 id="ga-how-it-works">How It Works</h3>
   <ol class="tips">
@@ -18423,7 +18468,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var loaded = false;
   function load() {
     if (loaded) return; loaded = true;
-    var v = '20261220c';
+    var v = '20261220d';
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'advisor/advisor.css?v=' + v; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = 'advisor/advisor.js?v=' + v; js.defer = true;
     js.onerror = function() { var a = document.getElementById('gaApp'); if (a) a.innerHTML = '<p class="ga-intro-loading">The advisor could not load. Check your connection and reload.</p>'; loaded = false; };
