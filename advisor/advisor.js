@@ -498,15 +498,9 @@
 
   function renderChecklist() {
     if (state.adding) return '<div class="ga-card"><div class="ga-step">Add screenshots to this scan</div><p class="ga-p">Add only what was missing - it merges into your current results. This counts as one scan.</p></div>';
-    return '<div class="ga-card"><div class="ga-step">Step 1 - Take your screenshots (up to 12)</div>' +
-      '<p class="ga-p">Read the list first, then take them all in one trip into the game.</p><ol class="ga-list">' +
-      '<li><strong>Governor Profile</strong> (tap your avatar). You can blur your name and ID.</li>' +
-      '<li><strong>Heroes</strong>, sorted by <strong>Power</strong>. Scroll and take a second one so your newest heroes show.</li>' +
-      '<li><strong>Backpack &gt; Speedups</strong> - every tile.</li>' +
-      '<li><strong>Backpack &gt; Resources</strong>, top of the list.</li>' +
-      '<li><strong>Backpack &gt; Other</strong> - scroll top to bottom, 3-4 screenshots, keeping one row of overlap each time. This is where Mithril, Taming Marks, Forgehammers and Hero Shards live.</li>' +
-      '<li><em>Optional:</em> Backpack &gt; chart icon &gt; Overview: Resources, for Bread/Wood/Stone/Iron/Gold totals.</li>' +
-      '</ol></div>';
+    return '<div class="ga-card"><div class="ga-step">Step 1 - Take your screenshots</div>' +
+      '<p class="ga-p">Governor Profile, Heroes (sorted by Power, 2 shots), Backpack Speedups, Backpack Resources (top) and Backpack Other (top to bottom, 3-4 shots). ' +
+      '<a href="#ga-screenshots">See the full list and where to tap</a>.</p></div>';
   }
 
   function renderUpload() {

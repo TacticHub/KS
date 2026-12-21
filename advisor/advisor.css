@@ -56,3 +56,4 @@
 .ga-group-head .ga-badge { font-size: 0.78rem; padding: 5px 12px; }
 .ga-sub { font-size: 0.8rem; color: var(--text-dim); }
 @media (max-width: 420px) { .ga-goals-3 { grid-template-columns: 1fr 1fr 1fr; } .ga-goals-3 .ga-goal strong { font-size: 0.8rem; } }
+.ga-p a { color: var(--gold); }
