@@ -2526,6 +2526,8 @@
      TABBED LAYOUT (2026-11 redesign)
   ══════════════════════════════════ */
   .tab-bar {
+    position: relative;
+    z-index: 950;
     background: rgba(20,38,63,0.97);
     border-bottom: 2px solid rgba(224,163,57,0.35);
     backdrop-filter: blur(4px);
@@ -2564,6 +2566,27 @@
     background: var(--orange);
     animation: wa-pulse-ring 1.8s infinite;
   }
+  .tab-btn .tab-new, .nav-new { font-family: 'Lato', sans-serif; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1205; background: var(--orange); border-radius: 999px; padding: 1px 6px; margin-left: 6px; line-height: 1.5; }
+  .nav-new { margin-left: auto; flex-shrink: 0; }
+  .qs-wrap { position: relative; max-width: 1240px; margin: 0 auto; padding: 10px 20px 0; }
+  .qs-field { position: relative; display: flex; align-items: center; }
+  .qs-field::before { content: "\1F50D"; position: absolute; left: 12px; font-size: 0.9rem; opacity: 0.7; pointer-events: none; }
+  #quickSearch { width: 100%; background: rgba(10,22,40,0.85); border: 1px solid rgba(224,163,57,0.35); border-radius: 10px; color: var(--text); font-family: 'Lato', sans-serif; font-size: 1rem; padding: 10px 70px 10px 36px; min-height: 44px; }
+  #quickSearch:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  #quickSearch::-webkit-search-cancel-button { display: none; }
+  .qs-key { position: absolute; right: 10px; font-family: 'Lato', sans-serif; font-size: 0.7rem; color: var(--text-muted); border: 1px solid rgba(138,146,166,0.4); border-radius: 5px; padding: 1px 6px; pointer-events: none; }
+  .qs-clear { position: absolute; right: 8px; background: none; border: 0; color: var(--text-dim); font-size: 1.2rem; cursor: pointer; padding: 4px 8px; min-width: 32px; min-height: 32px; }
+  .qs-panel { position: absolute; left: 20px; right: 20px; top: calc(100% + 4px); z-index: 900; background: #14263f; border: 1px solid rgba(224,163,57,0.4); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); max-height: min(70vh, 520px); overflow-y: auto; }
+  .qs-count { font-family: 'Lato', sans-serif; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); padding: 10px 14px 4px; }
+  .qs-list { list-style: none; margin: 0; padding: 0 6px 6px; }
+  .qs-list a { display: block; padding: 9px 10px; border-radius: 8px; text-decoration: none; color: var(--text); min-height: 44px; }
+  .qs-list a:hover, .qs-list a:focus { background: rgba(224,163,57,0.14); outline: none; }
+  .qs-list a.qs-first { background: rgba(224,163,57,0.08); }
+  .qs-title { display: block; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .qs-sub { display: block; font-family: 'Lato', sans-serif; font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
+  .qs-empty { padding: 12px 14px; font-family: 'Merriweather', Georgia, serif; font-size: 0.88rem; color: var(--text-dim); }
+  .qs-ask { display: block; width: calc(100% - 12px); margin: 0 6px 8px; text-align: left; background: rgba(224,163,57,0.1); border: 1px dashed rgba(224,163,57,0.5); border-radius: 8px; color: var(--gold-light); font-family: 'Lato', sans-serif; font-size: 0.9rem; padding: 10px; cursor: pointer; min-height: 44px; }
+  .qs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .tab-sep { width: 1px; height: 22px; background: rgba(224,163,57,0.3); margin: 0 4px; }
 
   /* Only the active tab's panel shows */
@@ -3221,38 +3244,38 @@
     <div class="sidebar-divider">Events</div>
     <a href="#events"><span class="nav-icon">&#x1F4C5;</span>Events Overview</a>
     <a href="#all-out"><span class="nav-icon">&#x2694;</span>All Out</a>
-    <a href="#alliance-brawl" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F4EF;</span>Alliance Brawl<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#alliance-brawl" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F4EF;</span>Alliance Brawl</a>
     <a href="#alliance-champ"><span class="nav-icon">&#x1F3C6;</span>Alliance Champ</a>
-    <a href="#alliance-mobilization" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F6A9;</span>Alliance Mobilization<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#alliance-mobilization" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F6A9;</span>Alliance Mobilization</a>
     <a href="#bear-hunt"><span class="nav-icon">&#x1F43B;</span>Bear Hunt</a>
     <a href="#blizzard-brawl"><span class="nav-icon">&#x2744;&#xFE0F;</span>Blizzard Brawl</a>
-    <a href="#champagne-fair" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F942;</span>Champagne Fair<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#champagne-fair" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F942;</span>Champagne Fair</a>
     <a href="#er"><span class="nav-icon">&#x2728;</span>Eternity's Reach</a>
-    <a href="#finders-fortune" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F50E;</span>Finder's Fortune<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#fishing" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F41F;</span>Fishing Tournament<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#flamedragon" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F409;</span>Flamedragon Tyrant<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#governor-duel" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F93A;</span>Governor Duel<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#grand-defense" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F3F0;</span>Grand Defense<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#harvest-celebration" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F383;</span>Harvest Celebration<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#icefire-showdown" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F525;</span>Icefire Showdown<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#finders-fortune" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F50E;</span>Finder's Fortune</a>
+    <a href="#fishing" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F41F;</span>Fishing Tournament</a>
+    <a href="#flamedragon" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F409;</span>Flamedragon Tyrant</a>
+    <a href="#governor-duel" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F93A;</span>Governor Duel</a>
+    <a href="#grand-defense" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F3F0;</span>Grand Defense</a>
+    <a href="#harvest-celebration" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F383;</span>Harvest Celebration</a>
+    <a href="#icefire-showdown" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F525;</span>Icefire Showdown</a>
     <a href="#moonlit"><span class="nav-icon">&#x1F319;</span>Moonlit Promise</a>
-    <a href="#mystic-trial" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F52E;</span>Mystic Trial<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#strongest-governor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F451;</span>Strongest Governor<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#mystic-trial" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F52E;</span>Mystic Trial</a>
+    <a href="#strongest-governor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F451;</span>Strongest Governor</a>
     <a href="#swordland"><span class="nav-icon">&#x1F5E1;&#xFE0F;</span>Swordland Showdown</a>
-    <a href="#swordland-summit" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F3C6;</span>Swordland Summit<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#treasure-raiders" style="display:flex;align-items:center;"><span class="nav-icon">&#x26CF;&#xFE0F;</span>Treasure Raiders<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#swordland-summit" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F3C6;</span>Swordland Summit</a>
+    <a href="#treasure-raiders" style="display:flex;align-items:center;"><span class="nav-icon">&#x26CF;&#xFE0F;</span>Treasure Raiders</a>
     <a href="#tri-alliance"><span class="nav-icon">&#x1F531;</span>Tri-Alliance Clash</a>
     <a href="#viking"><span class="nav-icon">&#x1F6E1;</span>Viking Vengeance</a>
 
     <div class="sidebar-divider">Strategy</div>
-    <a href="#backpack" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F392;</span>Backpack<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#governor-advisor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F9ED;</span>Governor Advisor<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#backpack" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F392;</span>Backpack</a>
+    <a href="#governor-advisor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F9ED;</span>Governor Advisor</a>
     <a href="#f2p"><span class="nav-icon">&#x1F4B0;</span>F2P Strategy</a>
     <a href="#transfer"><span class="nav-icon">&#x1F30D;</span>Kingdom Transfer</a>
     <a href="#kvk"><span class="nav-icon">&#x2694;</span>KvK</a>
     <a href="#master-academy"><span class="nav-icon">&#x1F393;</span>Master Academy</a>
-    <a href="#pets" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F43E;</span>Pets<span class="nav-beacon" aria-hidden="true"></span></a>
-    <a href="#truegold" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F947;</span>True Gold<span class="nav-beacon" aria-hidden="true"></span></a>
+    <a href="#pets" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F43E;</span>Pets</a>
+    <a href="#truegold" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F947;</span>True Gold</a>
     <a href="#war-academy"><span class="nav-icon">&#x2694;&#xFE0F;</span>War Academy</a>
 
     <div class="sidebar-divider">Resources</div>
@@ -3361,6 +3384,16 @@
 
 <!-- TAB BAR (every section is its own tab) -->
 <nav class="tab-bar" id="tabBar" aria-label="Guide sections">
+  <div class="qs-wrap" role="search">
+    <label for="quickSearch" class="qs-sr">Quick search the guide</label>
+    <div class="qs-field">
+      <input id="quickSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Quick search - try &quot;pickaxes&quot;, &quot;Mithril&quot; or &quot;super refinement&quot;" aria-controls="quickSearchPanel" aria-expanded="false" aria-describedby="quickSearchStatus">
+      <span class="qs-key" id="quickSearchKey" aria-hidden="true">Ctrl K</span>
+      <button type="button" class="qs-clear" id="quickSearchClear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+    <div class="qs-panel" id="quickSearchPanel" hidden></div>
+    <div class="qs-sr" id="quickSearchStatus" aria-live="polite"></div>
+  </div>
   <div class="tab-bar-inner" id="tabBarInner"></div>
   <div class="tab-bar-hint">Swipe for more sections</div>
 </nav>
@@ -14639,6 +14672,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-21', label: 'Quick Search: type what you\'re looking for in the box above the tabs (or press Ctrl K) to jump straight to any tab or section - or send the question to the AI. The orange dots now mean something: "New" marks a tab added in the last 7 days, and a dot marks a tab updated in the last 14.', link: '#home' },
   { date: '2026-12-20', label: 'New Treasure Raiders tab - only start floors you can finish (14 / 22 Pickaxes), plan around Supreme Chambers every 5th floor, set a stop point before Auto Search, pick your Ultimate Treasure by what\'s holding you back, and plan your milestone with the new Pickaxe Planner.', link: '#treasure-raiders' },
   { date: '2026-12-20', label: 'KvK tab: new Duel of the Elites section - who\'s in, when duels run (prep stages 1-4), and why the 1st-place bonus is kingdom points only, so it\'s no reason to move your items to a different day.', link: '#kvk-duel-of-the-elites' },
   { date: '2026-12-20', label: 'Corrected Cesares Fury: it\'s a stamina and combat event, not an upgrade event - don\'t spend speedups on it. New checklist on Events Overview: choose your difficulty up front, use natural stamina first, and coordinate rallies and Alliance Elites.', link: '#events' },
@@ -16080,36 +16114,36 @@ const TABS = [
   { id: 'troops',         label: 'Troops',            group: 'Combat', desc: 'Standard formations and training priorities.' },
   { id: 'events',         label: 'Events Overview',   group: 'Events', desc: 'Line up upgrades, training, and research with event windows to double their value.' },
   { id: 'all-out',        label: 'All Out',           group: 'Events', desc: 'Two-day PvP event - safe scoring and recovery after losses.' },
-  { id: 'alliance-brawl', label: 'Alliance Brawl',    group: 'Events', desc: 'Six-stage alliance matchup - KvK-first: win through caravans, Intel, beasts, and Terrors, not the stockpile.', beacon: true },
+  { id: 'alliance-brawl', label: 'Alliance Brawl',    group: 'Events', desc: 'Six-stage alliance matchup - KvK-first: win through caravans, Intel, beasts, and Terrors, not the stockpile.' },
   { id: 'alliance-champ', label: 'Alliance Champ',    group: 'Events', desc: 'Weekly six-alliance event across five rounds and three lanes.' },
-  { id: 'alliance-mobilization', label: 'Alliance Mobilization', group: 'Events', desc: 'Six-day mission event - KvK-first: use every boosted mission on rallies, gathering, natural training, and beasts, and refresh anything that wants the KvK stockpile. Includes three calculators.', beacon: true },
+  { id: 'alliance-mobilization', label: 'Alliance Mobilization', group: 'Events', desc: 'Six-day mission event - KvK-first: use every boosted mission on rallies, gathering, natural training, and beasts, and refresh anything that wants the KvK stockpile. Includes three calculators.' },
   { id: 'bear-hunt',      label: 'Bear Hunt',         group: 'Events', desc: 'A top free source of Forge Hammers - rally setup, joining rules, and troop ratios.' },
   { id: 'blizzard-brawl', label: 'Blizzard Brawl',    group: 'Events', desc: 'Solo 10-player free-for-all - objectives, crates, and airdrops beat kills.' },
-  { id: 'champagne-fair', label: 'Champagne Fair',    group: 'Events', desc: 'Two-day exchange event - turn maxed-Hero surplus into Trading Vouchers, buy Widgets first, bank the rest for KvK. Includes a Voucher Calculator.', beacon: true },
+  { id: 'champagne-fair', label: 'Champagne Fair',    group: 'Events', desc: 'Two-day exchange event - turn maxed-Hero surplus into Trading Vouchers, buy Widgets first, bank the rest for KvK. Includes a Voucher Calculator.' },
   { id: 'er',             label: "Eternity's Reach",  group: 'Events', desc: 'Stage-based solo event awarding Charm materials.' },
-  { id: 'finders-fortune', label: "Finder's Fortune", group: 'Events', desc: '3-day hidden-object event - spend Bones, keep Focusbells, and team up in Finder\'s Fusion.', beacon: true },
-  { id: 'fishing',        label: 'Fishing Tournament', group: 'Events', desc: 'Optimize fishing scores, equipment upgrades, and consumable usage - fastest path to 10,000 points, plus a Points Calculator and Bait Planner.', beacon: true },
-  { id: 'flamedragon',    label: 'Flamedragon Tyrant', group: 'Events', desc: 'Coming soon - cross-Kingdom Palace battle with your real army. One captain builds the Tyrant timer, Aeries and Crystal Skills back it up, and Kingdom 1625 keeps its army ready for KvK. Includes a Dragonclaw Marks Planner.', beacon: true },
-  { id: 'governor-duel',  label: 'Governor Duel',     group: 'Events', desc: 'Sign up Sunday (TC 30+), set 3 squads with 9 different Heroes, then 10 challenges a day Mon-Sat.', beacon: true },
-  { id: 'grand-defense',  label: 'Grand Defense',     group: 'Events', desc: '3-day solo tower defense on its own stamina - 21 free stages, 3-star every one for Gem chests, level gear evenly, and only buy refills that pay back. Includes a Star and Gem Planner.', beacon: true },
-  { id: 'harvest-celebration', label: 'Harvest Celebration', group: 'Events', desc: 'Nov 24-30 cooking event - free Feast Bags from Beasts and gathering, featured dishes first, gift leftovers, stay in your alliance. Includes a Feast Points Estimator.', beacon: true },
-  { id: 'icefire-showdown', label: 'Icefire Showdown', group: 'Events', desc: 'Week-long 1v1 arena (Nov 30 - Dec 6) with no troop loss - everyone at TC 30+ signs up, every match scores for the alliance and kingdom, and KvK upgrades wait for their prep day. Includes a Points Calculator.', beacon: true },
+  { id: 'finders-fortune', label: "Finder's Fortune", group: 'Events', desc: '3-day hidden-object event - spend Bones, keep Focusbells, and team up in Finder\'s Fusion.' },
+  { id: 'fishing',        label: 'Fishing Tournament', group: 'Events', desc: 'Optimize fishing scores, equipment upgrades, and consumable usage - fastest path to 10,000 points, plus a Points Calculator and Bait Planner.' },
+  { id: 'flamedragon',    label: 'Flamedragon Tyrant', group: 'Events', desc: 'Coming soon - cross-Kingdom Palace battle with your real army. One captain builds the Tyrant timer, Aeries and Crystal Skills back it up, and Kingdom 1625 keeps its army ready for KvK. Includes a Dragonclaw Marks Planner.' },
+  { id: 'governor-duel',  label: 'Governor Duel',     group: 'Events', desc: 'Sign up Sunday (TC 30+), set 3 squads with 9 different Heroes, then 10 challenges a day Mon-Sat.' },
+  { id: 'grand-defense',  label: 'Grand Defense',     group: 'Events', desc: '3-day solo tower defense on its own stamina - 21 free stages, 3-star every one for Gem chests, level gear evenly, and only buy refills that pay back. Includes a Star and Gem Planner.' },
+  { id: 'harvest-celebration', label: 'Harvest Celebration', group: 'Events', desc: 'Nov 24-30 cooking event - free Feast Bags from Beasts and gathering, featured dishes first, gift leftovers, stay in your alliance. Includes a Feast Points Estimator.' },
+  { id: 'icefire-showdown', label: 'Icefire Showdown', group: 'Events', desc: 'Week-long 1v1 arena (Nov 30 - Dec 6) with no troop loss - everyone at TC 30+ signs up, every match scores for the alliance and kingdom, and KvK upgrades wait for their prep day. Includes a Points Calculator.' },
   { id: 'moonlit',        label: 'Moonlit Promise',   group: 'Events', desc: 'Month-long special event - lanterns, blessings, and shop priority.' },
-  { id: 'mystic-trial',   label: 'Mystic Trial',      group: 'Events', desc: 'Six weekly PvE zones - zone guides, Formation Lab, troubleshooter, Raid estimator, and a Winning Formations board with Omen\'s leaderboard.', beacon: true },
-  { id: 'strongest-governor', label: 'Strongest Governor', group: 'Events', desc: 'Seven-day progression event - KvK-first: collect affordable milestones, protect the KvK stockpile.', beacon: true },
+  { id: 'mystic-trial',   label: 'Mystic Trial',      group: 'Events', desc: 'Six weekly PvE zones - zone guides, Formation Lab, troubleshooter, Raid estimator, and a Winning Formations board with Omen\'s leaderboard.' },
+  { id: 'strongest-governor', label: 'Strongest Governor', group: 'Events', desc: 'Seven-day progression event - KvK-first: collect affordable milestones, protect the KvK stockpile.' },
   { id: 'swordland',      label: 'Swordland',         group: 'Events', desc: 'Buildings, stored points, and mobility - not raw kills.' },
-  { id: 'swordland-summit', label: 'Swordland Summit', group: 'Events', desc: 'Six-week Legion tournament on the Swordland battlefield - roster lock, Qualifiers, Points Battle, stored-point swings, predictions, and the shop. Fight free, bank the rest for KvK.', beacon: true },
-  { id: 'treasure-raiders', label: 'Treasure Raiders', group: 'Events', desc: 'Pickaxe digging event - only start floors you can finish (14 / 22 searches), Supreme Chambers every 5th floor, and a Pickaxe Planner.', beacon: true },
+  { id: 'swordland-summit', label: 'Swordland Summit', group: 'Events', desc: 'Six-week Legion tournament on the Swordland battlefield - roster lock, Qualifiers, Points Battle, stored-point swings, predictions, and the shop. Fight free, bank the rest for KvK.' },
+  { id: 'treasure-raiders', label: 'Treasure Raiders', group: 'Events', desc: 'Pickaxe digging event - only start floors you can finish (14 / 22 searches), Supreme Chambers every 5th floor, and a Pickaxe Planner.' },
   { id: 'tri-alliance',   label: 'Tri-Alliance Clash',group: 'Events', desc: 'Three alliances fight for territory and the Temple of Tides.' },
   { id: 'viking',         label: 'Viking Vengeance',  group: 'Events', desc: 'Biweekly 20-wave alliance defense event over roughly 40 minutes.' },
-  { id: 'backpack',       label: 'Backpack',          group: 'Strategy', desc: 'What every Backpack item does, which KvK prep day it scores on, hidden Gems, and private planning calculators.', beacon: true },
-  { id: 'governor-advisor', label: 'Governor Advisor', group: 'Strategy', desc: 'Upload your profile, heroes and backpack screenshots and get a personal buy list - for KvK prep or natural progression.', beacon: true },
+  { id: 'backpack',       label: 'Backpack',          group: 'Strategy', desc: 'What every Backpack item does, which KvK prep day it scores on, hidden Gems, and private planning calculators.' },
+  { id: 'governor-advisor', label: 'Governor Advisor', group: 'Strategy', desc: 'Upload your profile, heroes and backpack screenshots and get a personal buy list - for KvK prep or natural progression.' },
   { id: 'f2p',            label: 'F2P Strategy',      group: 'Strategy', desc: 'Consistency and efficiency over speed.' },
   { id: 'transfer',       label: 'Kingdom Transfer',  group: 'Strategy', desc: 'You are already in the best kingdom - plus how to recruit strong players (not bullies) to 1625.' },
   { id: 'kvk',            label: 'KvK',               group: 'Strategy', desc: 'Day-by-day prep plan, what to save for which day, minister sign-ups, and battle survival rules.' },
   { id: 'master-academy', label: 'Master Academy',    group: 'Strategy', desc: 'Masters, journeys, and which resources are KvK-sensitive.' },
-  { id: 'pets',           label: 'Pets',              group: 'Strategy', desc: 'Pet gallery, max levels, refinement colors and caps, K#1625 dates, and priorities by playstyle.', beacon: true },
-  { id: 'truegold',       label: 'True Gold',         group: 'Strategy', desc: 'TG1 through TG8 - costs, sources, the Crucible, Super Refinement for Tempered Truegold, and upgrade order.', beacon: true },
+  { id: 'pets',           label: 'Pets',              group: 'Strategy', desc: 'Pet gallery, max levels, refinement colors and caps, K#1625 dates, and priorities by playstyle.' },
+  { id: 'truegold',       label: 'True Gold',         group: 'Strategy', desc: 'TG1 through TG8 - costs, sources, the Crucible, Super Refinement for Tempered Truegold, and upgrade order.' },
   { id: 'war-academy',    label: 'War Academy',       group: 'Strategy', desc: 'Truegold Dust research path to T11 troops, paced around KvK.' },
   { id: 'resources',      label: 'Community Links',   group: 'Resources', desc: 'Creators and sites we trust for Kingshot strategy.' },
   { id: 'gift-codes',     label: 'Gift Codes',        group: 'Resources', desc: 'How to redeem codes and where new ones appear.' },
@@ -16214,6 +16248,43 @@ const TABS = [
   function slug(s) { return s.toLowerCase().replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+  // Automatic New / Updated markers from What's New (replaces hand-set dots).
+  // New: a What's New entry starting "New ... tab" within 7 days. Updated: any linked entry within 14 days.
+  var STATUS = {};
+  (function() {
+    if (typeof WHATS_NEW === 'undefined') return;
+    var now = Date.now(), DAY = 86400000;
+    WHATS_NEW.forEach(function(w) {
+      if (!w || !w.link || !w.date) return;
+      var id = String(w.link).replace(/^#/, ''), tab = byId[id] ? id : (ALIASES[id] || null);
+      if (!tab) { var el = document.getElementById(id), pnl = el && el.closest ? el.closest('.tab-panel') : null; if (pnl && byId[pnl.id]) tab = pnl.id; }
+      if (!tab || tab === 'home') return;
+      var age = (now - Date.parse(w.date + 'T00:00:00Z')) / DAY;
+      if (!(age >= -1) || age > 14) return;
+      var isNew = age <= 7 && /^New\b[^.]*\btab\b/i.test(w.label || '');
+      var cur = STATUS[tab];
+      if (!cur || (isNew && cur.kind !== 'new') || (cur.kind === (isNew ? 'new' : 'updated') && w.date > cur.date)) STATUS[tab] = { kind: isNew ? 'new' : 'updated', date: w.date };
+    });
+  })();
+  function statusLabel(st) {
+    var d = new Date(st.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    return (st.kind === 'new' ? 'New' : 'Updated') + ' ' + d;
+  }
+  function statusHtml(st, cls) {
+    if (!st) return '';
+    var t = statusLabel(st);
+    return st.kind === 'new'
+      ? '<span class="' + cls + '-new" title="' + t + '">New</span>'
+      : '<span class="' + cls + '-beacon" title="' + t + '" role="img" aria-label="' + t + '"></span>';
+  }
+  window.TAB_STATUS = STATUS;
+  document.querySelectorAll('#sidebarLinks a[href^="#"]').forEach(function(a) {
+    var st = STATUS[a.getAttribute('href').slice(1)];
+    if (!st) return;
+    a.style.display = 'flex'; a.style.alignItems = 'center';
+    a.insertAdjacentHTML('beforeend', statusHtml(st, 'nav'));
+  });
+
   // Build the tab bar
   var lastGroup = null;
   TABS.forEach(function(t) {
@@ -16228,7 +16299,7 @@ const TABS = [
     b.type = 'button';
     b.className = 'tab-btn';
     b.id = 'tabbtn-' + t.id;
-    b.innerHTML = esc(t.label) + (t.beacon ? '<span class="tab-beacon" aria-label="New"></span>' : '');
+    b.innerHTML = esc(t.label) + statusHtml(STATUS[t.id], 'tab');
     b.addEventListener('click', function() { go(t.id, true); });
     bar.appendChild(b);
   });
@@ -18061,6 +18132,190 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
+<script>
+/* Quick Search: find any tab or section and jump straight to it. Runs entirely in the browser. */
+(function() {
+  'use strict';
+  var input = document.getElementById('quickSearch');
+  var panel = document.getElementById('quickSearchPanel');
+  var status = document.getElementById('quickSearchStatus');
+  var clearBtn = document.getElementById('quickSearchClear');
+  var keyHint = document.getElementById('quickSearchKey');
+  if (!input || !panel || typeof TABS === 'undefined') return;
+  if (/Mac|iPhone|iPad/.test(navigator.platform || '')) keyHint.textContent = '\u2318 K';
+  if (window.matchMedia && window.matchMedia('(hover: none)').matches) keyHint.hidden = true;
+
+  /* Other names players use. Matching only - links always use the real tab id. */
+  var ALIASES = {
+    'kvk': 'kingdom of power, kingdom vs kingdom, prep days, prep points, chest targets, castle battle',
+    'alliance-champ': 'alliance championship, ac',
+    'treasure-raiders': 'pickaxe, pickaxes, excavation, dig, digging, supreme chamber, ultimate treasure',
+    'truegold': 'tg, true gold, tempered truegold, truegold dust, crucible, super refinement',
+    'governor-advisor': 'what should i buy, what to buy, buy list, packs, advisor, screenshot scan, spending',
+    'swordland': 'swordland showdown, legion, swordshrine',
+    'swordland-summit': 'summit league, swordland league, league tokens, predictions',
+    'flamedragon': 'fdt, tyrant, flamedragon palace, aeries, pyrocrystals',
+    'master-academy': 'mta, masters, master training academy, emblems, manuscripts',
+    'war-academy': 'wa',
+    'gift-codes': 'codes, redeem, gift code',
+    'bear-hunt': 'bear, bear trap, hunting trap',
+    'er': 'eternitys reach, eternity reach',
+    'icefire-showdown': 'icefire, icefire league',
+    'viking': 'vikings, viking vengeance',
+    'backpack': 'inventory, items, rule 1, rule #1, save for kvk, mithril, forgehammer, widgets, taming marks',
+    'combat': 'buffs, stats, lethality, health, attack, defense, buff math, charms, governor gear',
+    'troops': 'troop ratio, t10, t11, infantry, cavalry, archers',
+    'pets': 'taming marks, pet refinement, pet food',
+    'heroes': 'hero shards, hero database, star targets, ascension, widgets, hero gear',
+    'ask-ai': 'chat, ai, question, ask',
+    'strongest-governor': 'sg, hall of governors, hog',
+    'transfer': 'kingdom transfer, migrate, migration, recruiting',
+    'mystic-trial': 'trial crystals, mystic trials, winning formations',
+    'alliance-mobilization': 'mobilization, am',
+    'all-out': 'all out event',
+    'f2p': 'free to play, f2p strategy, no spend',
+    'finders-fortune': 'finders fortune, focusbells, buttery bones, express mode',
+    'champagne-fair': 'champagne, vouchers',
+    'fishing': 'fishing tournament, bait',
+    'research': 'tech, technology',
+    'city': 'buildings, town center, construction',
+    'island': 'oasis island, oasis'
+  };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/['\u2019`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9#]+/g, ' ').trim();
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var index = null;
+  function build() {
+    index = [];
+    var byId = {};
+    TABS.forEach(function(t, i) {
+      byId[t.id] = t;
+      var alias = ALIASES[t.id] || '';
+      index.push({ kind: 'tab', id: t.id, tab: t.id, order: i, title: t.label, sub: (t.group && t.group !== 'Home' ? t.group : 'Guide') + (t.desc ? ' - ' + t.desc : ''),
+        nTitle: norm(t.label), nAlias: alias.split(',').map(norm).filter(Boolean), nText: norm((t.desc || '') + ' ' + t.group) });
+    });
+    TABS.forEach(function(t, i) {
+      var p = document.getElementById(t.id);
+      if (!p) return;
+      p.querySelectorAll('h3').forEach(function(h) {
+        var anchor = h.querySelector('.sec-anchor');
+        var id = (anchor && anchor.id) || h.id;
+        if (!id) return;
+        var title = (h.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!title) return;
+        var text = '', n = h.nextElementSibling, guard = 0;
+        while (n && !/^H[23]$/.test(n.tagName) && text.length < 2500 && guard++ < 16) { text += ' ' + (n.textContent || ''); n = n.nextElementSibling; }
+        index.push({ kind: 'section', id: id, tab: t.id, order: i, title: title, sub: t.label,
+          nTitle: norm(title), nAlias: [], nText: norm(text), nTab: norm(t.label + ' ' + (ALIASES[t.id] || '')) });
+      });
+    });
+  }
+
+  function score(e, q, tokens) {
+    var s = 0, t = e.nTitle;
+    if (t === q) s = 100;
+    else if (e.nAlias.indexOf(q) >= 0) s = 95;
+    else if (t.indexOf(q) === 0) s = 85;
+    else if (e.nAlias.some(function(a) { return a.indexOf(q) === 0; })) s = 80;
+    else if (tokens.every(function(k) { return t.indexOf(k) >= 0; })) s = 65;
+    else if (tokens.every(function(k) { return t.indexOf(k) >= 0 || e.nAlias.some(function(a) { return a.indexOf(k) >= 0; }); })) s = 55;
+    else if (e.kind === 'section' && tokens.every(function(k) { return t.indexOf(k) >= 0 || e.nTab.indexOf(k) >= 0; })) s = 45;
+    else if (tokens.length > 1 && e.nText.indexOf(q) >= 0) s = 35;
+    else if (tokens.every(function(k) { return t.indexOf(k) >= 0 || e.nText.indexOf(k) >= 0 || (e.nTab || '').indexOf(k) >= 0; })) s = 25;
+    if (s && e.kind === 'tab') s += 4;
+    return s;
+  }
+
+  function search(raw) {
+    if (!index) build();
+    var q = norm(raw);
+    if (!q) return [];
+    var tokens = q.split(' ').filter(function(k) { return k.length > 1 || /\d/.test(k); });
+    if (!tokens.length) tokens = [q];
+    var out = [];
+    index.forEach(function(e) { var sc = score(e, q, tokens); if (sc) out.push({ e: e, s: sc }); });
+    out.sort(function(a, b) { return b.s - a.s || a.e.order - b.e.order || a.e.title.localeCompare(b.e.title); });
+    return out.slice(0, 10).map(function(x) { return x.e; });
+  }
+
+  var timer = null, lastQuery = '';
+  function render() {
+    var raw = input.value, results = search(raw);
+    clearBtn.hidden = !raw; keyHint.style.visibility = raw ? 'hidden' : '';
+    if (!raw.trim()) { close(); return; }
+    lastQuery = raw;
+    var h = '';
+    if (results.length) {
+      h += '<div class="qs-count">' + results.length + (results.length === 10 ? '+' : '') + ' result' + (results.length === 1 ? '' : 's') + '</div><ul class="qs-list">';
+      h += results.map(function(e, i) {
+        return '<li><a href="#' + esc(e.id) + '" data-qs="' + esc(e.id) + '"' + (i === 0 ? ' class="qs-first"' : '') + '><span class="qs-title">' + esc(e.title) + '</span><span class="qs-sub">' + (e.kind === 'section' ? esc(e.sub) + ' tab' : esc(e.sub)) + '</span></a></li>';
+      }).join('') + '</ul>';
+    } else {
+      h += '<div class="qs-empty">No guide sections match "' + esc(raw.trim()) + '".</div>';
+    }
+    h += '<button type="button" class="qs-ask" data-qs-ask>&#x1F4AC; Ask the AI: "' + esc(raw.trim()) + '"</button>';
+    panel.innerHTML = h;
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    clearTimeout(timer);
+    timer = setTimeout(function() { status.textContent = results.length ? results.length + ' results' : 'No results. You can ask the AI instead.'; }, 400);
+  }
+  function close() { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+  function go(id) {
+    close(); input.blur();
+    if (window.location.hash === '#' + id) {
+      var t = document.getElementById(id);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    window.location.hash = id;
+  }
+  function askAI(q) {
+    close();
+    if (window.showTab) window.showTab('ask-ai'); else window.location.hash = 'ask-ai';
+    var ai = document.getElementById('aiInput');
+    if (ai) { ai.value = q; setTimeout(function() { ai.focus(); }, 60); }
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('focus', function() { if (input.value.trim()) render(); });
+  input.addEventListener('keydown', function(ev) {
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      var first = panel.querySelector('a[data-qs]');
+      if (first) go(first.getAttribute('data-qs')); else if (input.value.trim()) askAI(input.value.trim());
+    } else if (ev.key === 'ArrowDown') {
+      var a = panel.querySelector('a[data-qs], [data-qs-ask]'); if (a) { ev.preventDefault(); a.focus(); }
+    } else if (ev.key === 'Escape') { if (!panel.hidden) { close(); } else { input.value = ''; render(); input.blur(); } }
+  });
+  panel.addEventListener('keydown', function(ev) {
+    var items = Array.prototype.slice.call(panel.querySelectorAll('a[data-qs], [data-qs-ask]'));
+    var i = items.indexOf(document.activeElement);
+    if (ev.key === 'ArrowDown' && i < items.length - 1) { ev.preventDefault(); items[i + 1].focus(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); if (i > 0) items[i - 1].focus(); else input.focus(); }
+    else if (ev.key === 'Escape') { close(); input.focus(); }
+  });
+  panel.addEventListener('click', function(ev) {
+    var a = ev.target.closest('a[data-qs]');
+    if (a) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return; ev.preventDefault(); go(a.getAttribute('data-qs')); return; }
+    if (ev.target.closest('[data-qs-ask]')) askAI(lastQuery.trim());
+  });
+  clearBtn.addEventListener('click', function() { input.value = ''; render(); input.focus(); });
+  document.addEventListener('click', function(ev) { if (!panel.hidden && !ev.target.closest('.qs-wrap')) close(); });
+  document.addEventListener('keydown', function(ev) {
+    var t = ev.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && (ev.key === 'k' || ev.key === 'K')) {
+      if (typing && t !== input) return;
+      ev.preventDefault(); input.focus(); input.select();
+    } else if (ev.key === '/' && !typing) { ev.preventDefault(); input.focus(); }
+  });
+  window.QuickSearch = { search: search, rebuild: function() { index = null; } };
+})();
+</script>
 <script>
 /* Governor Advisor: load its code only when the tab is opened */
 (function() {
