@@ -2691,6 +2691,26 @@
   #ask-ai.tab-panel { border-bottom: none; }
 
   .tab-bar-hint { display: none; }
+  /* Category navigation (default). ?nav=old shows the classic grid. */
+  .tab-bar-inner.cat-mode { flex-wrap: nowrap; gap: 8px; }
+  .cat-btn { font-size: 0.9rem; font-weight: 700; padding: 9px 16px; min-height: 44px; }
+  .cat-btn .cat-caret { font-size: 0.75rem; opacity: 0.75; transition: transform 0.15s; }
+  .cat-btn.open .cat-caret { transform: rotate(180deg); }
+  .cat-btn.current, .cat-btn.open { border-color: var(--gold); color: var(--gold-light); background: rgba(224,163,57,0.14); }
+  .cat-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); display: inline-block; }
+  .cat-panel { position: absolute; top: calc(100% - 4px); left: 50%; transform: translateX(-50%); width: min(1200px, calc(100% - 20px)); padding: 12px 14px 14px; background: #1b3352; border: 1px solid rgba(224,163,57,0.4); border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,0.45); max-height: 70vh; overflow-y: auto; }
+  .cat-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 10px; font-family: 'Lato', sans-serif; }
+  .cat-panel-head strong { color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.78rem; }
+  .cat-panel-head span { color: var(--text-muted); font-size: 0.75rem; }
+  .cat-panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+  .cat-item { justify-content: space-between; width: 100%; white-space: normal; text-align: left; min-height: 44px; }
+  .tab-bar.cat-nav .tab-bar-hint { display: none !important; }
+  @media (max-width: 640px) {
+    .tab-bar-inner.cat-mode { display: flex; flex-wrap: wrap; grid-template-rows: none; overflow-x: visible; justify-content: center; gap: 6px; padding: 10px 10px; }
+    .cat-btn { font-size: 0.76rem; padding: 6px 8px; min-height: 40px; gap: 4px; }
+    .cat-panel { width: calc(100% - 16px); max-height: 65vh; }
+    .cat-panel-grid { grid-template-columns: 1fr 1fr; }
+  }
 
   /* Phone: tabs stay at 3 rows and swipe sideways */
   @media (max-width: 640px) {
@@ -14672,6 +14692,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-21', label: 'Cleaner navigation: the wall of tab buttons is now one row - Home, City & Growth, Combat, Events, Strategy, Resources and Ask AI. Tap a category to see its guides. An orange dot on a category means something inside is new or updated.', link: '#home' },
   { date: '2026-12-21', label: 'Tempered Truegold is live in Kingdom 1625 - Super Refinement is open in the Truegold Crucible. Plan your week with the Super Refinement Planner on the True Gold tab. Governor Gear chests are now in the Mystic Trial shop.', link: '#super-refinement' },
   { date: '2026-12-21', label: 'Quick Search: type what you\'re looking for in the box above the tabs (or press Ctrl K) to jump straight to any tab or section - or send the question to the AI. The orange dots now mean something: "New" marks a tab added in the last 7 days, and a dot marks a tab updated in the last 14.', link: '#home' },
   { date: '2026-12-20', label: 'New Treasure Raiders tab - only start floors you can finish (14 / 22 Pickaxes), plan around Supreme Chambers every 5th floor, set a stop point before Auto Search, pick your Ultimate Treasure by what\'s holding you back, and plan your milestone with the new Pickaxe Planner.', link: '#treasure-raiders' },
@@ -16286,24 +16307,96 @@ const TABS = [
     a.insertAdjacentHTML('beforeend', statusHtml(st, 'nav'));
   });
 
-  // Build the tab bar
-  var lastGroup = null;
-  TABS.forEach(function(t) {
-    if (lastGroup !== null && t.group !== lastGroup) {
-      var sep = document.createElement('span');
-      sep.className = 'tab-sep';
-      sep.setAttribute('aria-hidden', 'true');
-      bar.appendChild(sep);
-    }
-    lastGroup = t.group;
+  // Build the navigation. Default: one row of categories that open a panel of their tabs.
+  // ?nav=old brings back the classic all-tabs grid (rollback switch).
+  var CLASSIC = /[?&]nav=old\b/.test(window.location.search);
+  function tabButton(t, cls) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tab-btn';
+    b.className = cls;
     b.id = 'tabbtn-' + t.id;
     b.innerHTML = esc(t.label) + statusHtml(STATUS[t.id], 'tab');
-    b.addEventListener('click', function() { go(t.id, true); });
-    bar.appendChild(b);
-  });
+    b.addEventListener('click', function() { closeCats(); go(t.id, true); });
+    return b;
+  }
+  var catOf = {}, catButtons = {}, catPanels = {}, openCat = null;
+  function closeCats(focusBack) {
+    if (!openCat) return;
+    var c = openCat; openCat = null;
+    catPanels[c].hidden = true;
+    catButtons[c].setAttribute('aria-expanded', 'false');
+    catButtons[c].classList.remove('open');
+    if (focusBack) catButtons[c].focus();
+  }
+  function toggleCat(c) {
+    if (openCat === c) { closeCats(); return; }
+    closeCats();
+    openCat = c;
+    catPanels[c].hidden = false;
+    catButtons[c].setAttribute('aria-expanded', 'true');
+    catButtons[c].classList.add('open');
+  }
+  function markCat(id) {
+    Object.keys(catButtons).forEach(function(c) { catButtons[c].classList.toggle('current', catOf[id] === c); });
+  }
+  if (CLASSIC) {
+    var lastGroup = null;
+    TABS.forEach(function(t) {
+      if (lastGroup !== null && t.group !== lastGroup) {
+        var sep = document.createElement('span');
+        sep.className = 'tab-sep';
+        sep.setAttribute('aria-hidden', 'true');
+        bar.appendChild(sep);
+      }
+      lastGroup = t.group;
+      bar.appendChild(tabButton(t, 'tab-btn'));
+    });
+  } else {
+    bar.classList.add('cat-mode');
+    if (tabBar) tabBar.classList.add('cat-nav');
+    var cats = [];
+    TABS.forEach(function(t) {
+      if (t.group === 'Home') return;
+      var c = cats.filter(function(x) { return x.name === t.group; })[0];
+      if (!c) { c = { name: t.group, tabs: [] }; cats.push(c); }
+      c.tabs.push(t);
+    });
+    var direct = function(id) { var t = byId[id]; if (t) { bar.appendChild(tabButton(t, 'tab-btn cat-btn cat-direct')); } };
+    direct('home');
+    cats.forEach(function(c, ci) {
+      var key = 'cat' + ci;
+      var hasNews = c.tabs.some(function(t) { return STATUS[t.id]; });
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab-btn cat-btn';
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', 'catpanel-' + key);
+      b.innerHTML = esc(c.name) + (hasNews ? '<span class="cat-dot" title="New or updated guides inside" aria-label="has new or updated guides"></span>' : '') + '<span class="cat-caret" aria-hidden="true">&#x25BE;</span>';
+      b.addEventListener('click', function(ev) { ev.stopPropagation(); toggleCat(key); });
+      bar.appendChild(b);
+      catButtons[key] = b;
+      var pnl = document.createElement('div');
+      pnl.className = 'cat-panel';
+      pnl.id = 'catpanel-' + key;
+      pnl.hidden = true;
+      var list = c.tabs.slice();
+      if (c.name === 'Events') list.sort(function(a, b2) { return a.label.localeCompare(b2.label); });
+      var head = document.createElement('div');
+      head.className = 'cat-panel-head';
+      head.innerHTML = '<strong>' + esc(c.name) + '</strong><span>' + list.length + ' guides</span>';
+      pnl.appendChild(head);
+      var grid = document.createElement('div');
+      grid.className = 'cat-panel-grid';
+      list.forEach(function(t) { catOf[t.id] = key; grid.appendChild(tabButton(t, 'tab-btn cat-item')); });
+      pnl.appendChild(grid);
+      pnl.addEventListener('keydown', function(ev) { if (ev.key === 'Escape') closeCats(true); });
+      tabBar.appendChild(pnl);
+      catPanels[key] = pnl;
+    });
+    direct('ask-ai');
+    document.addEventListener('click', function(ev) { if (openCat && !ev.target.closest('.cat-panel') && !ev.target.closest('.cat-btn')) closeCats(); });
+    document.addEventListener('keydown', function(ev) { if (ev.key === 'Escape' && openCat) closeCats(true); });
+  }
 
   // Landing-page extras on each section tab: breadcrumb, one-liner, "On this page", Previous/Next
   TABS.forEach(function(t, i) {
@@ -16411,8 +16504,10 @@ const TABS = [
       }
     });
     current = id;
+    markCat(id);
     try { window.dispatchEvent(new CustomEvent('tabshown', { detail: id })); } catch (e) {}
     var activeBtn = document.getElementById('tabbtn-' + id);
+    if (activeBtn && !CLASSIC) activeBtn = null;
     if (activeBtn && bar.scrollWidth > bar.clientWidth) {
       bar.scrollLeft = activeBtn.offsetLeft - bar.clientWidth / 2 + activeBtn.offsetWidth / 2;
     }
