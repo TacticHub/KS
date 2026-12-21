@@ -2527,7 +2527,7 @@
   ══════════════════════════════════ */
   .tab-bar {
     position: relative;
-    z-index: 950;
+    z-index: 280; /* above page content, below the MENU drawer (300) and UTC widget (305-310) */
     background: rgba(20,38,63,0.97);
     border-bottom: 2px solid rgba(224,163,57,0.35);
     backdrop-filter: blur(4px);
@@ -2568,7 +2568,7 @@
   }
   .tab-btn .tab-new, .nav-new { font-family: 'Lato', sans-serif; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1205; background: var(--orange); border-radius: 999px; padding: 1px 6px; margin-left: 6px; line-height: 1.5; }
   .nav-new { margin-left: auto; flex-shrink: 0; }
-  .qs-wrap { position: relative; max-width: 1240px; margin: 0 auto; padding: 10px 20px 0; }
+  .qs-wrap { position: relative; max-width: 720px; margin: 0 auto; padding: 10px 20px 0; }
   .qs-field { position: relative; display: flex; align-items: center; }
   .qs-field::before { content: "\1F50D"; position: absolute; left: 12px; font-size: 0.9rem; opacity: 0.7; pointer-events: none; }
   #quickSearch { width: 100%; background: rgba(10,22,40,0.85); border: 1px solid rgba(224,163,57,0.35); border-radius: 10px; color: var(--text); font-family: 'Lato', sans-serif; font-size: 1rem; padding: 10px 70px 10px 36px; min-height: 44px; }
