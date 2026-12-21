@@ -955,6 +955,10 @@
   }
   ul.tips li:last-child { border-bottom: none; }
   ul.tips li::before { content: '▸'; color: var(--gold); position: absolute; left: 0; }
+  ol.tips { list-style: none; padding: 0; counter-reset: tips; }
+  ol.tips li { counter-increment: tips; padding: 7px 0 7px 28px; border-bottom: 1px solid rgba(255,255,255,0.04); position: relative; font-size: 1rem; }
+  ol.tips li:last-child { border-bottom: none; }
+  ol.tips li::before { content: counter(tips) '.'; color: var(--gold); font-weight: 700; position: absolute; left: 0; }
 
   /* ── PRIORITY GRID ── */
   .priority-grid {
@@ -1931,6 +1935,7 @@
     .card { padding: 12px 13px; }
 
     ul.tips li { font-size: 0.93rem; padding: 6px 0 6px 20px; }
+    ol.tips li { font-size: 0.93rem; padding: 6px 0 6px 26px; }
 
     main { padding: 20px 0 36px; }
     section { margin-bottom: 32px; }
@@ -8767,11 +8772,11 @@
 
   <h3 id="ga-how-it-works">How It Works</h3>
   <ol class="tips">
-    <li><strong>1. Read the screenshot list below first</strong>, then take them all in one trip into the game.</li>
-    <li><strong>2. Upload them together</strong> (up to 12) and tick the box to send them to the AI reader.</li>
-    <li><strong>3. Check the few readings it isn't sure about</strong> - for example, confirming your Truegold, or picking between two heroes that look alike on the roster.</li>
-    <li><strong>4. Choose your goal and how you spend</strong> - KvK prep or natural progression, and free-to-play, mid or big spender.</li>
-    <li><strong>5. Read your buy list.</strong> Switch the goal or spending level anytime to see how it changes.</li>
+    <li><strong>Read the screenshot list below first</strong>, then take them all in one trip into the game.</li>
+    <li><strong>Upload them together</strong> (up to 12) and tick the box to send them to the AI reader.</li>
+    <li><strong>Check the few readings it isn't sure about</strong> - for example, confirming your Truegold, or picking between two heroes that look alike on the roster.</li>
+    <li><strong>Choose your goal and how you spend</strong> - KvK prep or natural progression, and free-to-play, mid or big spender.</li>
+    <li><strong>Read your buy list.</strong> Switch the goal or spending level anytime to see how it changes.</li>
   </ol>
 
   <h3 id="ga-screenshots">The Screenshots to Take</h3>
