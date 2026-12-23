@@ -2825,6 +2825,35 @@
   .mt-bar .mt-b-cav { background: #e0a339; }
   .mt-bar .mt-b-arc { background: #6dc25f; }
   .mt-alt { font-family: 'Lato', sans-serif; font-size: 0.8rem; color: var(--text-dim); margin-top: 4px; }
+  /* Winter Treasure Hunt dig solver */
+  body.wth-digging .omp-layer { display: none !important; }
+  .wth-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
+  .wth-bar { align-items: center; }
+  .wth-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .wth-shape { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-height: 124px; padding: 10px 4px 8px; background: rgba(0,0,0,0.25); border: 1px solid rgba(224,163,57,0.35); border-radius: 8px; color: var(--text); font: 700 0.9rem 'Lato', sans-serif; cursor: pointer; }
+  .wth-shape:hover, .wth-shape:active { border-color: var(--gold); background: rgba(224,163,57,0.12); }
+  .wth-shape:focus-visible { outline: 2px solid #fff; }
+  .wth-shape small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--text-dim); }
+  .wth-shape small.on { color: var(--gold); font-weight: 700; }
+  .wth-shape .wth-mini { margin: auto; }
+  .wth-shape .wth-mini i { width: 9px; height: 9px; }
+  .wth-board { display: grid; gap: 4px; max-width: 420px; margin: 0 auto 12px; touch-action: manipulation; }
+  .wth-tile { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 5px; border: 1px solid rgba(224,163,57,0.45); background: #1d3557; color: #fff; font: 700 1rem 'Lato', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .wth-tile:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+  .wth-tile.chart { border: 2px dashed var(--gold); background: #4a3a1c; }
+  .wth-tile.special { background: #6d1f27; }
+  .wth-tile.next { box-shadow: 0 0 0 3px var(--gold); }
+  .wth-tile.unsure { background: #2b3345; color: #fff; border: 1px solid #5a6780; }
+  .wth-tile.hit { background: var(--gold); color: #10192b; border: 1px solid var(--gold); }
+  .wth-tile.miss { background: #0a1220; color: #aab4c4; border: 1px solid #3a475c; }
+  .wth-key { font-size: 0.85rem; color: var(--text-dim); text-align: center; margin: 0 0 12px; }
+  .wth-charts { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+  .wth-chart { background: rgba(0,0,0,0.25); border: 1px solid rgba(224,163,57,0.35); border-radius: 8px; padding: 10px; cursor: pointer; color: var(--text); font: 700 0.85rem 'Lato', sans-serif; min-width: 104px; }
+  .wth-chart[aria-pressed="true"] { border: 2px solid var(--gold); padding: 9px; }
+  .wth-chart:focus-visible { outline: 2px solid #fff; }
+  .wth-mini { display: grid; gap: 1px; width: max-content; margin: 0 auto 8px; }
+  .wth-mini i { width: 13px; height: 13px; background: #e8edf5; display: flex; align-items: center; justify-content: center; font: 700 9px/1 sans-serif; color: #10192b; }
+  .wth-mini i.t { background: var(--gold); } .wth-mini i.s { background: #a3202c; } .wth-mini i.g { background: transparent; }
   .mt-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
   .mt-btn { font-family: 'Lato', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; border-radius: 6px; padding: 9px 14px; min-height: 40px; background: var(--gold); color: var(--dark); border: 1px solid var(--gold); -webkit-appearance: none; }
   .mt-btn:hover { background: var(--gold-light); }
@@ -3079,7 +3108,7 @@
     font-family: 'Merriweather', Georgia, serif; font-size: 0.82rem; line-height: 1.6;
   }
   section.tab-panel .home-card-links { font-family: 'Lato', sans-serif; }
-  #backpack .tg-table, #governor-duel .tg-table, #kvk .tg-table, #strongest-governor .tg-table, #alliance-brawl .tg-table, #transfer .tg-table, #events .tg-table, #pets .tg-table, #harvest-celebration .tg-table, #champagne-fair .tg-table { min-width: 0; }
+  #backpack .tg-table, #governor-duel .tg-table, #kvk .tg-table, #strongest-governor .tg-table, #alliance-brawl .tg-table, #transfer .tg-table, #events .tg-table, #pets .tg-table, #harvest-celebration .tg-table, #champagne-fair .tg-table, #winter-treasure-hunt .tg-table { min-width: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   /* ── BACKPACK RESOURCE MANAGEMENT ── */
@@ -3302,6 +3331,7 @@
     <a href="#treasure-raiders" style="display:flex;align-items:center;"><span class="nav-icon">&#x26CF;&#xFE0F;</span>Treasure Raiders</a>
     <a href="#tri-alliance"><span class="nav-icon">&#x1F531;</span>Tri-Alliance Clash</a>
     <a href="#viking"><span class="nav-icon">&#x1F6E1;</span>Viking Vengeance</a>
+    <a href="#winter-treasure-hunt" style="display:flex;align-items:center;"><span class="nav-icon">&#x2603;&#xFE0F;</span>Winter Treasure Hunt</a>
 
     <div class="sidebar-divider">Strategy</div>
     <a href="#backpack" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F392;</span>Backpack</a>
@@ -4166,6 +4196,7 @@
   </div>
   <h3>Core Recurring Events</h3>
   <ul class="tips">
+    <li><strong>Winter Treasure Hunt:</strong> Dec 22-28, 2026 two-player digging event. Form up to three teams with active partners, claim 12 free Snow Shovels a day, and aim for stages 5, 10, 15 and 20. Save the Truegold and Forgehammers you win for KvK prep. See the <a href="#winter-treasure-hunt">Winter Treasure Hunt</a> tab and its Three-Team Planner.</li>
     <li><strong>Treasure Raiders:</strong> Pickaxe digging event. Only start a floor you can finish - 14 Pickaxes for a normal floor, 22 for the Supreme Chamber on every 5th floor - and set your stop point before using Auto Search. Leftover Pickaxes keep. See the <a href="#treasure-raiders">Treasure Raiders</a> tab and its Pickaxe Planner.</li>
     <li><strong>Cesares Fury:</strong> A <strong>stamina and combat</strong> event - not an upgrade event, so don't spend speedups or time upgrades for it. Checklist:
       <ol>
@@ -4583,6 +4614,192 @@
     <li><strong>Official:</strong> <a href="https://centurygames.helpshift.com/hc/en/140-kingshot/section/1634-treasure-raiders/" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Help Center - Treasure Raiders FAQ</a> (Supreme Chambers, auto floor advance, Pickaxes don't expire, Auto Search, Searcher Pack reset)</li>
     <li><strong>Patch notes:</strong> <a href="https://kingshot.net/game-announcements/57-notice-12142026-hotfix" target="_blank" rel="noopener" style="color:var(--gold);">Dec 14, 2026 hotfix</a> (floor-clear Daily Missions, updated Ultimate Treasure rewards and Searcher Pack)</li>
     <li><strong>Community:</strong> <a href="https://kingshotmastery.com/guides/treasure-raiders" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Mastery - Treasure Raiders</a> (14 / 22 guarantee, 25 tiles, 16 free a day), <a href="https://www.kingshotguide.com/events/treasure-raiders" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Guide</a>, <a href="https://www.reddit.com/r/KingShot/comments/1v3m40r/treasure_raiders_roi/" target="_blank" rel="noopener" style="color:var(--gold);">r/KingShot - Treasure Raiders ROI</a></li>
+  </ul>
+</section>
+
+<div class="divider">&#x2756; &#x2756; &#x2756;</div>
+
+<!-- WINTER TREASURE HUNT -->
+<section id="winter-treasure-hunt" class="tab-panel">
+  <div class="section-header">
+    <span class="section-icon">&#x2603;&#xFE0F;</span>
+    <h2>Winter Treasure Hunt</h2>
+  </div>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Team rules, daily missions, and stage 5-11 rewards were checked in-game in Kingdom 1625 on Dec 23, 2026. Stage 1-4 and 12-20 rewards, the 5 starting Snow Shovels, and the leftover conversion come from KingShot Toolkit - check the event screen.</span></div>
+
+  <div class="callout callout-info">
+    <span class="callout-label">&#x2139; Overview</span>
+    Part of <strong>Winter of Plenty</strong>, Dec 22-28, 2026 (ends 23:59 UTC on Dec 28). Pair up with another Governor, spend <strong>Snow Shovels</strong> to dig out buried treasure, and clear stages together. You can run up to three teams, each with a different partner and its own board.
+  </div>
+
+  <aside class="omen-tip-card omen-tip-card--omen" aria-label="Omen says: pick partners who show up" role="button" tabindex="0" data-pose="assets/characters/omen/omen-holding-sign.webp" data-react="assets/characters/omen/omen-thumbs-up.webp" title="Tap Omen">
+    <div><strong>Omen says: pick partners who show up</strong><p>Teams are locked for the whole event once formed. Ask who is active every day before you accept.</p></div>
+    <img src="assets/characters/omen/omen-holding-sign.webp" alt="Omen, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <div class="sg-policy">
+    <div class="sg-policy-label">&#x1F6E1;&#xFE0F; Kingdom #1625 Policy - Dig Free, Bank the Rewards</div>
+    <div class="sg-policy-quote">The hunt hands out KvK items. Collect them now, use them on their scoring days.</div>
+    <ol>
+      <li><strong>Save what you dig up.</strong> Truegold scores on KvK prep Days 1, 2 and 5, Forgehammers on Days 4 and 5, and Mythic Hero Shards on Days 2 and 3.</li>
+      <li><strong>Don't train or promote troops just for the 30,000 Power mission</strong> if KvK prep Day 4 is coming - training scores there. Count those 4 Snow Shovels only if you were training anyway.</li>
+      <li><strong>The "make any purchase" mission isn't a reason to buy.</strong> Six Snow Shovels don't justify a purchase on their own.</li>
+    </ol>
+  </div>
+
+  <h3 id="wth-quick-strategy">Quick Strategy</h3>
+  <ul class="tips">
+    <li><strong>Fill all three team slots</strong> with active partners. Each team has its own stages to clear.</li>
+    <li><strong>Claim your free Snow Shovels every day.</strong> Missions reset daily at 00:00 UTC, so a missed day is gone.</li>
+    <li><strong>Check your partner's progress before you dig.</strong> You share one board, so agree who digs next.</li>
+    <li><strong>Follow the edge.</strong> When a treasure is partly uncovered, finish it before opening a new area.</li>
+    <li><strong>Aim for stages 5, 10, 15 and 20.</strong> Those give Master Sculptor and Mythic General Hero Shards.</li>
+    <li><strong>Use every Snow Shovel before the event ends.</strong> Unlike Pickaxes in <a href="#treasure-raiders" style="color:var(--gold);">Treasure Raiders</a>, leftovers are reported to turn into resource chests.</li>
+  </ul>
+
+  <h3 id="wth-dig-solver">Dig Solver</h3>
+  <div class="sg-calc" id="wthSolver">
+    <div id="wthPick">
+      <p style="margin:0 0 4px;"><strong>Tap the picture that matches your board.</strong></p>
+      <p class="body-note" style="color:var(--text-dim);margin:0 0 12px;">Go by the shape. The numbers are the chart's own and may not match your stage.</p>
+      <div class="wth-shapes" id="wthShapes"></div>
+      <p class="body-note" style="color:var(--text-dim);margin:12px 0 0;">Board not here? Try the <a href="https://ks-toolkit.com/calculators/winter-treasure-hunt/" target="_blank" rel="noopener" style="color:var(--gold);">KingShot Toolkit solver</a>.</p>
+    </div>
+    <div id="wthPlay" hidden>
+    <div class="wth-bar">
+      <button type="button" class="mt-btn mt-btn-ghost" id="wthBack">&#x25C0; All boards</button>
+      <strong id="wthShapeName" tabindex="-1"></strong>
+    </div>
+    <p style="margin:0 0 6px;"><strong>Mark the tiles already dug</strong>, your partner's too:</p>
+    <ul class="tips" style="margin:0 0 12px;">
+      <li>Tap once: treasure was there</li>
+      <li>Tap twice: empty</li>
+      <li>Tap three times: dug, but not sure</li>
+    </ul>
+    <p class="body-note" style="color:var(--text-dim);margin:0 0 12px;">Finished treasures disappear from the game board. If you don't remember where one was, use "not sure".</p>
+    <div class="wth-board" id="wthBoard" role="group" aria-label="Your board"></div>
+    <p class="wth-key">&#x2714; Treasure &nbsp; &#x2716; Empty &nbsp; &#x2605; Try next &nbsp; <strong>?</strong> Not sure</p>
+    <div class="sg-calc-out" id="wthMsg" aria-live="polite"></div>
+    <div class="wth-charts" id="wthCharts"></div>
+    <div class="mt-btn-row"><button type="button" class="mt-btn mt-btn-ghost" id="wthUndo">Undo</button><button type="button" class="mt-btn mt-btn-ghost" id="wthClear">Clear board</button></div>
+    </div>
+  </div>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Every board and layout here is copied from one community chart, and nothing has been added to it. It isn't confirmed for this event, and at least one Kingdom 1625 board didn't fit any layout on it. Dark red tiles and black dots are shown as they appear on the chart. Their meaning isn't confirmed, so the solver doesn't use them.</span></div>
+
+  <h3 id="wth-team-rules">Team Rules</h3>
+  <ul class="tips">
+    <li><strong>You need a team before you can dig.</strong> Each team is 2 Governors.</li>
+    <li><strong>Up to 3 teams each</strong>, every one with a different Governor.</li>
+    <li><strong>Same Kingdom only</strong>, so partners can come from VIP, KVK, or MAS. You both need an open team slot.</li>
+    <li><strong>No take-backs.</strong> A formed team can't be disbanded or changed for the rest of the event.</li>
+    <li><strong>Invitations don't hold a slot.</strong> You can cancel any request that hasn't been accepted.</li>
+    <li><strong>Progress is shared.</strong> Both members work on the same stage.</li>
+  </ul>
+
+  <h3 id="wth-missions">Daily Snow Shovel Missions</h3>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Mission</th><th>Snow Shovels</th><th>Kind</th></tr></thead>
+      <tbody>
+        <tr><td>Log in</td><td>4</td><td>Free</td></tr>
+        <tr><td>Call a rally and hunt down 1 Terror</td><td>4</td><td>Free</td></tr>
+        <tr><td>Raise 30,000 Power by training or promoting troops</td><td>4</td><td>Free (see policy above)</td></tr>
+        <tr class="tg-highlight"><td><strong>Free total</strong></td><td><strong>12 a day</strong></td><td></td></tr>
+        <tr><td>Make any purchase</td><td>6</td><td>Paid</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For the Terror mission you have to <strong>call the rally yourself</strong>, so take turns calling them in alliance chat.</p>
+
+  <h3 id="wth-rewards">Stage Rewards</h3>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Stage</th><th>Rewards</th></tr></thead>
+      <tbody id="wthRewards"></tbody>
+    </table>
+  </div>
+  <p><strong>Stage 20 is the natural finish line.</strong> From stage 21 on, each stage is listed at 1,000 Gems, 20 Skin Tokens, 1 Mythic General Hero Shard and 12 Truegold.</p>
+  <div class="wa-placeholder-note">Stages 5-11 confirmed in-game. The rest come from the KingShot Toolkit reward list that matches those stages exactly. Rewards vary by kingdom progress, so other kingdoms may see different amounts.</div>
+
+  <h3 id="wth-planner">Three-Team Planner</h3>
+  <div class="sg-calc" id="wthCalc">
+    <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Shows which team is closest to its next Master Sculptor and what it earns on the way. Saved in this browser only.</p>
+    <div class="sg-calc-grid">
+      <label>Snow Shovels you own <input type="number" min="0" inputmode="numeric" id="wthOwned" value="0" oninput="wthCalc()"></label>
+      <label>Mission days left (not yet claimed) <input type="number" min="0" max="7" inputmode="numeric" id="wthDays" value="0" oninput="wthCalc()"></label>
+      <label>Free Snow Shovels per day <input type="number" min="0" inputmode="numeric" id="wthDaily" value="12" oninput="wthCalc()"></label>
+    </div>
+    <div class="sg-calc-grid" style="grid-template-columns:1fr 1fr;align-items:end;margin-top:10px;">
+      <label>Team 1: current stage <input type="number" min="1" inputmode="numeric" id="wthS1" placeholder="No team yet" oninput="wthCalc()"></label>
+      <label>Team 1: tiles still hidden <input type="number" min="0" inputmode="numeric" id="wthT1" placeholder="Optional" oninput="wthCalc()"></label>
+      <label>Team 2: current stage <input type="number" min="1" inputmode="numeric" id="wthS2" placeholder="No team yet" oninput="wthCalc()"></label>
+      <label>Team 2: tiles still hidden <input type="number" min="0" inputmode="numeric" id="wthT2" placeholder="Optional" oninput="wthCalc()"></label>
+      <label>Team 3: current stage <input type="number" min="1" inputmode="numeric" id="wthS3" placeholder="No team yet" oninput="wthCalc()"></label>
+      <label>Team 3: tiles still hidden <input type="number" min="0" inputmode="numeric" id="wthT3" placeholder="Optional" oninput="wthCalc()"></label>
+    </div>
+    <div class="sg-calc-out" id="wthOut" aria-live="polite">Enter the stage each team is on.</div>
+    <button type="button" class="mt-btn mt-btn-ghost" id="wthReset" onclick="wthReset()" style="margin-top:10px;">Clear planner</button>
+  </div>
+
+  <h3 id="wth-where-to-dig">Where to Dig Next</h3>
+  <ol class="tips">
+    <li><strong>Finish what's showing.</strong> Dig next to an uncovered piece where its shape still fits.</li>
+    <li><strong>Rule out dead space.</strong> Skip gaps too small for any treasure that's still hidden.</li>
+    <li><strong>Then test the biggest open area.</strong> A large treasure has the fewest places to hide.</li>
+  </ol>
+  <p>Use the <a href="#wth-dig-solver" style="color:var(--gold);">Dig Solver</a> to check your board against the known charts. If none match, the <a href="https://ks-toolkit.com/calculators/winter-treasure-hunt/" target="_blank" rel="noopener" style="color:var(--gold);">KingShot Toolkit solver</a> works from treasure shapes instead.</p>
+  <div class="callout callout-warn">
+    <span class="callout-label">&#x26A0; Charts Are a Guide, Not an Answer Key</span>
+    Some boards have more than one layout on the chart, and KingShot Toolkit says there's no fixed treasure map. If your board disagrees with a chart, trust your board.
+  </div>
+
+  <h3 class="omen-mistake-h3"><img class="omen-mistake-face" src="assets/characters/omen/omen-facepalm.webp" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><span>&#x26A0; Common Mistakes</span></h3>
+  <div class="tg-mistake-grid">
+    <div class="tg-mistake-card"><div class="tg-mistake-title">Accepting the First Invite</div><div class="tg-mistake-desc">You keep that partner all event. Three quiet partners means digging alone.</div></div>
+    <div class="tg-mistake-card"><div class="tg-mistake-title">Digging Without Checking In</div><div class="tg-mistake-desc">Your partner may be one tile from finishing. Look at the board and chat first.</div></div>
+    <div class="tg-mistake-card"><div class="tg-mistake-title">Spreading Shovels Too Thin</div><div class="tg-mistake-desc">Three half-cleared stages pay nothing yet. Finish the closest one first.</div></div>
+    <div class="tg-mistake-card"><div class="tg-mistake-title">Saving Shovels for Next Time</div><div class="tg-mistake-desc">These are not Pickaxes. Use them before 23:59 UTC on Dec 28.</div></div>
+    <div class="tg-mistake-card"><div class="tg-mistake-title">Spending the Rewards Right Away</div><div class="tg-mistake-desc">Truegold, Forgehammers and Mythic Shards all score in KvK prep.</div></div>
+    <div class="tg-mistake-card"><div class="tg-mistake-title">Buying to Finish a Late Stage</div><div class="tg-mistake-desc">Rewards drop after stage 20. Work out the gap first, then decide.</div></div>
+  </div>
+
+  <aside class="omen-tip-card omen-tip-card--feline" aria-label="The Feline Flame has an idea" role="button" tabindex="0" data-pose="assets/characters/feline-flame/feline-idea.webp" data-react="assets/characters/feline-flame/feline-cheering.webp" title="Tap the Feline Flame">
+    <div><strong>The Feline Flame has an idea</strong><p>Post your open team slots in alliance chat with the hours you play in UTC. It is the fastest way to find a partner who digs when you do.</p></div>
+    <img src="assets/characters/feline-flame/feline-idea.webp" alt="The Feline Flame, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+
+  <h3 id="wth-community-notes">Community Notes</h3>
+  <div class="wa-consensus-grid">
+    <div class="wa-consensus-card wa-confirmed">
+      <div class="wa-consensus-title">&#x2705; Confirmed In-Game</div>
+      <ul>
+        <li>Team rules, daily mission amounts, and the daily reset.</li>
+        <li>Rewards for stages 5-11 in Kingdom 1625.</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-anecdotal">
+      <div class="wa-consensus-title">&#x1F4AC; Reported by One Source</div>
+      <ul>
+        <li>You start with 5 Snow Shovels.</li>
+        <li>Each leftover Snow Shovel becomes one Lv. 3 Custom Secured Resource Chest.</li>
+        <li>Rewards for stages 1-4 and 12 onward.</li>
+      </ul>
+    </div>
+    <div class="wa-consensus-card wa-disputed">
+      <div class="wa-consensus-title">&#x2696; Disputed or Unresolved</div>
+      <ul>
+        <li><strong>Whether layouts repeat.</strong> At least one Kingdom 1625 board didn't fit any layout on the community chart. KingShot Toolkit says there's no fixed map.</li>
+        <li><strong>Snow Shovels per stage.</strong> No reliable count yet, so the planner doesn't guess one.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="wth-sources">Sources</h3>
+  <ul class="tips">
+    <li><strong>In-game:</strong> Kingdom 1625 Rules, Missions, and Stage Rewards Preview screens, Dec 23, 2026</li>
+    <li><strong>Event dates:</strong> <a href="https://kingshotwiki.com/sneak-peek/122066588en/" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Wiki event preview</a></li>
+    <li><strong>Community:</strong> KingShot Toolkit <a href="https://ks-toolkit.com/guides/winter-treasure-hunt/" target="_blank" rel="noopener" style="color:var(--gold);">guide</a>, <a href="https://ks-toolkit.com/data/events/winter-treasure-hunt/" target="_blank" rel="noopener" style="color:var(--gold);">reward data</a> and <a href="https://ks-toolkit.com/calculators/winter-treasure-hunt/" target="_blank" rel="noopener" style="color:var(--gold);">solver</a></li>
+    <li><strong>Dig Solver layouts:</strong> community stage chart, original author unknown</li>
   </ul>
 </section>
 
@@ -14461,6 +14678,7 @@ PET PLANS BY EVENT: Most combat pet skills last 2 hours with a 20-hour cooldown 
 MINISTRY APPOINTMENTS FOR EVENTS: Outside KvK prep week, Kingdom 1625 appointments are wide open (no kingdom sign-up sheet) - open the in-game Appointment screen, pick an office, and apply for an open 30-minute slot or use Quick Reserve; time the slot to cover when the buff matters. Office buffs (in-game screen, Nov 2026): Noble Advisor Training Speed +75%, Training Capacity +300; Chief Minister Construction/Research/Training Speed +15%; Field Commander Appointment-based Squads' Lethality +15%; Marshal Appointment-based Squads' Attack +8%, Troops Deployment Capacity +3,750; Minister of the Interior Healing Speed +150%, Infirmary Capacity +7,500; Minister of Justice Resource Production Speed +120% (general growth, no event). EVENT FITS: Strongest Governor - Noble Advisor on Days 4 and 6 before starting normal training; free and KvK-safe (no stockpile spent); no office on other days (Chief Minister is NOT recommended for Day 1 - Day 1 is a sit-out day). Alliance Brawl - Noble Advisor on Day 4 before each training batch (best Brawl slot; +300 capacity means more scoring troops per batch), Chief Minister on Day 1 before planned upgrades; Days 2-3 no office needed; Days 5-6 only Terror rally callers whose rallies are failing might try Field Commander or Marshal (untested on Terrors). Cesares Fury - no ministry office applies (it is a stamina and combat event, not an upgrade event). Bear Hunt - rally stats come from the rally leader, so only rally leaders benefit: Field Commander (Lethality is the top Bear stat) or Marshal during the trap window; joiners don't need offices. All Out - Field Commander or Marshal for planned attacks; Minister of the Interior for fast batch healing and Noble Advisor for rebuilding. Swordland - troops can't permanently die and hospital can't fill, so Interior isn't needed; a community guide reports castle appointments are active in Swordland, so Field Commander or Marshal covering the battle is worth it (confirm on stats). Alliance Championship - buffs active at registration reportedly stay for the whole event, so time office slots to registration. Tri-Alliance Clash, Blizzard Brawl, Eternity's Reach, Governor Duel - NOT confirmed whether office buffs apply; treat as something to test and report, never as proven.
 KVK PREP SCHEDULE (Kingdom of Power; community data from Kingshot Mastery, Nov 2026 - verify on live event screen; the 5-day order is how guides present it, not officially confirmed as fixed): Phases: matchmaking 2 days, preparation 5 days, battle 12 hours (10:00-22:00 UTC, prep winner attacks with State Bonus buffs), field triage after. Day 1 City Construction: Truegold/Tempered Truegold building upgrades, Truegold Dust research, Watchtower Intel Missions (6,000), Governor Charms, construction/research/training/Master skill speedups (30 per minute) - don't dump the whole stockpile. Day 2 Hero Progression: Hero Roulette (8,000), Hero Shards (Mythic 3,040, Epic 1,220, Rare 350), Master Emblems (6,000) and Manuscripts (60), Truegold, speedups, gathering - main day for Master Emblems/Manuscripts/Master skill speedups. Day 3 Pets and Heroes: Advanced Taming Mark (15,000), Hero Roulette, Intel Missions, Hero Shards, Common Taming Mark (1,150), pet advancement, Charms, Master Emblems. Day 4 Mithril and Training: Mithril (40,000), Widgets (8,000), Forgehammers (4,000), troop training per troop T11 75, T10 60, T9 45, T8 35 down to T1 3, Charms, gathering - swing day, spend training speedups here; no-Mithril players score via training, Widgets, Forgehammers, gathering. Day 5 Power Boost: widest list - Mithril, Advanced Taming Marks, Tempered Truegold, Widgets, Forgehammers, Intel Missions, Truegold/Dust, Common Taming Marks, pet advancement, Governor Gear, all speedups, gathering - cleanup and surge day. SAVE FOR WHICH DAY: Truegold Days 1, 2, 5; Master Emblems/Manuscripts/Master skill speedups Day 2 (Day 3 backup); Hero Roulette and Mythic Shards Days 2, 3; Advanced Taming Marks Days 3, 5; training speedups Day 4; Widgets and Forgehammers Days 4, 5; Mithril Days 4, 5; Governor Gear Day 5. Biggest mistake: spending everything on Day 1. DAILY PERSONAL CHEST TARGETS (1st/2nd/final): Day 1 30K/100K/200K, Day 2 40K/120K/270K, Day 3 80K/150K/300K, Day 4 80K/150K/300K, Day 5 40K/130K/250K (verify in-game). MINISTER APPOINTMENTS: before every KvK prep, Kingdom 1625 shares a sign-up link for King's ministry appointments - watch alliance chat and the Discord channels and sign up early because slots fill. Slots are 30 minutes. OFFICES (buffs as shown on the in-game Appointment screen, Nov 2026 - may change): Noble Advisor = Training Speed +75%, Training Capacity +300 (best prep slot, use on Day 4); Chief Minister = Construction, Research, and Training Speed +15% each (Days 1, 4, 5; Day 2 only if starting research); Minister of the Interior = Healing Speed +150%, Infirmary Capacity +7,500 (battle recovery, NOT a prep slot); Field Commander = Appointment-based Squads' Lethality +15% (battle, NOT prep); Marshal = Appointment-based Squads' Attack +8%, Troops Deployment Capacity +3,750 (battle, NOT prep); Minister of Justice = Resource Production Speed +120% and can appoint/remove officials in the King's place (administration, NOT prep). Only Noble Advisor and Chief Minister help prep scoring; there is no construction-only or research-only office. Day 3 (pets/heroes) has no matching office. Be online with queues ready the moment you're appointed; the in-game screen can show local time but sign-up sheets are often in UTC; tell the organizer early if you can't make your slot.
 
+WINTER TREASURE HUNT (tab #winter-treasure-hunt, part of Winter of Plenty, Dec 22-28, 2026, ends 23:59 UTC Dec 28): two-player digging event using Snow Shovels. Different from Treasure Raiders (Pickaxes). CONFIRMED IN-GAME: must form a team before digging; 2 Governors per team; up to 3 teams, each with a different Governor from the same Kingdom, both needing an open slot; a formed team can't be disbanded or changed; pending invitations don't hold a slot and can be canceled; both members share stage progress. Missions reset daily at 00:00 UTC: log in 4, call a rally and hunt down 1 Terror 4, raise 30,000 Power by training/promoting troops 4 (12 free a day), any purchase 6 (paid). Stage rewards (5-11 confirmed in-game, others from KingShot Toolkit): 1: 1,000 Gems, 2 Forgehammers, 6 Truegold; 2: 20 Skin Tokens, 100 Enhancement XP Parts x5, 6 Truegold; 3: 1,000 Gems, 2 Lucky Hero Gear Chests, 6 Truegold; 4: 20 Skin Tokens, 2 Forgehammers, 6 Truegold; 5: 1 Master Sculptor, 5 Mythic General Hero Shards, 100 Enhancement XP Parts x5, 6 Truegold; 6: 2,000 Gems, 5 Lucky Hero Gear Chests, 8 Truegold; 7: 40 Skin Tokens, 5 Forgehammers, 8 Truegold; 8: 2,000 Gems, 100 Enhancement XP Parts x10, 8 Truegold; 9: 40 Skin Tokens, 5 Lucky Hero Gear Chests, 8 Truegold; 10: 1 Master Sculptor, 8 Mythic General Hero Shards, 5 Forgehammers, 8 Truegold; 11: 3,000 Gems, 100 Enhancement XP Parts x15, 10 Truegold; 12: 60 Skin Tokens, 8 Lucky Hero Gear Chests, 10 Truegold; 13: 3,000 Gems, 8 Forgehammers, 10 Truegold; 14: 60 Skin Tokens, 100 Enhancement XP Parts x15, 10 Truegold; 15: 1 Master Sculptor, 10 Mythic General Hero Shards, 8 Lucky Hero Gear Chests, 10 Truegold; 16: 4,000 Gems, 8 Forgehammers, 12 Truegold; 17: 80 Skin Tokens, 100 Enhancement XP Parts x20, 12 Truegold; 18: 4,000 Gems, 10 Lucky Hero Gear Chests, 12 Truegold; 19: 80 Skin Tokens, 10 Forgehammers, 12 Truegold; 20: 2 Master Sculptor, 10 Mythic General Hero Shards, 100 Enhancement XP Parts x20, 12 Truegold. Stage 21+ reported: 1,000 Gems, 20 Skin Tokens, 1 Mythic General Hero Shard, 12 Truegold each. Reported by KingShot Toolkit only: 5 starting Snow Shovels; each leftover becomes one Lv. 3 Custom Secured Resource Chest, so use them before the event ends. STRATEGY: active partners, check partner progress before digging, finish partly uncovered treasure first, focus the team closest to stage 5, 10, 15 or 20. Treasure layouts: no confirmed fixed map - never give a stage solution or tile coordinates; point players to the Dig Solver on the tab (#wth-dig-solver): tap the picture that matches your board shape (go by shape, not stage number - the chart stages do not match our boards), mark dug tiles as treasure, empty or not sure, and it shows which community chart layouts still match plus the next tile to try. The charts are unconfirmed, so a match is a guess, not a guarantee. If none match, use the KingShot Toolkit solver linked on the tab. Snow Shovels needed per stage are unknown - don't guess. KINGDOM 1625 POLICY: save the Truegold (KvK prep Days 1, 2, 5), Forgehammers (Days 4, 5) and Mythic Hero Shards (Days 2, 3) for KvK; don't train just for the Power mission before KvK prep Day 4; the purchase mission isn't a reason to buy. Tab tools: Dig Solver, Three-Team Planner.
 TREASURE RAIDERS (tab #treasure-raiders, Dec 2026; Kingdom 1625 has run it before): pickaxe digging event, about 3 days (some reports up to 5). 1 Pickaxe per tile; 25 tiles per floor (one Ultimate Treasure, 24 regular prizes). Ultimate Treasure guaranteed by the 14th search on a normal floor and the 22nd in a Supreme Chamber (Kingshot Mastery). OFFICIAL (Century Games FAQ): Supreme Chambers are floors that are multiples of 5; finding the Ultimate Treasure moves you to the next floor automatically; Pickaxes don't expire - they stay in the Backpack after the event; Auto Search keeps digging while you have Pickaxes until the floor's Ultimate Treasure is found; Searcher Packs reset daily. Dec 14, 2026 hotfix added Daily Missions for floors cleared in a day and updated Ultimate Treasure rewards and Searcher Pack contents. Community missions: 5 alliance contributions 5, gain 30,000 troop power 6, lead a successful Terror rally 5 (16 free a day); clear 1 floor 3 and clear 3 floors 10 (conditional); any purchase 10. Ultimate Treasure picks (pre-hotfix normal/Supreme): Lucky Hero Gear Chests 23/46, Governor Gear Materials Chests 23/46, Charm Materials Chests 17/34, General Speedups 40h/80h, Advanced Taming Marks 5/10 - choose by what's holding you back. Worst-case Pickaxes from floor 1: 5 floors 78, 10 floors 156, 25 floors 390, 50 floors 780, 100 floors 1,560. Milestones (community): 5 floors 10 Mythic General Hero Shards, 10 Forgehammers, 15 20 Mythic shards, 25 Custom Mythic Hero Gear Chests, 50 Custom Mythic Hero Gear Chests. KINGDOM 1625 POLICY: don't train just for the troop-power mission before KvK prep Day 4; the purchase mission isn't a reason to buy; leftover Pickaxes keep; Advanced Taming Marks and General speedups as Ultimate Treasure also score KvK prep. Stop rule: only start a floor you can finish; set a stop point before Auto Search. No proven tile pattern. Tab tool: Pickaxe Planner.
 DUEL OF THE ELITES (KvK prep, Century Games FAQ, Dec 2026; KvK tab #kvk-duel-of-the-elites): top 150 most powerful recently active Governors per kingdom; roster locks when KvK matchmaking completes. A group duel runs in each of the first 4 prep stages; groups rematched before each stage; 10 groups of up to 30 (up to 15 per kingdom). 1st in a group earns a Kingdom Preparation Point Bonus that applies in the NEXT phase only (after the day's rankings are final); bonuses for the same phase stack. It boosts kingdom points only - the rules don't say it adds to personal chests or alliance milestones - so players should NOT move items between days to chase it; follow the day plan. Only selected Governors can view groups and Ranking Rewards. Bonus rate not published - check the event screen.
 CESARES FURY (corrected Dec 2026): a stamina and combat event, NOT an upgrade or speedup event - never tell players to save or spend speedups, time upgrades, or use a Chief Minister slot for it. Checklist: 1) choose your difficulty at the start - it can't be changed while the event runs (Century Games FAQ); pick one you can clear. 2) Use natural stamina first; Backpack stamina items are the planned reserve for this event (Backpack tab). 3) Coordinate rallies and Alliance Elites - Alliance Elite enemies unlock after enough alliance members challenge the individual enemies at the set difficulty. Killing Cesares soldiers gives Ownership, Rally Call, Rally Participation and Support rewards; Alliance Boss rewards are random and mailed in real time. Exact stages, stamina costs and rewards for Kingdom 1625 aren't confirmed - tell players to check in-game.
@@ -14742,6 +14960,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-23', label: 'New Winter Treasure Hunt tab (Dec 22-28) - team rules, 12 free Snow Shovels a day, rewards for stages 1-20, a Dig Solver where you tap your board and get the next tile to try, and a Three-Team Planner that shows which team is closest to Master Sculptor.', link: '#winter-treasure-hunt' },
   { date: '2026-12-21', label: 'Cleaner navigation: the wall of tab buttons is now one row - Home, City & Growth, Combat, Events, Strategy, Resources and Ask AI. Tap a category to see its guides. An orange dot on a category means something inside is new or updated.', link: '#home' },
   { date: '2026-12-21', label: 'Tempered Truegold is live in Kingdom 1625 - Super Refinement is open in the Truegold Crucible. Plan your week with the Super Refinement Planner on the True Gold tab. Governor Gear chests are now in the Mystic Trial shop.', link: '#super-refinement' },
   { date: '2026-12-21', label: 'Quick Search: type what you\'re looking for in the box above the tabs (or press Ctrl K) to jump straight to any tab or section - or send the question to the AI. The orange dots now mean something: "New" marks a tab added in the last 7 days, and a dot marks a tab updated in the last 14.', link: '#home' },
@@ -15895,6 +16114,239 @@ function trCalc() {
 
 if (document.getElementById('trOut')) trCalc();
 
+// ── WINTER TREASURE HUNT: reward table and Three-Team Planner ──
+// Stage 1 is the first row. The Stage Rewards table and the planner both read from this list.
+var WTH_REWARDS = [
+  { gems: 1000, hammers: 2, tg: 6 },
+  { skin: 20, xp: 5, tg: 6 },
+  { gems: 1000, gear: 2, tg: 6 },
+  { skin: 20, hammers: 2, tg: 6 },
+  { sculptor: 1, shards: 5, xp: 5, tg: 6 },
+  { gems: 2000, gear: 5, tg: 8 },
+  { skin: 40, hammers: 5, tg: 8 },
+  { gems: 2000, xp: 10, tg: 8 },
+  { skin: 40, gear: 5, tg: 8 },
+  { sculptor: 1, shards: 8, hammers: 5, tg: 8 },
+  { gems: 3000, xp: 15, tg: 10 },
+  { skin: 60, gear: 8, tg: 10 },
+  { gems: 3000, hammers: 8, tg: 10 },
+  { skin: 60, xp: 15, tg: 10 },
+  { sculptor: 1, shards: 10, gear: 8, tg: 10 },
+  { gems: 4000, hammers: 8, tg: 12 },
+  { skin: 80, xp: 20, tg: 12 },
+  { gems: 4000, gear: 10, tg: 12 },
+  { skin: 80, hammers: 10, tg: 12 },
+  { sculptor: 2, shards: 10, xp: 20, tg: 12 }
+];
+var WTH_LABELS = [['sculptor', 'Master Sculptor'], ['gems', 'Gems'], ['shards', 'Mythic General Hero Shards'], ['skin', 'Skin Tokens'],
+  ['hammers', 'Forgehammers'], ['gear', 'Lucky Hero Gear Chests'], ['xp', '100 Enhancement XP Parts'], ['tg', 'Truegold']];
+var WTH_FIELDS = ['wthOwned', 'wthDays', 'wthDaily', 'wthS1', 'wthT1', 'wthS2', 'wthT2', 'wthS3', 'wthT3'];
+function wthList(o) {
+  return WTH_LABELS.filter(function(l) { return o[l[0]]; }).map(function(l) {
+    var n = o[l[0]].toLocaleString('en-US'); return l[0] === 'xp' ? l[1] + ' x' + n : n + ' ' + l[1];
+  }).join(', ');
+}
+function wthCalc() {
+  var out = document.getElementById('wthOut'); if (!out) return;
+  var raw = function(id) { return document.getElementById(id).value; };
+  var num = function(id) { var n = Math.floor(Number(raw(id))); return n > 0 ? n : 0; };
+  try { var keep = {}; WTH_FIELDS.forEach(function(id) { keep[id] = raw(id); }); localStorage.setItem('ks_wth_planner', JSON.stringify(keep)); } catch (e) {}
+  var have = num('wthOwned') + num('wthDays') * num('wthDaily'), teams = [];
+  [1, 2, 3].forEach(function(n) {
+    var st = num('wthS' + n); if (!st) return;
+    var goal = st > 20 ? null : Math.ceil(st / 5) * 5, sum = {};
+    for (var i = st; goal && i <= goal; i++) { var r = WTH_REWARDS[i - 1]; for (var k in r) sum[k] = (sum[k] || 0) + r[k]; }
+    teams.push({ n: n, stage: st, goal: goal, left: goal ? goal - st + 1 : Infinity, sum: sum, tiles: raw('wthT' + n) === '' ? null : num('wthT' + n) });
+  });
+  if (!teams.length) { out.className = 'sg-calc-out'; out.textContent = 'Enter the stage each team is on.'; return; }
+  // Closest milestone first; ties go to the board with fewer hidden tiles, then team order.
+  teams.sort(function(a, b) {
+    if (a.left !== b.left) return a.left < b.left ? -1 : 1;
+    var x = a.tiles === null ? 1e9 : a.tiles, y = b.tiles === null ? 1e9 : b.tiles;
+    return x - y || a.n - b.n;
+  });
+  var h = '<strong>Your Snow Shovels to plan with:</strong> ' + have.toLocaleString('en-US') + ' (owned plus missions still to claim). Your partners\' are extra.<br>';
+  teams.forEach(function(t, i) {
+    h += '<br><strong>' + (i + 1) + '. Team ' + t.n + ' (stage ' + t.stage + ')</strong> - ';
+    if (!t.goal) h += 'past stage 20, so no Master Sculptor left. Dig here last.';
+    else h += 'clear ' + t.left + ' stage' + (t.left === 1 ? '' : 's') + ', through stage ' + t.goal + ', for: ' + wthList(t.sum) + '.';
+    if (t.tiles !== null) h += ' This board needs at least ' + t.tiles + ' more dig' + (t.tiles === 1 ? '' : 's') + ' at one per tile, plus any misses' + (t.tiles > have ? ' - <strong>more than you can count on alone, so check with your partner</strong>' : '') + '.';
+    h += '<br>';
+  });
+  out.className = 'sg-calc-out ok';
+  out.innerHTML = h;
+}
+function wthReset() {
+  WTH_FIELDS.forEach(function(id) { var e = document.getElementById(id); e.value = e.defaultValue; });
+  wthCalc();
+  try { localStorage.removeItem('ks_wth_planner'); } catch (e) {}
+}
+(function() {
+  var body = document.getElementById('wthRewards'); if (!body) return;
+  body.innerHTML = WTH_REWARDS.map(function(r, i) {
+    var t = wthList(r); return '<tr' + (r.sculptor ? ' class="tg-highlight"><td><strong>' + (i + 1) + '</strong></td>' : '><td>' + (i + 1) + '</td>') + '<td>' + t + '</td></tr>';
+  }).join('');
+  try { var d = JSON.parse(localStorage.getItem('ks_wth_planner') || '{}'); WTH_FIELDS.forEach(function(id) { if (typeof d[id] === 'string') document.getElementById(id).value = d[id]; }); } catch (e) {}
+  wthCalc();
+})();
+
+// ── WINTER TREASURE HUNT: Dig Solver ──
+// Copied from the community chart Rob supplied, and nothing else. Do not add layouts that are not on it. Rows split by "/".
+// # treasure, t treasure with a black dot, o empty, d empty with a black dot, ! dark red tile, . no tile.
+// Keys are the chart's own numbers. 35 is drawn on the chart as an empty grid, so it has no layout.
+var WTH_CHARTS = {
+  1: ['oooo/o#oo/o#oo/oooo'],
+  2: ['.o../.#oo/o##./..#.'],
+  3: ['#..o/###o/###o/o..o', 'o..o/###o/###o/#..o'],
+  4: ['.o.#./ooo#o/.#!#./o###o/.o.o.', '.o.#./o###o/.#!#./ooo#o/.o.o.'],
+  5: ['##oo#/##oo#/##!o#/ooooo/ooooo', 'ooooo/ooooo/##!o#/##oo#/##oo#'],
+  6: ['oo#####o/#.#ooo.o/#.#ooo.o/#o#o###o', '#o####oo/#.oo#o.o/#.oo#o.o/#####ooo', 'ooo#o#oo/o.o#o#.o/o.o#o#.o/########'],
+  7: ['####oo/o.##.o/#.##.o/#ooooo', '####oo/o.##.o/o.##.#/ooooo#', '####oo/o.##.o/o.##.#/ooooo#'],
+  8: ['t.o.o/.o.#./o.#.o/.d.o./#.o.t', 'd.#.d/.o.o./o.#.d/.o.#./#.o.#', 'd.#.o/.o.o./d.d.#/.o.o./#.#.#'],
+  9: ['ooo.oo#/o.....#/o.ooo.#/..o!#../o.o##.#/o.....#/###.oo#', 'ooo.ooo/o.....o/o.###.o/..o!#../#.o##.#/#.....#/#oo.oo#'],
+  10: ['##o#/####/oo#o/####', 'oooo/####/####/####', 'oooo/o##o/o##o/oooo'],
+  11: ['###.ooo/o.....o/o.ooo.o/..#!o../#.###.o/#.....o/ooo.###', '#oo.ooo/#.....o/o.##o.o/..#!#../o.###.o/o.....o/###.ooo', '###.ooo/o.....#/o.##o.#/..#!#../o.###.o/o.....o/ooo.ooo'],
+  12: ['ooooooo/odododo/ooooooo/odododo/ooooooo/odo#odo/ooooooo', 'ooooooo/ooooooo/ooooo#o/oooodoo/ooooooo/ooooooo/ooooooo'],
+  13: ['oo##/oo##/oooo/oooo/####/####'],
+  14: ['####/oo##/o##o/o##o/o#oo/o#oo'],
+  15: ['o####o/#####o/######/#oo###'],
+  16: ['####oo#o/o#o#o##o/o#o#o##o/o#o#####'],
+  17: ['####o#/o.##.#/o.##.#/oo##o#'],
+  18: ['######/oo..##/##oo#o/##o##o/#.o#.o/#.o#.o/ooo#oo'],
+  19: ['oo###o/oo###o/od#ooo/###ooo/oo##oo/odo#oo/ooo#oo'],
+  20: ['o###ooo/#!###!o/##o.ooo/oo...o#/ooo.o##/o!ooo!#/ooooooo'],
+  21: ['####oooo/o......o/o.o##o.o/#.o##o.#/#.oooo.#/#......#/#####oo#'],
+  22: ['###oooo/#..o..o/o.##o.o/oo##ooo/#.##o.o/#..#..#/##o####'],
+  23: ['####oo/o.##.o/oooo##/######/######/#.oo.o/#ooooo'],
+  24: ['oooo/####/####/####/####/ooo#'],
+  25: ['####oo/o.##.o/oodo##/##oo##/######/#.##.o/#o####'],
+  26: ['o#oo##/##..##/######/ooo###/#.o#.o/#.##.o/#####o'],
+  27: ['ooooooo/oooo###/##oo###/##ooooo/o###o#o/##ooo#o/##ooooo'],
+  28: ['oooooooo/oo#####o/o######o/o##ooooo/oooooodo/o##oo##o/o###o###'],
+  29: ['oooo##/o#o###/o#o###/o#o###/##oooo/####oo/oo##oo'],
+  30: ['o###ooo/o!##o!o/###.ooo/oo...#o/###.##o/#!###!o/oo###oo'],
+  31: ['####o/####o/#####/#####/##ood'],
+  32: ['#o##oooo/#......o/#.###o.o/#.###o.o/o.###o.#/o......#/####ooo#'],
+  33: ['#o#####/#..#..o/#.##o.o/oo#o###/o.###.o/o..o..#/###o###'],
+  34: ['o##oooo/o##oooo/ooooo##/####o##/####ooo/######o/######o'],
+  35: ['oooooooo/oooooooo/oooooooo/oooooooo/oooooooo/oooooooo/oooooooo']
+};
+(function() {
+  'use strict';
+  var $ = function(id) { return document.getElementById(id); };
+  if (!$('wthBoard')) return;
+  var KEY = 'ks_wth_charts', data = { marks: {} }, undo = [], picked = null, W = 0, H = 0, base = null, cur = null;
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (d.marks && typeof d.marks === 'object') data.marks = d.marks;
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+  function marks() { return data.marks[cur.key] || (data.marks[cur.key] = {}); }
+  function flat(str) { return str.split('/').join(''); }
+  function isT(ch) { return ch === '#' || ch === 't'; }
+  function name(i) { return String.fromCharCode(65 + i % W) + (Math.floor(i / W) + 1); }
+  function shape(b) { return b.replace(/[^.]/g, 'x'); }
+  // One entry per chart number, in chart order.
+  var SHAPES = Object.keys(WTH_CHARTS).map(function(k) {
+    var rows = WTH_CHARTS[k][0].split('/');
+    return { key: k, w: rows[0].length, h: rows.length, mask: shape(rows.join('')), l: WTH_CHARTS[k].map(flat).filter(function(b) { return /[#t]/.test(b); }) };
+  });
+  function fits(b) {
+    var m = marks();
+    for (var k in m) { if (m[k] === 3 || b[k] === '!') continue; if ((m[k] === 1) !== isT(b[k])) return false; }
+    return true;
+  }
+  function find() {
+    return cur.l.map(function(b, i) { return { id: 'c' + i, label: 'Layout ' + (i + 1), b: b }; }).filter(function(x) { return fits(x.b); });
+  }
+  function best(list) {
+    var m = marks(), top = -1, n = 0;
+    for (var i = 0; i < base.length; i++) {
+      if (base[i] === '.' || m[i]) continue;
+      var c = list.filter(function(x) { return isT(x.b[i]); }).length;
+      if (c > n) { n = c; top = i; }
+    }
+    return { i: top, n: n };
+  }
+  function draw() {
+    var m = marks(), dug = Object.keys(m).length, list = find(), total = cur.l.length, msg = $('wthMsg'), h, cls = 'ok';
+    if (!list.some(function(x) { return x.id === picked; })) picked = null;
+    var show = list.length === 1 ? list[0] : list.filter(function(x) { return x.id === picked; })[0];
+    var from = show ? [show] : list, b = best(from);
+    Array.prototype.forEach.call($('wthBoard').children, function(el) {
+      if (!el.dataset.i) return;
+      var i = +el.dataset.i, sp = cur.l.length > 0 && cur.l.every(function(b) { return b[i] === '!'; }), plan = show && isT(show.b[i]) && !m[i], nx = i === b.i;
+      el.className = 'wth-tile' + (sp ? ' special' : '') + (m[i] === 1 ? ' hit' : m[i] === 2 ? ' miss' : m[i] === 3 ? ' unsure' : (plan ? ' chart' : '') + (nx ? ' next' : ''));
+      el.textContent = m[i] === 1 ? '\u2714' : m[i] === 2 ? '\u2716' : m[i] === 3 ? '?' : nx ? '\u2605' : '';
+      el.setAttribute('aria-label', name(i) + ': ' + (m[i] === 1 ? 'treasure' : m[i] === 2 ? 'empty' : m[i] === 3 ? 'dug, not sure' : 'not dug') + (sp ? ', dark red on the chart' : '') + (nx ? ', try next' : plan ? ', treasure on this layout' : ''));
+    });
+    var KT = '<a href="https://ks-toolkit.com/calculators/winter-treasure-hunt/" target="_blank" rel="noopener" style="color:var(--gold);">KingShot Toolkit solver</a>';
+    if (!total) { cls = 'warn'; h = '<strong>The chart shows this board but no treasure layout for it.</strong> Try the ' + KT + '.'; }
+    else if (!list.length) { cls = 'warn'; h = '<strong>No layout on the chart matches your board.</strong> Check your marks. If they\'re right, yours isn\'t on the chart - work along the edge of what you\'ve uncovered, or try the ' + KT + '.'; }
+    else if (b.i < 0) { cls = 'done'; h = '<strong>Every treasure tile on ' + (show ? show.label : 'these layouts') + ' is already dug.</strong> If the stage isn\'t complete, your board is different from the chart.'; }
+    else {
+      h = (dug ? '<strong>' + list.length + ' of ' + total + ' layout' + (total === 1 ? '' : 's') + ' still match' + (list.length === 1 ? 'es' : '') + '.</strong> '
+        : '<strong>The chart has ' + total + ' layout' + (total === 1 ? '' : 's') + ' for this board.</strong> ') +
+        'Try <strong>' + name(b.i) + '</strong> next' + (show ? '. Dashed tiles show the rest of ' + show.label + '.' : ' - it has treasure on ' + (b.n === from.length ? 'all ' + b.n : b.n + ' of the ' + from.length) + ' matching layouts.');
+    }
+    msg.className = 'sg-calc-out ' + cls; msg.innerHTML = h;
+    $('wthCharts').innerHTML = list.map(function(x) {
+      var on = show && show.id === x.id;
+      return '<button type="button" class="wth-chart" data-id="' + x.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="wth-mini" aria-hidden="true" style="grid-template-columns:repeat(' + W + ',13px)">' +
+        x.b.split('').map(function(ch) { return '<i class="' + (isT(ch) ? 't' : ch === '!' ? 's' : ch === '.' ? 'g' : '') + '">' + (ch === 't' || ch === 'd' ? '\u25CF' : '') + '</i>'; }).join('') + '</span>' + x.label + '</button>';
+    }).join('');
+    $('wthUndo').disabled = !undo.length;
+  }
+  function mini(str, w, px) {
+    return '<span class="wth-mini" aria-hidden="true" style="grid-template-columns:repeat(' + w + ',' + px + 'px)">' + str.split('').map(function(c) { return '<i class="' + (c === '.' ? 'g' : '') + '"></i>'; }).join('') + '</span>';
+  }
+  function gallery() {
+    $('wthShapes').innerHTML = SHAPES.map(function(g, i) {
+      var dug = Object.keys(data.marks[g.key] || {}).length, k = g.l.length, note = k ? k + ' layout' + (k === 1 ? '' : 's') : 'No layout';
+      return '<button type="button" class="wth-shape" data-s="' + i + '" aria-label="Chart ' + g.key + ', ' + g.w + ' across by ' + g.h + ' down, ' + note + (dug ? ', ' + dug + ' marked' : '') + '">' +
+        mini(g.mask, g.w, 9) + '<span>Chart ' + g.key + '<small' + (dug ? ' class="on">' + dug + ' marked' : '>' + note) + '</small></span></button>';
+    }).join('');
+  }
+  function view(play) {
+    $('wthPick').hidden = play; $('wthPlay').hidden = !play;
+    var y = $('wthSolver').getBoundingClientRect().top + window.pageYOffset - 120;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+  function open(g) {
+    cur = g; undo = []; picked = null; W = g.w; H = g.h; base = g.mask;
+    var m = marks(); Object.keys(m).forEach(function(k) { if (base[k] !== 'x' || !(m[k] >= 1 && m[k] <= 3)) delete m[k]; });
+    $('wthShapeName').textContent = 'Chart ' + g.key;
+    var bd = $('wthBoard'); bd.style.gridTemplateColumns = 'repeat(' + W + ', minmax(0, 1fr))'; bd.style.maxWidth = Math.min(420, W * 64) + 'px';
+    bd.innerHTML = base.split('').map(function(ch, i) { return ch === '.' ? '<span></span>' : '<button type="button" class="wth-tile" data-i="' + i + '"></button>'; }).join('');
+    draw(); view(true); $('wthShapeName').focus({ preventScroll: true });
+  }
+  $('wthShapes').addEventListener('click', function(e) { var el = e.target.closest('.wth-shape'); if (el) open(SHAPES[+el.dataset.s]); });
+  $('wthBack').addEventListener('click', function() {
+    var i = SHAPES.indexOf(cur); gallery(); view(false);
+    var el = $('wthShapes').children[i]; if (el) el.focus({ preventScroll: true });
+  });
+  $('wthBoard').addEventListener('click', function(e) {
+    var el = e.target.closest('.wth-tile'); if (!el) return;
+    var i = el.dataset.i, m = marks(), was = m[i] || 0, now = (was + 1) % 4;
+    undo.push([i, was]); if (now) m[i] = now; else delete m[i];
+    save(); draw();
+  });
+  $('wthCharts').addEventListener('click', function(e) {
+    var el = e.target.closest('.wth-chart'); if (!el) return;
+    var id = el.dataset.id; picked = picked === id ? null : id; draw();
+    var again = $('wthCharts').querySelector('[data-id="' + id + '"]'); if (again) again.focus({ preventScroll: true });
+  });
+  $('wthUndo').addEventListener('click', function() {
+    var u = undo.pop(); if (!u) return; var m = marks(); if (u[1]) m[u[0]] = u[1]; else delete m[u[0]]; save(); draw();
+  });
+  $('wthClear').addEventListener('click', function() { data.marks[cur.key] = {}; undo = []; picked = null; save(); draw(); });
+  gallery();
+  // Roaming pets step aside while the solver is on screen, so they don't cover the board.
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(en) {
+    document.body.classList.toggle('wth-digging', en[en.length - 1].isIntersecting);
+  }, { rootMargin: '-15% 0px -15% 0px' }).observe($('wthSolver'));
+})();
+
 function sgCalc() {
   var v = function(id) { var n = parseFloat((document.getElementById(id) || {}).value); return isNaN(n) || n < 0 ? 0 : n; };
   var out = document.getElementById('sgOut');
@@ -16208,6 +16660,7 @@ const TABS = [
   { id: 'treasure-raiders', label: 'Treasure Raiders', group: 'Events', desc: 'Pickaxe digging event - only start floors you can finish (14 / 22 searches), Supreme Chambers every 5th floor, and a Pickaxe Planner.' },
   { id: 'tri-alliance',   label: 'Tri-Alliance Clash',group: 'Events', desc: 'Three alliances fight for territory and the Temple of Tides.' },
   { id: 'viking',         label: 'Viking Vengeance',  group: 'Events', desc: 'Biweekly 20-wave alliance defense event over roughly 40 minutes.' },
+  { id: 'winter-treasure-hunt', label: 'Winter Treasure Hunt', group: 'Events', desc: 'Dec 22-28 two-player digging event - team rules, a Dig Solver by board shape, 12 free Snow Shovels a day, stage rewards, and a Three-Team Planner.' },
   { id: 'backpack',       label: 'Backpack',          group: 'Strategy', desc: 'What every Backpack item does, which KvK prep day it scores on, hidden Gems, and private planning calculators.' },
   { id: 'governor-advisor', label: 'Governor Advisor', group: 'Strategy', desc: 'Upload your profile, heroes and backpack screenshots and get a personal buy list - for KvK prep or natural progression.' },
   { id: 'f2p',            label: 'F2P Strategy',      group: 'Strategy', desc: 'Consistency and efficiency over speed.' },
@@ -16236,7 +16689,7 @@ const TABS = [
     'alliance-mobilization': 'am', 'bear-hunt': 'bh', 'blizzard-brawl': 'bb', 'champagne-fair': 'cf',
     'er': 'er', 'finders-fortune': 'ff', 'fishing': 'ft', 'flamedragon': 'fdt', 'governor-duel': 'gd', 'grand-defense': 'gdf', 'harvest-celebration': 'hc',
     'icefire-showdown': 'is', 'moonlit': 'mp', 'mystic-trial': 'mt', 'strongest-governor': 'sg',
-    'swordland': 'sl', 'swordland-summit': 'ssl', 'treasure-raiders': 'tr', 'tri-alliance': 'ta', 'viking': 'vv',
+    'swordland': 'sl', 'swordland-summit': 'ssl', 'treasure-raiders': 'tr', 'tri-alliance': 'ta', 'viking': 'vv', 'winter-treasure-hunt': 'wth',
     'kvk': 'kvk', 'truegold': 'tg', 'backpack': 'bp', 'governor-advisor': 'ga', 'war-academy': 'wa', 'master-academy': 'ma',
     'pets': 'pet', 'f2p': 'f2p', 'transfer': 'kt',
     'combat': 'cm', 'heroes': 'hr', 'troops': 'tr',
@@ -18295,6 +18748,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var ALIASES = {
     'kvk': 'kingdom of power, kingdom vs kingdom, prep days, prep points, chest targets, castle battle',
     'alliance-champ': 'alliance championship, ac',
+    'winter-treasure-hunt': 'dig solver, stage chart, treasure map, layout, solution, winter of plenty, snow shovel, snow shovels, dig, digging, excavation, master sculptor, christmas, partner, team',
     'treasure-raiders': 'pickaxe, pickaxes, excavation, dig, digging, supreme chamber, ultimate treasure',
     'truegold': 'tg, true gold, tempered truegold, truegold dust, crucible, super refinement',
     'governor-advisor': 'what should i buy, what to buy, buy list, packs, advisor, screenshot scan, spending',
