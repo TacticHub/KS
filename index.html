@@ -4700,8 +4700,8 @@
     <div class="sg-calc-out" id="wthMsg" aria-live="polite"></div>
     <div class="wth-ask" id="wthAsk" aria-live="polite" hidden></div>
     <div class="mt-btn-row"><button type="button" class="mt-btn" id="wthDone">Stage complete</button><button type="button" class="mt-btn mt-btn-ghost" id="wthUndo">Undo</button><button type="button" class="mt-btn mt-btn-ghost" id="wthClear">New board</button></div>
-    <h4 class="wth-h">Layouts that match</h4>
-    <p class="body-note" style="color:var(--text-dim);margin:0;">Tap a picture to follow it. Tell us if it worked, so the best ones rise to the top.</p>
+    <h4 class="wth-h" id="wthHead">Layouts that match</h4>
+    <p id="wthHint" class="body-note" style="color:var(--text-dim);margin:0;">Tap a picture to follow it. Tell us if it worked, so the best ones rise to the top.</p>
     <div class="wth-charts" id="wthCharts"></div>
     <details class="wth-out" id="wthMiss" hidden><summary id="wthOutSum"></summary><div class="wth-charts" id="wthOutList"></div></details>
     </div>
@@ -16401,6 +16401,7 @@ var WTH_CHARTS = {
     var a = note && !clearing ? '<p>' + note + '</p>' : ask(st); $('wthAsk').hidden = !a; $('wthAsk').innerHTML = a;
     $('wthCharts').innerHTML = list.map(function(x) { return card(x, show && show.id === x.id); }).join('');
     var out = st.all.filter(function(x) { return list.indexOf(x) < 0; });
+    $('wthHead').hidden = $('wthHint').hidden = !list.length;
     $('wthMiss').hidden = !out.length;
     $('wthOutSum').textContent = 'Don\'t fit your marks (' + out.length + ')';
     $('wthOutList').innerHTML = out.map(function(x) { return card(x, false, true); }).join('');
