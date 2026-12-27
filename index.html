@@ -3692,7 +3692,7 @@
   </div>
   <div class="callout callout-info">
     <span class="callout-label">&#x2139; Joining, Leading, Defending</span>
-    <strong>Joining a rally:</strong> only the first Expedition skill of the Hero in your first (left) slot can count. The game's own tooltip says only the 4 highest-level first skills among the captains take effect. <strong>Exclusive weapons (Widgets):</strong> only Legendary Heroes have them - never plan Widgets for an Epic or Rare Hero. Each weapon has either a rally effect (counts when that Hero starts the rally) or a defender effect (counts when defending), so check which one before you spend.
+    <strong>Joining a rally:</strong> only the first Expedition skill of the Hero in your first (left) slot can count. The game's own tooltip says only the 4 highest-level first skills among the captains take effect. <strong>Exclusive weapons (Widgets):</strong> only Legendary Heroes have them - never plan Widgets for an Epic or Rare Hero. A weapon's own stats are always on, but its extra Expedition skill is conditional: some only count when that Hero <strong>starts the rally</strong>, others only when <strong>defending</strong>. Check which one before you spend. <strong>Shards:</strong> general Mythic shards don't work on Amadeus or Helga, and they can't unlock a Hero you don't own yet. <strong>Stars:</strong> 4-star is the usual point where regular skills can reach Lv. 5, so a pure joiner doesn't need a 5th star.
   </div>
   <!-- CONTROLS -->
   <div class="hdb-controls">
@@ -3752,7 +3752,7 @@
     </table>
   </div>
   <div class="hdb-no-results" id="hdbNoResults">No heroes match current filters.</div>
-  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>A dash (-) means a rating is under review: the old one was based on a skill the Hero does not have. Days and shard sources vary by kingdom, so check the event screen. Gen 5 ratings are provisional, based on available Hero skills and community recommendations. Ratings assume appropriate ascension, skills, and Hero investment. Bear ratings consider each Hero's strongest role as rally leader or joiner.</span></div>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Ratings are Kingdom 1625's editorial picks, not measured scores. The Bear column shows a Hero's better side - open a Hero to see leading and joining separately where we rate both. Days and shard sources vary by kingdom, so check the event screen. Gen 5 ratings are provisional, based on available Hero skills and community recommendations. Ratings assume appropriate ascension, skills, and Hero investment. Bear ratings consider each Hero's strongest role as rally leader or joiner.</span></div>
 </section>
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
@@ -3872,7 +3872,7 @@
   <ul class="tips">
     <li><strong>The leader sets the rally's stats</strong> - their three Heroes' Expedition skills, gear, research, consumables, titles, and any rally exclusive weapon. Support your rally leaders first</li>
     <li><strong>Joiners bring troops and one skill</strong> - your troops, plus the first Expedition skill of the Hero in your first (left) slot. The in-game tooltip says only the 4 highest-level first skills among the captains take effect, so a maxed Chenko, Yeonwoo, Amane, or Amadeus matters. Your other two Heroes and your consumables don't add to the rally</li>
-    <li><strong>Widgets only come from the leader, and the type matters</strong> - rally weapons count when that Hero starts the rally, defender weapons count when defending. Joiners don't add Widget bonuses</li>
+    <li><strong>Widgets only come from the leader, and the type matters</strong> - the weapon's extra skill counts either when that Hero starts the rally or when defending, never both. Joiners don't add Widget skills to the rally</li>
     <li><strong>Flat skill bonuses are believed to stack; chance-based ones do not add up the same way</strong> (community testing, not official) - two "+25% Lethality" skills add to 50%, but two "40% mitigation" proc skills just give two separate 40% rolls, not 80%</li>
   </ul>
 
@@ -3929,7 +3929,7 @@
   <ul class="tips" style="margin-top:12px;">
     <li><strong>Level 4 Outposts are traps</strong> - both attacker AND defender can suffer permanent losses. Confirm the tooltip before committing troops</li>
     <li><strong>City attacks and certain PvP structures can cause permanent troop losses</strong> - never attack a city unless you are prepared to absorb those losses</li>
-    <li><strong>Infirmary overflow is dangerous, but not always final</strong> - when your beds are full, more injured troops can be lost. Some may be recruitable at the <strong>Enlistment Office</strong>. Free up beds before a major war</li>
+    <li><strong>Infirmary overflow is dangerous, but not always final</strong> - when your beds are full, more injured troops can be lost. The <strong>Enlistment Office</strong> can recruit back <strong>70%</strong> of the severely injured troops that didn't fit, up to 4 times your Infirmary capacity (official Help Center). It can't bring back troops killed outright in battle, and attacking always costs some. Free up beds before a major war</li>
     <li><strong>Three separate recovery pools</strong> - wounded in your Infirmary (heal them), overflow in the Enlistment Office (recruit them back), and eligible KvK losses in <strong>Field Triage</strong> after the battle. Don't count the same troops twice, and don't expect to recover everything. Check each screen for the current percentage and deadline</li>
   </ul>
 </section>
@@ -4300,10 +4300,21 @@
   </ul>
   <h3>Starting a Rally</h3>
   <ul class="tips">
-    <li>Always use your <strong>3 strongest heroes</strong> when starting a rally - priority heroes: <strong>Zoe, Jabel, Quinn, and Marlin</strong></li>
+    <li>Lead with one <strong>Infantry</strong>, one <strong>Cavalry</strong>, and one <strong>Archer</strong> Hero - your best <strong>built</strong> Hero in each slot. Use the table below as a starting point</li>
     <li>Rally leader should be fully geared - gear only applies to the rally leader, not joiners</li>
     <li>Watch Discord for rally call timing - leaders coordinate two trap slots per event</li>
   </ul>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>If you lead rallies as a...</th><th>Infantry</th><th>Cavalry</th><th>Archer</th></tr></thead>
+      <tbody>
+        <tr class="tg-highlight"><td>Highly developed leader</td><td>Amadeus</td><td>Petra</td><td>Rosa</td></tr>
+        <tr><td>F2P or low spender</td><td>Zoe</td><td>Petra</td><td>Rosa</td></tr>
+        <tr><td>Developing player</td><td>Your best built Infantry</td><td>Jabel or Petra</td><td>Marlin or Quinn, until a stronger Archer is built</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--text-dim);margin-bottom:10px;">A well-built older Hero can beat a newer one with few stars. <strong>Quinn is for leading only</strong> - when joining, Quinn's first skill is defensive and adds no Bear damage.</p>
   <div class="callout callout-tip">
     <span class="callout-label">&#x1F451; Ministry Tip - Rally Leaders Only</span>
     Bear Hunt damage uses the <strong>rally leader's</strong> stats, so office buffs only matter for the player leading the rally. Rally leaders: apply for <strong>Field Commander</strong> (Squads' Lethality +15% - Lethality is the top Bear stat) or <strong>Marshal</strong> (Squads' Attack +8%, Troops Deployment Capacity +3,750) with a slot covering the trap window. Joiners don't need an office - leave the slots for leaders.
@@ -4318,7 +4329,7 @@
   </ul>
   <div class="callout callout-info">
     <span class="callout-label">&#x1F4AC; Gen 5 Joiner Note (Situational)</span>
-    <strong>Vivian</strong> (Gen 5 Archer, available since Nov 9) has an enemy-damage amplification skill, and some players report excellent Bear joining value from her. Her effectiveness depends on the rally's selected skill bonuses, so treat her as a situational alternative rather than a replacement for the joiner heroes above - follow your rally leader's call. This is anecdotal until our own rallies confirm it.
+    <strong>Vivian</strong> (Gen 5 Archer, available since Nov 9) has an enemy-damage amplification skill, and some players report excellent Bear joining value. It depends on which skill bonuses the rally ends up using, so treat Vivian as a situational alternative rather than a replacement for the joiner heroes above - follow your rally leader's call. This is anecdotal until our own rallies confirm it.
   </div>
   <div class="callout callout-tip">
     <span class="callout-label">&#x1F43B; Have Fun</span>
@@ -9037,7 +9048,7 @@
   <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Real results from one Kingdom 1625 mid spender's scan, with <strong>KvK prep</strong> picked as the goal. Your list is built from your own screenshots, so it will look different.</p>
   <div class="ga-example" aria-label="Example Governor Advisor results">
     <div class="ga-example-tag">Example</div>
-    <p style="margin:0 0 10px;"><strong>Your buy list - KvK prep.</strong> Buy first: hero shards for Vivian, Alcar and Rosa; Governor Gear materials. Skip buying: extra prep items, speedups, Hero XP, stamina.</p>
+    <p style="margin:0 0 10px;"><strong>Your buy list - KvK prep.</strong> Buy first: hero shards for Alcar and Rosa; Governor Gear materials. Confirm first: Vivian. Skip buying: extra prep items, speedups, Hero XP, stamina.</p>
     <table class="ga-example-table">
       <thead><tr><th>Prep day</th><th>Top chest</th><th>Covered</th></tr></thead>
       <tbody>
@@ -9050,12 +9061,17 @@
     </table>
     <div class="ga-example-group ga-example-first">Buy first</div>
     <div class="ga-example-card">
-      <strong>Hero shards for Vivian, Alcar, Rosa</strong>
-      <p>Furthest below the star level the Heroes tab recommends for a mid spender, starting with the newest generation. Thrud and Long Fei are still locked. Use the 436 general Mythic shards already in the backpack first, and ascend on prep Days 2-3, when shards score.</p>
+      <strong>Hero shards for Alcar, Rosa</strong>
+      <p>Furthest below the star level the Heroes tab recommends for a mid spender. The 436 general Mythic shards already in the backpack work on both, so use those first, and ascend on prep Days 2-3, when shards score.</p>
     </div>
     <div class="ga-example-card">
       <strong>Governor Gear materials</strong>
       <p>The weakest pair is the top row (Epic 2&#x2605; and Epic 1&#x2605;) - behind the middle row, so it's the cheapest place to gain. Tap the piece in-game to see which material blocks the next upgrade and buy that one. Upgrade on prep Day 5, when gear scores.</p>
+    </div>
+    <div class="ga-example-group">Confirm before you spend</div>
+    <div class="ga-example-card">
+      <strong>Vivian, plus locked Thrud and Long Fei</strong>
+      <p>The Heroes tab has no confirmed star target for these yet, and general shards can't unlock a Hero. Check the role you need and the skills in-game before spending.</p>
     </div>
     <div class="ga-example-group ga-example-skip">Skip buying</div>
     <ul class="tips" style="margin:0;">
@@ -10153,14 +10169,14 @@ var KVK_PREP = {
       <thead><tr><th>Skill</th><th>Side</th><th>What it does</th><th>Why take it</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>Right</td><td>+1,500 copper for each guard you defeat</td><td>Early copper while you level up</td></tr>
-        <tr><td>2</td><td>Right</td><td>Faster marches (+15% or +25% - sources differ)</td><td>Less travel for the whole run</td></tr>
+        <tr><td>2</td><td>Right</td><td>+15% march speed <em>(another guide says +25%)</em></td><td>Less travel for the whole run</td></tr>
         <tr class="tg-highlight"><td>3</td><td>Left</td><td><strong>+5,000 copper when you occupy a common vein</strong>, 60-second cooldown</td><td>The most important skill</td></tr>
-        <tr><td>4</td><td>Left</td><td>Better gathering (+15% or +20% - sources differ)</td><td>More from every vein</td></tr>
-        <tr><td>5</td><td>Right</td><td>+50% gathering speed for 60 seconds when you activate it</td><td>Time it with your gathering marches</td></tr>
+        <tr><td>4</td><td>Left</td><td>+15% gathering <em>(another guide says +20%)</em></td><td>More from every vein</td></tr>
+        <tr><td>5</td><td>Right</td><td>+50% gathering speed for 60 seconds, for marches sent <strong>after</strong> you activate it <em>(disputed)</em></td><td>Activate it, then send your marches</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Match skills by their description, not only their side. The two guides we checked also disagree on skill 5: one says it only helps marches sent <em>after</em> you activate it, the other says to use it once all marches are gathering. If yours shows exact values, send us a screenshot.</span></div>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Values follow the Kingshot Wiki, and a second guide disagrees on skills 2, 4, and 5. It says skill 5 helps marches that are already gathering. Match skills by their description, not only their side, and trust your own skill tree.</span></div>
 
   <h3>Three Phases</h3>
   <div class="er-stage-grid">
@@ -13961,7 +13977,8 @@ const FishingMath = {
     <li><strong>1st:</strong> VIP Level - the single best gem investment. Every VIP level adds permanent daily bonuses</li>
     <li><strong>2nd:</strong> Speed-ups only for an event that actually scores them (like KvK prep Days 1, 2 and 5) - spend to earn back more than you spent</li>
     <li><strong>3rd:</strong> Hero Roulette, but only when the featured Hero is one you will build (Zoe, Petra, Rosa, and Long Fei are Roulette Heroes) - and spin on KvK prep Days 2-3</li>
-    <li><strong>Never:</strong> Resource packs, random chests, or PvP shields outside of KvK season</li>
+    <li><strong>Never:</strong> Resource packs or random chests</li>
+    <li><strong>Shields when you need them:</strong> use shield items from your Backpack first. If you're at real risk and have none left, a shield is worth the Gems at any time of year - losing troops and resources costs more</li>
   </ul>
   <h3>Daily F2P Checklist</h3>
   <ul class="tips">
@@ -14806,9 +14823,9 @@ SWORDLAND SHOWDOWN: Three-alliance battlefield centered on buildings, stored poi
 
 TRI-ALLIANCE CLASH: Three alliances fight simultaneously for territory and the Temple of Tides, opening roughly every 4 weeks. Each alliance may field two legions (separate times/rewards), registering up to 30 combatants + 10 substitutes. Schedule: Voting (Mon-Tue) -> Sign-Up (Wed-Thu) -> Matchmaking (Fri) -> Battle (Sat, 60 minutes). MATCHMAKING (verified via official Kingshot Help Center, 2026): same rule as Swordland - matched on combined Squad Power of top 20 Governors among both combatants and substitutes; number of registered players does not affect the result. PHASES: Phase 1 Preparation (0-3 min, R4/R5 finalize marks). Phase 2 Seize & Conquer (3-20 min, Main Players secure lane keypoints, Supporters position behind them, Reaction Teams capture neutral center buildings). Phase 3 Garrison Occupation (20-40 min, Garrisons open, Special Commander Force breaks through weak lanes/backlines). Phase 4 Temple Onslaught (40-60 min, Temple of Tides worth 1,800 points/min, all lanes rotate center - holding it usually decides the match). ROLES: Main Players (6, one per lane, hold frontline), Supporters (12, two per Main Player, healing rotation anchor), Special Commander Force (6 players/18 squads, uses the "5 squads bypasses a building" skip rule to punch through weak routes and force enemy rotations, not to chase kills), Reaction Teams (6, battlefield firefighters for the center and pressured lanes), Commanders (2, dedicated buff management only). R4/R5 assign lanes and roles after sign-up - always direct players to watch alliance chat rather than self-assigning.
 
-ETERNITY'S REACH (tab #er, corrected Dec 27, 2026; Kingshot Wiki and Kingshot Guides, verify in-game): a timed 30-minute solo battlefield, about 100 governors, scored on copper collected. It is NOT stage-based - never mention stages. Sources of points: Cesares Guards (copper and skill XP, reported no troop losses), common copper veins Lv. 1-3, Fractured Veins (two rounds, about 200 copper a second, up to about 4,000 each), and the center (Peak of Eternity, bonus for the 10 longest holders, heavily contested). Reported every two weeks on Tuesday; register 15+ minutes ahead. GATHERER SKILL PATH: Right, Right, Left, Left, Right = +1,500 copper per guard; faster marches (+15% or +25%, sources differ); +5,000 copper for occupying a common vein with a 60-second cooldown (most important); better gathering (+15% or +20%, sources differ); +50% gathering speed for 60 seconds when activated (sources differ on whether it helps marches already gathering). PLAN: early hunt guards, Level 2 first; middle send one march to a vein every 60 seconds, wait for the 5,000 to credit, recall, keep others on guards; late sit on the best vein you can hold. Contest the center only if it beats gathering. KvK-SAFE: free participation only - don't spend shards, Charms, gear, Gems or speedups on it. Rewards include Charm materials, but it is not the only source (Castle Battle, event shops, other events). Charms raise Health and Lethality, not Attack or Defense.
+ETERNITY'S REACH (tab #er, corrected Dec 27, 2026; Kingshot Wiki and Kingshot Guides, verify in-game): a timed 30-minute solo battlefield, about 100 governors, scored on copper collected. It is NOT stage-based - never mention stages. Sources of points: Cesares Guards (copper and skill XP, reported no troop losses), common copper veins Lv. 1-3, Fractured Veins (two rounds, about 200 copper a second, up to about 4,000 each), and the center (Peak of Eternity, bonus for the 10 longest holders, heavily contested). Reported every two weeks on Tuesday; register 15+ minutes ahead. GATHERER SKILL PATH: Right, Right, Left, Left, Right = +1,500 copper per guard; +15% march speed (Kingshot Wiki; another guide says +25%); +5,000 copper for occupying a common vein with a 60-second cooldown (most important); +15% gathering (Kingshot Wiki; another guide says +20%); +50% gathering speed for 60 seconds for marches sent after activation (Kingshot Wiki; disputed - another guide says it helps marches already gathering). PLAN: early hunt guards, Level 2 first; middle send one march to a vein every 60 seconds, wait for the 5,000 to credit, recall, keep others on guards; late sit on the best vein you can hold. Contest the center only if it beats gathering. KvK-SAFE: free participation only - don't spend shards, Charms, gear, Gems or speedups on it. Rewards include Charm materials, but it is not the only source (Castle Battle, event shops, other events). Charms raise Health and Lethality, not Attack or Defense.
 
-BEAR HUNT: Don't skip Bear Hunt - it is one of the best free sources of Forge Hammers (needed for Mythic gear upgrades). It is no longer the only source, but you can pick up a lot of hammers for free here. STARTING A RALLY: always use your 3 strongest heroes - priority heroes are Zoe, Jabel, Quinn, and Marlin. Rally leader must be fully geared. JOINING A RALLY: place Chenko, Yeonwoo, Amane, or Amadeus in the first (left) slot; if none are available, send the march without heroes - sending the wrong heroes reduces the total damage of the entire rally. Archers deal the most damage - use one of these troop ratios (Infantry/Cavalry/Archer): 5/5/90, 10/10/80, or 10/20/70; otherwise just equalize troops. Players who do not follow these rules may be removed from rallies. GEN 5 JOINER NOTE (situational, anecdotal): Vivian (Gen 5 Archer, available in Kingdom 1625 since Nov 9, 2026) has an enemy-damage amplification skill and some players report excellent Bear joining value, but effectiveness depends on the rally's selected skill bonuses - she is a situational alternative, not a replacement for the official joiner list; follow the rally leader's call. R4/R5 joiner cap formula: (Rally Capacity - Leader Squad) divided by Expected Joiners.
+BEAR HUNT: Don't skip Bear Hunt - it is one of the best free sources of Forge Hammers (needed for Mythic gear upgrades). It is no longer the only source, but you can pick up a lot of hammers for free here. STARTING A RALLY (starting points, use the best BUILT Hero in each slot): one Infantry, one Cavalry, one Archer. Highly developed leader: Amadeus / Petra / Rosa. F2P or low spender: Zoe / Petra / Rosa. Developing: best built Infantry / Jabel or Petra / Marlin or Quinn until a stronger Archer is built. Quinn is for LEADING only on an early or budget account, never for joining Bear. Rally leader must be fully geared. JOINING A RALLY: place Chenko, Yeonwoo, Amane, or Amadeus in the first (left) slot; if none are available, send the march without heroes - sending the wrong heroes reduces the total damage of the entire rally. Archers deal the most damage - use one of these troop ratios (Infantry/Cavalry/Archer): 5/5/90, 10/10/80, or 10/20/70; otherwise just equalize troops. Players who do not follow these rules may be removed from rallies. GEN 5 JOINER NOTE (situational, anecdotal): some players report excellent Bear joining value from Vivian, but it depends on the rally's selected skill bonuses - a situational alternative, not a replacement for the joiner list; follow the rally leader's call. R4/R5 joiner cap formula: (Rally Capacity - Leader Squad) divided by Expected Joiners.
 
 VIKING VENGEANCE: Biweekly alliance defense event - 20 waves over ~40 minutes. Waves 10 and 20 hit the Alliance HQ. Waves 7, 14, and 17 hit online members only. Shields do NOT work against Viking attacks. The three non-negotiables: (1) Empty your city before the event and send troops to reinforce others. (2) Do not heal mid-event unless you immediately send healed troops back out. (3) Do not extinguish fires mid-event. Save 3,000-6,000 stamina before event. Run continuous rally chains: Leader 1 engages, Leader 2 prepares, Leader 3 prepares next.
 
@@ -14830,9 +14847,9 @@ FINDER'S FORTUNE: Limited-time 3-day hidden-object event - find objects in timed
 GOVERNOR DUEL (official in-game rules, confirmed Nov 15, 2026): Separate from Duel of the Elites (KvK prep) - don't mix strategies. First season Nov 15-21, 2026. SIGN-UP: Sunday only, Town Center Lv. 30 or higher required. After signing up, configure the battle formation as soon as possible - failure to set a formation CANCELS sign-up. Soldiers are auto-filled with the highest-level troops available for training. NO soldiers can be lost in any Governor Duel battle - it is free to fight. BATTLE PHASE: 6 Battle Stages Monday to Saturday, one per day. Governors are regrouped by Power each stage. Grouping 00:00-01:00, Battle Time 01:00-24:00 (server time, UTC). Up to 10 challenges per stage against matched members of your group. FORMAT: 3 squads per side, 3 Heroes each; no Hero can be used in more than one squad (Squad Config screen); squads can be reordered with swap arrows; each squad shows a troop ratio (Infantry/Cavalry/Archer, editable via Edit Formation). Squads face off one by one in deployment order (your Squad 1 vs their Squad 1, 2 vs 2, 3 vs 3); each squad fights once. Each winning squad earns 1 Win Point (0-3 per challenge, max 30 per day); losing squads lose no points. Ranking tie-breaker: the Governor who lost fewer soldiers ranks higher. REWARDS: Daily Milestone Rewards for issuing enough daily challenges (so use all 10, even losses count toward milestones); Daily Group Point Ranking Rewards based on Win Points from 10 challenges; unclaimed rewards mailed the next day. STRATEGY (being tested, not proven): default to three balanced squads (each squad win scores independently and groups are power-matched); alternative: one anchor squad for a near-guaranteed point; order play: if a group tends to lead with its strongest squad, putting your weakest squad first can let your stronger squads beat their weaker ones - read battle reports first. Track win rate by squad slot. SQUAD EQUIPMENT SETUP (tip shared by team member Siren - each squad is saved with the equipment its heroes wear when you save it, so one gear set can power all three squads): Squad 1 - save your strongest heroes with your best equipment, then remove the equipment from Squad 1 and transfer it to the heroes in Squad 2. Squad 2 - save your second-strongest heroes with your best equipment, then remove the equipment from Squad 2 and transfer it to the heroes in Squad 3. Squad 3 - save your third-strongest heroes with your best equipment. Hero gear is troop-type specific, so pass each piece to the same-type hero in the next squad. Check Squad Config afterward - Squads 1 and 2 should keep their saved power. Don't re-save an earlier squad after its gear moved, or it locks in the weaker setup; repeat the rotation if you edit Squad 1. Move the gear back to your main march heroes afterward before Bear Hunt, rallies, or KvK. HERO ORDER INSIDE A SQUAD: in normal solo marches all three heroes' Expedition skills apply regardless of slot (first slot only matters when joining a rally) - not confirmed for Governor Duel; each squad appears to take one Infantry, one Cavalry, and one Archer hero. Players should review battle reports daily and, if a squad keeps losing, try swapping hero order, trading heroes between squads, adjusting troop ratio, or changing squad position - one change at a time. KvK RULE: nothing to spend - troops auto-filled and can't be lost; never use KvK resources. STILL UNCONFIRMED: editing squads or order during the Battle Phase, seeing opponent lineups before challenging, milestone thresholds, ranking reward tiers, whether pets/ministry offices/other combat bonuses apply.
 BLIZZARD BRAWL (added August 24, 2026 update - very new, evidence base still thin, verify against in-game rules screen): Solo real-time PvP, NOT an alliance event - 10 Governors per free-for-all battlefield. Two modes: Same-Gen Battle (same Hero Generation opponents, recommended starting mode) and Cross-Gen Battle (broader matchmaking, test later once you have a Same-Gen baseline). Requires Town Center Lv. 25+. Up to 10 matches, ~10 min each (~30 sec prep, ~9:30 active battle), four matchmaking windows per day (~2 hours each). CRITICAL SCORING LESSON: this is NOT a kill-farming event - Blizzard Points come mainly from occupying buildings, collecting Blizzard Crates, and airdrop activity, not kills. Priority order: open building > safe crates > useful airdrop > purposeful PvP > random fighting. BATTLEFIELD: Central Vault of Valor (highest value, biggest combat magnet) plus three surrounding Forward Camps (cheaper to hold uncontested); buildings take ~10 sec to capture. Blizzard Crates arrive via supply caravans starting ~30 sec into a match, a strong scoring path for weaker accounts. AIRDROPS (begin ~1:30 in, recur ~every 2 min): Rocket Bomb (severely injures 30,000 troops - use to soften a garrison before attacking), Ice Bomb (blocks troop deployment 10 sec - creates a capture window), Healing Elixir (heals 30% of severely injured troops, max 500k - use only after meaningful losses), Smoke Bomb (makes your Town unselectable 20 sec - defensive reset). Ice Bomb -> Rocket Bomb -> march arrival is a promising but not yet proven combo. ROLE STRATEGY: Strongest in lobby = contest the Vault plus take an uncontested Forward Camp, keep one mobile march for crates. Mid-strength = avoid the center brawl, take a Forward Camp, collect crates while whales fight, hit center only when the defender is weakened. Weakest = skip ego fights, take empty structures, prioritize crates and safe airdrops, steal weakened buildings after stronger players move on. MARCH ROLES: March 1 fighting/key-objective, March 2 flexible objective, March 3+ collection/rotation. Core question before every fight: does winning this improve my point production - avoid revenge attacks and chasing players. REWARDS: Brawl Emblems spent in a Blizzard Shop - shop long-term value is NOT yet confirmed, do not spend gems or scarce resources on Blizzard Brawl until the shop, rules, and mission pages have been reviewed. DISPUTED/UNCONFIRMED: whether Same-Gen is always easier (a Same-Gen lobby can still contain heavy spenders), whether center control is mandatory to win vs. objective-farming elsewhere, the exact kill-point formula, and whether Brawl Emblems carry over between events - do not state any of these as settled fact.
 
-HEROES (corrected Dec 27, 2026): use the HERO DATABASE list at the end of this knowledge for every Hero's generation, troop type, skills, shard sources and exclusive weapon - it is the only source of truth. RULES: Epic and Rare Heroes have NO exclusive weapon, so never recommend Widgets for Chenko, Quinn, Howard, Gordon, Diana, Yeonwoo, Amane, Fahd, Seth, Olive, Forrest or Edwin. Amadeus is Gen 1 INFANTRY (not an Archer) and is not in the normal Hero Roulette. Invest by role: joiners max the first Expedition skill of a joiner Hero (Chenko, Yeonwoo, Amane, Amadeus); rally and garrison leads build one Infantry, one Cavalry and one Archer Hero for that role. When joining, only the first Hero's first Expedition skill can count, and the in-game tooltip says only the 4 highest-level first skills among captains take effect. Rally weapons count when that Hero starts the rally; defender weapons only when defending. GEN 5 HEROES (released to Kingdom 1625 on Nov 9, 2026 and available now; ratings are PROVISIONAL and community-informed, not verified performance - say so when citing them): Long Fei (Infantry, Hero Roulette or Swordland Shop) - defensive Infantry for garrison, PvP frontline, and Arena; ratings PvP A, PvE B, Bear D, F2P S; F2P S reflects Roulette accessibility, not raw combat power; poor Bear damage due to defensive Expedition skills. Thrud (Cavalry; Hero Rally, Daily Deals, Strongest Governor, Kingdom of Power, Swordland Shop) - offensive PvP rally leader for mixed-troop attacks, especially Cavalry-focused leaders; ratings PvP S, PvE A, Bear B, F2P C; not an automatic Petra replacement for Bear; shard and exclusive weapon costs reduce F2P appeal. Vivian (Archer; Hall of Heroes, Swordland Shop) - rally joiner with an enemy-damage amplification skill, plus Arena and defensive Archer utility; ratings PvP A, PvE S, Bear S, F2P B; Bear S is for JOINING rallies, not replacing Rosa as a Bear rally leader; joiner effectiveness depends on the rally's selected skill bonuses. Gen 5 skill values come from community profiles - say to confirm in-game.
+HEROES: every Hero fact (generation, troop type, skills, shard sources, exclusive weapon, star targets, ratings) comes ONLY from the HERO RULES and HERO DATABASE at the end of this knowledge. Refer to Heroes by name, not he or she. Invest by role: joiners get one offensive joiner Hero's first Expedition skill to Lv. 5; rally and garrison leads build one Infantry, one Cavalry and one Archer Hero for that role. When joining, only the first Hero's first Expedition skill can count, and the in-game tooltip says only the 4 highest-level first skills among captains take effect. Never tell a player to spend shards on a Hero with no confirmed star target - tell them to confirm their role and the Hero's skills in-game first.
 
-F2P PRIORITY: VIP Level first, then Speed-ups during events, then Hero Roulette only when the featured Hero is one the player will build (Zoe, Petra, Rosa and Long Fei are Roulette Heroes; Amadeus, Chenko and Quinn are not), ideally on KvK prep Days 2-3. Never spend gems on resource packs or random chests.
+F2P PRIORITY: VIP Level first, then Speed-ups during events, then Hero Roulette only when the featured Hero is one the player will build (see HERO RULES for Roulette Heroes), ideally on KvK prep Days 2-3. Never spend gems on resource packs or random chests. Shields are not on that list: buy one any time the account is at real risk and no shield item is left.
 
 NEW MASTERS - ISNOR AND AENA (Master Training Academy, arrived in Kingdom 1625 on Nov 9, 2026 and are available now; values from published Master skill tables, verify in-game): ISNOR (Legendary Explorer, High Priority for active Eternity's Reach players) - all bonuses scoped to Eternity's Reach unless specified; NOT a universal PvP, KvK, or Bear Trap combat Master. Skills (Lv.1 -> max): Old Hand expertise +2% Lethality and Health -> +30% each at Lv.11; Frontier Master +5% XP from Cesares Guards -> +50%; Survival Skills +5,000 deployment capacity and 6% faster Hero recovery -> +50,000 and 60%; Unexpected Benefits 6 Charm Designs per 200K Copper Ore -> 60; Backchannels 500 Copper Ore/min and 10 Charm Guides per 200K Ore -> 5,000/min and 100 Guides. Affinity unlocks: Lv.1 Stranger (Old Hand), Lv.10 Acquaintance 1 (Frontier Master), Lv.20 Acquaintance 2 (Survival Skills), Lv.30 Acquaintance 3 (Unexpected Benefits), Lv.40 Casual 1 (Backchannels - major economic milestone and main target). Mistakes: assuming the Lethality bonus works in Bear Trap, treating Copper Ore as permanent 24/7 income, abandoning Pan or Valora because Isnor is newer. AENA (Caravan Queen, Situational Priority - Merchant Empire) - Attack/Defense expertise restricted to caravan raids; NOT a general PvP or Bear Trap Master. Skills (Lv.1 -> max): Beneficient Mogul expertise +2% Squad Attack and Defense in raids -> +30% each at Lv.11; Shortcuts 2% shorter trips and +1 free refresh (further scaling unverified); Finder's Keepers 10% -> 100% chance of extra cargo after a successful raid; Delivery Drive chance to recover raided cargo, Elite Strongboxes unlock at skill Lv.6; Trading Ace guaranteed Legendary Caravan after 12 completed escorts -> after 4, +1 daily caravan at Lv.10. Elite Strongboxes are unraidable; possible rewards per box (not guaranteed bundles): 1,000 Gems, 5 Truegold, 1 Mythic General Hero Shard, 2 Artisan's Vision, 2 Charm Design, 2 Charm Guide, 1 Forgehammer. Affinity unlocks: Lv.10 Shortcuts, Lv.20 Finder's Keepers, Lv.30 Delivery Drive, Lv.40 Trading Ace. Best for active daily caravan players; occasional caravan users should invest elsewhere first. Mistakes: assuming the raid buff applies to KvK, confusing Affinity Lv.40 with Trading Ace Lv.10, spending heavy Manuscripts before confirming caravan frequency. PRIORITY: Isnor first is a reasonable default between the two (based mainly on one Oct 4, 2026 guide - anecdotal), not a universal rule; very active caravan players may get more from Aena; neither replaces existing Pan, Valora, Cassia, or Roman investments. DISPUTED: a guide's figure of up to 7.2 million Copper Ore per 24h at Backchannels Lv.10 is a mathematical rate, not a verified continuous reward; Elite Strongbox return per Manuscript vs. Isnor's Charm rewards is unestablished. Always save Master Emblems and Manuscripts for KvK prep scoring windows.
 
@@ -14844,7 +14861,7 @@ RECRUIT FOR 1625 (new tab under Resources, Dec 2026, #join): goal is for the who
 
 GIFT CODES: Gift codes provide free gems, speed-ups, and resources. Currently active: FIREFRIDAY (expires Mar 30 2026). Redeem at v2.kingshot.net/gift-codes/redeem (enter Player ID then paste code). Auto Redeem all codes at once: v2.kingshot.net/auto-redeem. Full active code list: v2.kingshot.net/gift-codes. New codes appear on official Kingshot Discord, social media, and kingshot.net. R4/R5 should post new codes in your alliance Discord #resources immediately when they drop.
 
-COMBAT MECHANICS (community model from StratGameSloth - youtube.com/@StratGameSloth; Kingshot has not published its formulas, so present sequence, percentages and math as a model to check against battle reports): Combat is a hidden simulation. Round-by-round sequence: (1) Troops deploy Infantry→Cavalry→Archers. (2) All attack the frontmost enemy line. Exception: 20% of Cavalry bypass frontline every round to snipe Archers directly - this is why your Archers die even when you win. (3) Lethality vs Health determines removals. (4) When a line hits zero, all attacks retarget the next line. (5) Repeat until one side has zero troops. STAT PRIORITY: S-tier = Lethality (kills units) and Health/HP (absorbs damage). A-tier = Defense. B-tier = Attack. Speed is fixed at 11 for all troops - currently useless. INVESTMENT ORDER depends on role - garrison leads and PvP frontline put Infantry Health first; joiners care most about troop tier, march capacity and the first-slot skill. For Bear Hunt and attack leaders: 1st Archer Lethality, 2nd Infantry Health (buff HP not Defense - infantry have more base HP than Defense so HP buffs give more raw survivability), 3rd Infantry Defense/Archer Attack, 4th Cavalry (higher if the main lineup leans on Cavalry). Charms boost Health+Lethality; Governor Gear covers Attack+Defense - choose based on what you need. BUFF MATH: Standard buffs (Gear, Charms, research, buildings) are additive. Special buffs (hero abilities, widgets, Kingdom titles, consumable 12h/24h boosts) are multiplicative. With 200% Standard and 40% Special: result is 320% not 240%. Stronger standard buffs = bigger special buff multiplier. Debuffs are negative special buffs = disproportionately powerful vs whales. CRITICAL CONSUMABLE RULE: Only rally leaders and garrison defenders should use 12h/24h buff consumables - rally joiners' consumables do NOTHING. RALLY LAWS: (1) The leader's three Heroes, gear, research, titles, consumables and rally weapon set the rally's stats. (2) Joiners bring troops plus the first Expedition skill of their first-slot Hero; their other Heroes and consumables add nothing. (3) Widgets only activate for the rally or garrison leader, not joiners. (4) Flat skill bonuses stack; proc-based abilities don't add linearly. TROOP RATIOS (starting points - the rally or garrison lead's call comes first): Bear Hunt/PvE = 10/10/80 (Infantry/Cavalry/Archer). Rally/City Attack = 45/25/30. PvP Defense = 55/20/25. CASUALTY TYPES: City attacks and certain PvP structures can cause permanent troop losses - avoid unless you are prepared to absorb them. Hunting beasts causes no permanent losses. Level 4 Outposts can cause permanent losses for both attacker and defender - check the tooltip before committing. RECOVERY: normal healing costs time and resources (never say it is free; some event battlefields heal free). Three separate pools: Infirmary wounded (heal, small batches with alliance help), overflow that may be recruitable at the Enlistment Office, and eligible KvK losses in Field Triage after the battle. Not everything is recoverable, never count troops twice, and check the live screen for percentages and deadlines. Empty Infirmary beds before war and stop before they overflow. Always verify current event rules in-game.
+COMBAT MECHANICS (community model from StratGameSloth - youtube.com/@StratGameSloth; Kingshot has not published its formulas, so present sequence, percentages and math as a model to check against battle reports): Combat is a hidden simulation. Round-by-round sequence: (1) Troops deploy Infantry→Cavalry→Archers. (2) All attack the frontmost enemy line. Exception: 20% of Cavalry bypass frontline every round to snipe Archers directly - this is why your Archers die even when you win. (3) Lethality vs Health determines removals. (4) When a line hits zero, all attacks retarget the next line. (5) Repeat until one side has zero troops. STAT PRIORITY: S-tier = Lethality (kills units) and Health/HP (absorbs damage). A-tier = Defense. B-tier = Attack. Speed is fixed at 11 for all troops - currently useless. INVESTMENT ORDER depends on role - garrison leads and PvP frontline put Infantry Health first; joiners care most about troop tier, march capacity and the first-slot skill. For Bear Hunt and attack leaders: 1st Archer Lethality, 2nd Infantry Health (buff HP not Defense - infantry have more base HP than Defense so HP buffs give more raw survivability), 3rd Infantry Defense/Archer Attack, 4th Cavalry (higher if the main lineup leans on Cavalry). Charms boost Health+Lethality; Governor Gear covers Attack+Defense - choose based on what you need. BUFF MATH: Standard buffs (Gear, Charms, research, buildings) are additive. Special buffs (hero abilities, widgets, Kingdom titles, consumable 12h/24h boosts) are multiplicative. With 200% Standard and 40% Special: result is 320% not 240%. Stronger standard buffs = bigger special buff multiplier. Debuffs are negative special buffs = disproportionately powerful vs whales. CRITICAL CONSUMABLE RULE: Only rally leaders and garrison defenders should use 12h/24h buff consumables - rally joiners' consumables do NOTHING. RALLY LAWS: (1) The leader's three Heroes, gear, research, titles, consumables and rally weapon set the rally's stats. (2) Joiners bring troops plus the first Expedition skill of their first-slot Hero; their other Heroes and consumables add nothing. (3) Widgets only activate for the rally or garrison leader, not joiners. (4) Flat skill bonuses stack; proc-based abilities don't add linearly. TROOP RATIOS (starting points - the rally or garrison lead's call comes first): Bear Hunt/PvE = 10/10/80 (Infantry/Cavalry/Archer). Rally/City Attack = 45/25/30. PvP Defense = 55/20/25. CASUALTY TYPES: City attacks and certain PvP structures can cause permanent troop losses - avoid unless you are prepared to absorb them. Hunting beasts causes no permanent losses. Level 4 Outposts can cause permanent losses for both attacker and defender - check the tooltip before committing. RECOVERY: normal healing costs time and resources (never say it is free; some event battlefields heal free). Three separate pools: Infirmary wounded (heal, small batches with alliance help), overflow at the Enlistment Office (official Help Center: recruits 70% of severely injured troops beyond Infirmary capacity, holds 4x Infirmary capacity, needs Loyalty, does NOT revive troops killed in battle), and eligible KvK losses in Field Triage after the battle. Not everything is recoverable, never count troops twice, and check the live screen for percentages and deadlines. Empty Infirmary beds before war and stop before they overflow. Always verify current event rules in-game.
 
 WAR ACADEMY (LIVE in Kingdom 1625, a KvK-priority kingdom): Long-term progression system centered on Truegold Dust; Dust becomes the bottleneck rather than speedups or resources. CONFIRMED REAL RESEARCH TREE (verified from in-game screenshots + v2.kingshot.net database) - identical 10-node structure per troop type (Archer/Infantry/Cavalry), only names change: Tier 1 Truegold Battalion (5 levels, +Deployment Capacity). Tier 2 Health node - Truegold Bracers/Shields/Farriery (8 levels, +Health) and Lethality node - Truegold Bows/Blades/Charge (8 levels, +Lethality). Tier 3 Truegold Legionaries (12 levels, +Rally Capacity). Tier 4 Attack node - Truegold Arrows/Mauls/Lances (12 levels, +Attack) and Defense node - Truegold Vests/Plating/Platecraft (12 levels, +Defense). Tier 5 Truegold Archer/Infantry/Cavalry (1 level, unlocks T11 troop). Tier 6 post-unlock trio: ...Healing (10 levels, reduces healing COST), ...Aid (10 levels, reduces healing TIME), ...Training (10 levels, reduces training cost). Exact per-level Bread/Wood/Stone/Iron/Gold/Dust costs are not tracked in this guide since they scale by level - direct players to the War Academy Calculator on v2.kingshot.net for precise costs. The in-guide Priority Table now uses these real node names (not generic placeholders) with this guide's own S/A/B/C strategic ratings layered on top - clarify those ratings are strategy opinion, not official rankings, if asked. TRUEGOLD DUST EXCHANGE RATES (community-sourced, cross-checked across multiple data sites, not official Kingshot documentation): Gold to Dust = 5,000 Gold per 1 Dust, capped at 20 exchanges/day (max 20 Dust/day). Truegold to Dust = 10 Truegold per 13 Dust, capped at 200 exchanges/day (max 2,600 Dust/day, requires 2,000 Truegold). Truegold exchange is far more efficient and is the recommended daily habit; Gold exchange is generally not worth using early since a large Gold cost is required later to actually unlock each T11 troop node itself. Missing a full week of Truegold exchanges can cost up to 18,200 Dust. GETTING STARTED ADVICE (Academy is live, not pre-launch prep anymore): spend Dust and speedups deliberately following the Progression Roadmap rather than randomly; rush T11 prerequisites first (Battalion -> stat nodes -> Legionaries -> stat nodes -> unlock, minimum Dust); still reserve some Dust for KvK per Kingdom Rule #1; commit to one troop branch at a time rather than splitting across all three; previously-finished Academy Research Speed/Healing Speed/Training Speed/March Capacity now actively saves time on every node; keep the daily Gold/Truegold-to-Dust exchange cap in use now that research is consuming Dust. KVK RESOURCE CONSERVATION (Kingdom 1625 prioritizes KvK): don't drain Dust and speedups on War Academy research right before a KvK prep window opens - T11 promotion during KvK's "Increase Power" stage draws on the same resources. Recommended pattern: start T11 promotion Day 1-2 of that stage, let the timer run naturally instead of rushing with speedups, claim around Day 4 - this banks the power points within the window while saving 2-3 days' worth of speedups for research instead. PRIORITY FRAMEWORK (this guide's own strategic tiers layered onto the real nodes, not official rankings): S-tier = Battalion, Lethality node, Legionaries, Attack node, T11 unlock. A-tier = Health node, Defense node. B-tier = Healing, Aid. C-tier = Training (lowest combat impact). PROGRESSION ROADMAP: Phase 1 rush T11 via prerequisites only, minimum Dust spent. Phase 2 max primary troop in order Attack > HP > Defense > Lethality > Health. Phase 3 improve rally performance - best for Rally Leaders. Phase 4 repeat Phase 2 order on second troop. Phase 5 mop up remaining nodes. ROLE PRIORITIES: Rally Leader = Infantry > Archers > Cavalry. PvP = Primary troop > Secondary troop > Utility. F2P = One troop only > Save Dust > Expand later. Low Spender = Primary troop > Utility > Secondary troop. Whale = Rush T11 > Max primary troop > Expand remaining branches. COMMON MISTAKES: spending all speedups before unlock, splitting Dust evenly across troop types, unlocking T11 without planning for higher healing costs, ignoring daily Dust opportunities, rushing every branch instead of focusing one troop, draining Dust right before a KvK prep window. COMMUNITY CONSENSUS: save speedups and Gold ahead of time, focus one troop branch, Attack/HP are highest early value, Dust is the long-term bottleneck, plan research around KvK.
 
@@ -15081,9 +15098,10 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
-  { date: '2026-12-27', label: 'Hero Database corrected: all 28 Heroes re-checked for generation, shard sources, skills and exclusive weapons. Epic and Rare Heroes have no Widgets, Amadeus is Gen 1 Infantry, and there is a new Joiners filter. The Governor Advisor uses the corrected data too.', link: '#heroes' },
+  { date: '2026-12-27', label: 'Hero Database corrected: all 28 Heroes re-checked for generation, shard sources, skills and exclusive weapons. Epic and Rare Heroes have no Widgets, Amadeus is Gen 1 Infantry, and there is a new Joiners filter. The Governor Advisor now knows which Heroes can\'t use general shards, and asks you to confirm instead of guessing when we have no star target.', link: '#heroes' },
   { date: '2026-12-27', label: 'Eternity\'s Reach rewritten: it is a 30-minute copper-gathering battlefield, not a stage event. New skill path table, a plan for each phase, and when to skip the center.', link: '#er' },
   { date: '2026-12-27', label: 'Healing and recovery fixed across the guide: normal healing is not free, and your Infirmary, the Enlistment Office and KvK Field Triage are three separate ways to get troops back.', link: '#combat' },
+  { date: '2026-12-27', label: 'Bear Hunt: new rally leader lineups for Gen 5, by how built your account is. Quinn is for leading on a budget, not for joining.', link: '#bear-hunt' },
   { date: '2026-12-27', label: 'New Recruit for 1625 tab - let\'s bring more active players to our kingdom together. Share our players\' videos with one button each for TikTok, Instagram, Discord, Telegram, LINE, World / Transfer Chat and more, or upload your own from any phone or computer - most video types work (every video is approved before it goes live).', link: '#join' },
   { date: '2026-12-25', label: 'Dig Solver upgrade: see how often each layout worked, report the ones that did or didn\'t, and save new maps when you finish a stage. It now checks every layout that shares your board\'s shape, and the ones that work steer your next dig.', link: '#wth-dig-solver' },
   { date: '2026-12-23', label: 'New Winter Treasure Hunt tab (Dec 22-28) - team rules, 12 free Snow Shovels a day, rewards for stages 1-20, a Dig Solver where you tap your board and get the next tile to try, and a Three-Team Planner that shows which team is closest to Master Sculptor.', link: '#winter-treasure-hunt' },
@@ -17546,138 +17564,142 @@ document.addEventListener('DOMContentLoaded', _loadGiftCodes);
 //  - exclusiveWeapon is null for every Epic and Rare Hero: they have none, so never recommend Widgets for them.
 //  - starTarget is what the Governor Advisor reads (numbers, or null = no star target). recommendedInvestment is display text only.
 //  - firstSkill is the only skill that counts when JOINING a rally. use = offense | defense | utility.
-//  - A rating of '-' means under review. Days are approximate and vary by kingdom.
+//  - generalShards false = general Mythic shards can't be used (Amadeus, Helga). They also can't unlock a Hero you don't own.
+//  - joiner = offense | defense: the first Expedition skill is useful when joining (drives the Joiners filter and the Advisor).
+//  - bearLeadRating / bearJoinRating are set only where we have both sides; bearRating is the better of the two.
+//  - Use the Hero's name, never he/she.
+//  - Ratings are editorial, not measured. Days are approximate and vary by kingdom.
 const HERO_DATA = [
   // ── GEN 1 ──
   {
     id: 'jabel', name: 'Jabel', generation: 1, rarity: 'Legendary',
     troopType: 'Cavalry', primaryRole: 'Rally', secondaryRole: 'Garrison',
-    acquisitionMethod: 'Sign-in gift, Path of Growth, Recruitment, Intel Missions, Hall of Heroes, Swordland Shop', releaseTiming: 'Base roster (Gen 1)',
+    acquisitionMethod: 'Sign-in gift, Path of Growth, Recruitment, Intel Missions, Hall of Heroes, Swordland Shop', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '⚔️',
     image: 'https://tactichub.github.io/KS/images/heroes/Jabel.jpg',
-    shortDescription: 'Gen 1 Cavalry Legendary most governors get for free. Her Expedition skills mix damage reduction, a damage proc, and squad-wide Lethality, so she works in attack or defense until a later Cavalry Hero is built.',
+    shortDescription: 'Gen 1 Cavalry Legendary most governors get for free. The Expedition skills mix damage reduction, a damage proc, and squad-wide Lethality, so Jabel works in attack or defense until a later Cavalry Hero is built.',
     strengths: ['Squad-wide Lethality (Youthful Rage)', 'Chance to halve damage taken for every squad', 'Free from the sign-in gift'],
-    weaknesses: ['Outscaled by Petra and later Cavalry Heroes once they are built', 'Two of her three skills are chance-based', 'Her exclusive weapon helps defenders, not rallies'],
+    weaknesses: ['Outscaled by Petra and later Cavalry Heroes once they are built', 'Two of the three Expedition skills are chance-based', 'The weapon\'s extra Expedition skill only counts when defending'],
     bestUses: ['Early Cavalry slot in rallies', 'Garrison Cavalry slot'],
     bestPairings: ['Amadeus or Helga (Infantry slot)', 'Marlin or Rosa (Archer slot)'],
     pvpRating: 'B', pveRating: 'C', bearRating: 'C', f2pRating: 'B',
     firstSkill: { name: 'Rally Flag', effect: 'Up to 40% chance to reduce damage taken by 50%, all squads', use: 'defense' },
     expeditionSkills: 'Rally Flag: up to 40% chance to reduce damage taken by 50%. Hero\'s Domain: 50% chance to deal up to 50% more damage. Youthful Rage: squads\' Lethality up to +25%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Banner of Faith', type: 'defender' },
-    widget: 'Banner of Faith - defender squads\' Lethality up to +15%. It works when defending, not when leading a rally.',
+    exclusiveWeapon: { name: 'Banner of Faith', skill: 'Divine Strength', type: 'defender', effect: 'defender squads\' Lethality up to +15%' },
+    widget: 'Banner of Faith. Always on: the weapon\'s own stats, which grow with its level. Conditional (Divine Strength): defender squads\' Lethality up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Low for rally leaders; situational for garrison leads',
     recommendedInvestment: { f2p: '3-star', midSpender: '4-star', whale: '5-star for garrison builds' },
     starTarget: { f2p: 3, midSpender: 4, whale: 5 },
-    notes: 'A solid free start. Move your Cavalry investment to Petra once she is built.',
+    notes: 'A solid free start. Move your Cavalry investment to Petra once Petra is built.',
     tags: ['Cavalry', 'Rally', 'Garrison', 'Early Game'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'quinn', name: 'Quinn', generation: 1, rarity: 'Epic',
-    troopType: 'Archer', primaryRole: 'Joiner', secondaryRole: 'Garrison',
-    acquisitionMethod: 'Recruitment, Intel Missions', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Archer', primaryRole: 'Joiner', secondaryRole: 'Garrison', joiner: 'defense',
+    acquisitionMethod: 'Recruitment, Intel Missions', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Quinn.jpg',
-    shortDescription: 'Gen 1 Epic Archer. Her first Expedition skill reduces damage taken, so she is a defensive joiner - not an offensive Bear Hunt joiner.',
-    strengths: ['First Expedition skill reduces damage for the whole rally', 'Easy to get', 'Also has a separate damage proc when she is in your own march'],
-    weaknesses: ['Her first skill adds no Bear Hunt damage', 'Replaced by Marlin, Rosa and later Legendary Archers'],
-    bestUses: ['Defensive joiner for garrisons', 'Early Archer slot in your own march'],
+    shortDescription: 'Gen 1 Epic Archer. The first Expedition skill reduces damage taken, so Quinn is a defensive joiner. As part of an early or budget rally leader\'s own march, the second skill also adds damage.',
+    strengths: ['First Expedition skill reduces damage for the whole rally', 'Precision Shot adds damage when Quinn is in your own march', 'Easy to get'],
+    weaknesses: ['Wrong pick for joining Bear Hunt - the first skill adds no damage', 'Replaced by Marlin, Rosa and later Legendary Archers'],
+    bestUses: ['Early or budget Archer slot when you lead rallies', 'Defensive joiner for garrisons'],
     bestPairings: ['Howard or Gordon (other defensive joiners)'],
-    pvpRating: '-', pveRating: '-', bearRating: '-', f2pRating: '-',
+    pvpRating: 'B', pveRating: 'B', bearRating: 'B', bearLeadRating: 'B', bearJoinRating: 'D', f2pRating: 'B',
     firstSkill: { name: 'Sixth Sense', effect: 'Damage taken reduced by up to 20%', use: 'defense' },
-    expeditionSkills: 'Sixth Sense: damage taken reduced by up to 20% at Lv. 5. Precision Shot: a separate damage proc that only counts in your own march.',
+    expeditionSkills: 'Sixth Sense: damage taken reduced by up to 20%. Precision Shot: 50% chance to deal up to 50% more damage - counts in your own march, not when joining.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
-    recommendedInvestment: { f2p: 'Raise stars only as far as Sixth Sense needs to reach Lv. 5 - check the star it needs in-game', midSpender: 'Same - the first Expedition skill is the goal', whale: 'Same - more stars are optional' },
+    recommendedInvestment: { f2p: 'Only if your garrison lead wants this joiner: 4-star gets Sixth Sense to Lv. 5', midSpender: 'Only if your garrison lead wants this joiner: 4-star gets Sixth Sense to Lv. 5', whale: 'Only if your garrison lead wants this joiner: 4-star gets Sixth Sense to Lv. 5' },
     starTarget: { f2p: null, midSpender: null, whale: null },
-    notes: 'Ratings are under review: the old ones assumed an Archer Lethality kit she does not have.',
+    notes: 'Bear lead B is for early-generation or budget rally leaders. Not a priority investment for an established Gen 5 governor.',
     tags: ['Archer', 'Joiner', 'Garrison', 'Early Game'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'howard', name: 'Howard', generation: 1, rarity: 'Epic',
-    troopType: 'Infantry', primaryRole: 'Joiner', secondaryRole: 'Garrison',
-    acquisitionMethod: 'Recruitment, Conquest, Intel Missions', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Infantry', primaryRole: 'Joiner', secondaryRole: 'Garrison', joiner: 'defense',
+    acquisitionMethod: 'Recruitment, Conquest, Intel Missions', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🐴',
     image: 'https://tactichub.github.io/KS/images/heroes/Howard.jpg',
-    shortDescription: 'Gen 1 Epic Infantry. His first Expedition skill cuts damage taken, which makes him a useful early frontline and defensive joiner.',
+    shortDescription: 'Gen 1 Epic Infantry. The first Expedition skill cuts damage taken, which makes Howard a useful early frontline and defensive joiner.',
     strengths: ['First Expedition skill reduces damage for the whole rally', 'Weaken lowers enemy Attack', 'Easy to get'],
     weaknesses: ['No offensive value for Bear Hunt', 'Replaced by Legendary Infantry as a lead'],
     bestUses: ['Defensive joiner for garrisons', 'Early Infantry slot', 'Alliance Championship garrison formation'],
     bestPairings: ['Gordon (Health)', 'Quinn (damage reduction)'],
     pvpRating: 'D', pveRating: 'C', bearRating: 'D', f2pRating: 'B',
     firstSkill: { name: 'Defenders\' Edge', effect: 'Damage taken reduced by up to 20%', use: 'defense' },
-    expeditionSkills: 'Defenders\' Edge: squad damage taken reduced by up to 20%. Weaken: lowers enemy Attack.',
+    expeditionSkills: 'Defenders\' Edge: damage taken reduced by up to 20%. Weaken: enemy squads\' Attack reduced by up to 20% - counts in your own march, not when joining.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
-    recommendedInvestment: { f2p: 'Raise stars only as far as Defenders\' Edge needs to reach Lv. 5 - check the star it needs in-game', midSpender: 'Same - the first Expedition skill is the goal', whale: 'Same - more stars are optional' },
+    recommendedInvestment: { f2p: 'Only if your garrison lead wants this joiner: 4-star gets Defenders\' Edge to Lv. 5', midSpender: 'Only if your garrison lead wants this joiner: 4-star gets Defenders\' Edge to Lv. 5', whale: 'Only if your garrison lead wants this joiner: 4-star gets Defenders\' Edge to Lv. 5' },
     starTarget: { f2p: null, midSpender: null, whale: null },
     notes: 'Cheap to build and still useful when a garrison lead asks for defensive joiners.',
     tags: ['Infantry', 'Joiner', 'Garrison', 'Early Game', 'Free'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'chenko', name: 'Chenko', generation: 1, rarity: 'Epic',
-    troopType: 'Cavalry', primaryRole: 'Joiner', secondaryRole: 'Bear',
-    acquisitionMethod: 'Path of Growth, Recruitment, Intel Missions', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Cavalry', primaryRole: 'Joiner', secondaryRole: 'Bear', joiner: 'offense',
+    acquisitionMethod: 'Path of Growth, Recruitment, Intel Missions', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🎯',
     image: 'https://tactichub.github.io/KS/images/heroes/Chenko.jpg',
-    shortDescription: 'One of the best offensive joiners in the game. Put him in the first (left) slot and his first Expedition skill raises Lethality for the whole rally.',
+    shortDescription: 'One of the best offensive joiners in the game. Put Chenko in the first (left) slot and the first Expedition skill raises Lethality for the whole rally.',
     strengths: ['First Expedition skill gives all squads up to +25% Lethality', 'Cheap to build', 'Useful in Bear Hunt and attack rallies at any kingdom age'],
     weaknesses: ['Only the first Expedition skill counts when joining', 'Not a long-term rally lead'],
     bestUses: ['First-slot Hero when joining Bear Hunt rallies', 'First-slot Hero when joining attack rallies'],
     bestPairings: ['Interchangeable joiners: Yeonwoo (Lethality), Amane (Attack), Amadeus (Lethality)'],
-    pvpRating: 'A', pveRating: 'S', bearRating: 'S', f2pRating: 'S',
+    pvpRating: 'A', pveRating: 'S', bearRating: 'S', bearJoinRating: 'S', f2pRating: 'S',
     firstSkill: { name: 'Stand of Arms', effect: 'All squads\' Lethality up to +25%', use: 'offense' },
-    expeditionSkills: 'Stand of Arms: all squads\' Lethality up to +25%. Shield Wall: separate damage reduction that only counts in your own march.',
+    expeditionSkills: 'Stand of Arms: all squads\' Lethality up to +25%. Shield Wall: damage taken reduced by up to 20% - counts in your own march, not when joining.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
-    recommendedInvestment: { f2p: 'Raise stars only as far as Stand of Arms needs to reach Lv. 5 - check the star it needs in-game', midSpender: 'Same - the first Expedition skill is the goal', whale: 'Same - more stars are optional' },
-    starTarget: { f2p: null, midSpender: null, whale: null },
+    recommendedInvestment: { f2p: '4-star, then Stand of Arms to Lv. 5', midSpender: '4-star, then Stand of Arms to Lv. 5', whale: '4-star, then Stand of Arms to Lv. 5' },
+    starTarget: { f2p: 4, midSpender: 4, whale: 4 },
     notes: 'Every governor who joins rallies should have this skill at Lv. 5.',
     tags: ['Cavalry', 'Joiner', 'Bear', 'F2P Friendly', 'Long-Term Viable'],
-    evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'gordon', name: 'Gordon', generation: 1, rarity: 'Epic',
-    troopType: 'Cavalry', primaryRole: 'Joiner', secondaryRole: 'Garrison',
-    acquisitionMethod: 'Recruitment, Intel Missions, Alliance Championship Store', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Cavalry', primaryRole: 'Joiner', secondaryRole: 'Garrison', joiner: 'defense',
+    acquisitionMethod: 'Recruitment, Intel Missions, Alliance Championship Store', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🛡️',
     image: 'https://tactichub.github.io/KS/images/heroes/Gordon.jpg',
     shortDescription: 'Gen 1 Epic Cavalry whose first Expedition skill raises Health for every squad. A good defensive joiner.',
     strengths: ['First Expedition skill gives all squads up to +25% Health', 'Easy to get', 'Fits garrison defense'],
-    weaknesses: ['His Attack skill is not his first skill, so it does not count when joining', 'No Bear Hunt value'],
+    weaknesses: ['The Attack skill comes second, so it does not count when joining', 'No Bear Hunt value'],
     bestUses: ['Defensive joiner for garrisons', 'Alliance Championship garrison formation'],
     bestPairings: ['Howard (damage reduction)', 'Quinn (damage reduction)'],
     pvpRating: 'B', pveRating: 'C', bearRating: 'D', f2pRating: 'B',
     firstSkill: { name: 'Super Nutrients', effect: 'All squads\' Health up to +25%', use: 'defense' },
-    expeditionSkills: 'Super Nutrients: all squads\' Health up to +25%. Trash Talk: a separate Attack skill that only counts in your own march.',
+    expeditionSkills: 'Super Nutrients: all squads\' Health up to +25%. Trash Talk: all squads\' Attack up to +25% - counts in your own march, not when joining.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
-    recommendedInvestment: { f2p: 'Raise stars only as far as Super Nutrients needs to reach Lv. 5 - check the star it needs in-game', midSpender: 'Same - the first Expedition skill is the goal', whale: 'Same - more stars are optional' },
+    recommendedInvestment: { f2p: 'Only if your garrison lead wants this joiner: 4-star gets Super Nutrients to Lv. 5', midSpender: 'Only if your garrison lead wants this joiner: 4-star gets Super Nutrients to Lv. 5', whale: 'Only if your garrison lead wants this joiner: 4-star gets Super Nutrients to Lv. 5' },
     starTarget: { f2p: null, midSpender: null, whale: null },
-    notes: 'Bring him when the garrison lead asks for Health.',
+    notes: 'Bring Gordon when the garrison lead asks for Health.',
     tags: ['Cavalry', 'Joiner', 'Garrison', 'Defense', 'KvK'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'seth', name: 'Seth', generation: 1, rarity: 'Rare',
     troopType: 'Infantry', primaryRole: 'Gathering', secondaryRole: 'Development',
-    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)',
+    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🗡️',
     image: 'https://tactichub.github.io/KS/images/heroes/Seth.jpg',
@@ -17686,48 +17708,48 @@ const HERO_DATA = [
     weaknesses: ['No combat Expedition value', 'Not worth premium shards or general Hero shards'],
     bestUses: ['Lead a gathering march on Iron tiles', 'Development tasks'],
     bestPairings: ['The other gathering Heroes: Seth (Iron), Olive (Bread), Forrest (Wood), Edwin (Stone)'],
-    pvpRating: '-', pveRating: 'C', bearRating: 'D', f2pRating: 'C',
-    firstSkill: { name: 'Iron gathering', effect: 'Improves Iron gathering and production', use: 'utility' },
-    expeditionSkills: 'Utility skills: improve Iron gathering and production. They add nothing in combat.',
+    pvpRating: 'D', pveRating: 'D', bearRating: 'D', bearLeadRating: 'D', bearJoinRating: 'D', f2pRating: 'B',
+    firstSkill: { name: 'Burnished Iron', effect: 'Town Iron output up to +25%', use: 'utility' },
+    expeditionSkills: 'Burnished Iron: Town Iron output up to +25%. Craftsmanship: Iron gathering speed up to +25%. Neither helps in combat.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
     recommendedInvestment: { f2p: 'Gathering skills only', midSpender: 'Gathering skills only', whale: 'Gathering skills only' },
     starTarget: { f2p: 0, midSpender: 0, whale: 0 },
-    notes: 'Send on Iron tiles. Save shards for the Heroes you fight with.',
+    notes: 'Send on Iron tiles. F2P B reflects gathering value, not combat strength.',
     tags: ['Infantry', 'Gathering', 'Development', 'Early Game'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'diana', name: 'Diana', generation: 1, rarity: 'Epic',
     troopType: 'Archer', primaryRole: 'Hunting', secondaryRole: 'Development',
-    acquisitionMethod: 'Desert Trial, Epic shard sources', releaseTiming: 'Base roster (Gen 1)',
+    acquisitionMethod: 'Desert Trial', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Diana.jpg',
-    shortDescription: 'Gen 1 Epic Archer for hunting. She lowers the stamina cost of hunts and speeds up hunting marches - she is not a PvP or Bear Hunt damage Hero.',
-    strengths: ['Hunting stamina cost reduced by 10-20%', 'Faster hunting marches', 'Free shards from Desert Trial'],
-    weaknesses: ['Her hunting skills do nothing in PvP or Bear Hunt', 'Not a combat joiner'],
+    shortDescription: 'Gen 1 Epic Archer for hunting. Diana lowers stamina cost and speeds up hunting marches - not a PvP or Bear Hunt damage Hero.',
+    strengths: ['Stamina cost reduced by up to 20%', 'Hunting march speed up to +100%', 'Free shards from Desert Trial'],
+    weaknesses: ['The hunting skills do nothing in PvP or Bear Hunt', 'Not a combat joiner'],
     bestUses: ['Beast and Terror hunts', 'Stamina-saving in hunting events'],
-    bestPairings: ['Use her on hunting marches, not in a combat lineup'],
-    pvpRating: '-', pveRating: 'B', bearRating: 'D', f2pRating: 'B',
-    firstSkill: { name: 'Iron Constitution', effect: 'Hunting stamina cost reduced by 10-20%', use: 'utility' },
-    expeditionSkills: 'Iron Constitution: hunting stamina cost reduced by 10-20% depending on level. Quick Paced: faster hunting march speed.',
+    bestPairings: ['Best on hunting marches, not in a combat lineup'],
+    pvpRating: 'D', pveRating: 'A', bearRating: 'D', bearLeadRating: 'D', bearJoinRating: 'D', f2pRating: 'A',
+    firstSkill: { name: 'Iron Constitution', effect: 'Stamina cost reduced by up to 20%', use: 'utility' },
+    expeditionSkills: 'Iron Constitution: Governor Stamina cost reduced by up to 20%. Quick Paced: hunting march speed up to +100%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
     recommendedInvestment: { f2p: 'Free event shards only, over time', midSpender: 'Free event shards only, over time', whale: 'Free event shards only, over time' },
     starTarget: { f2p: null, midSpender: null, whale: null },
-    notes: 'Once she is maxed, surplus shards can go to the Champagne Fair.',
+    notes: 'PvE A reflects hunting value, not combat strength. After max stars, surplus shards can go to the Champagne Fair.',
     tags: ['Archer', 'Hunting', 'Development', 'F2P Friendly'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'yeonwoo', name: 'Yeonwoo', generation: 1, rarity: 'Epic',
-    troopType: 'Archer', primaryRole: 'Joiner', secondaryRole: 'Bear',
-    acquisitionMethod: 'Recruitment, Oasis & Beyond', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Archer', primaryRole: 'Joiner', secondaryRole: 'Bear', joiner: 'offense',
+    acquisitionMethod: 'Recruitment, Oasis & Beyond', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Yeonwoo.jpg',
@@ -17736,23 +17758,23 @@ const HERO_DATA = [
     weaknesses: ['Only the first Expedition skill counts when joining', 'Not a long-term rally lead'],
     bestUses: ['First-slot Hero when joining Bear Hunt rallies', 'First-slot Hero when joining attack rallies'],
     bestPairings: ['Interchangeable joiners: Chenko (Lethality), Amane (Attack), Amadeus (Lethality)'],
-    pvpRating: 'B', pveRating: 'S', bearRating: 'S', f2pRating: 'S',
+    pvpRating: 'B', pveRating: 'S', bearRating: 'S', bearJoinRating: 'S', f2pRating: 'S',
     firstSkill: { name: 'On Guard', effect: 'All squads\' Lethality up to +25%', use: 'offense' },
     expeditionSkills: 'On Guard: all squads\' Lethality up to +25%. Well-Traveled: research speed (utility).',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
-    recommendedInvestment: { f2p: 'Raise stars only as far as On Guard needs to reach Lv. 5 - check the star it needs in-game', midSpender: 'Same - the first Expedition skill is the goal', whale: 'Same - more stars are optional' },
-    starTarget: { f2p: null, midSpender: null, whale: null },
+    recommendedInvestment: { f2p: '4-star, then On Guard to Lv. 5', midSpender: '4-star, then On Guard to Lv. 5', whale: '4-star, then On Guard to Lv. 5' },
+    starTarget: { f2p: 4, midSpender: 4, whale: 4 },
     notes: 'A second Lethality joiner lets you send two good joining marches.',
     tags: ['Archer', 'Joiner', 'Bear', 'F2P Friendly', 'Long-Term Viable'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026'
   },
   {
     id: 'amane', name: 'Amane', generation: 1, rarity: 'Epic',
-    troopType: 'Archer', primaryRole: 'Joiner', secondaryRole: 'Bear',
-    acquisitionMethod: 'Recruitment, Oasis & Beyond', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Archer', primaryRole: 'Joiner', secondaryRole: 'Bear', joiner: 'offense',
+    acquisitionMethod: 'Recruitment, Oasis & Beyond', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '✨',
     image: 'https://tactichub.github.io/KS/images/heroes/Amane.jpg',
@@ -17761,23 +17783,23 @@ const HERO_DATA = [
     weaknesses: ['Only the first Expedition skill counts when joining', 'Not a long-term rally lead'],
     bestUses: ['First-slot Hero when joining Bear Hunt rallies', 'First-slot Hero when joining attack rallies'],
     bestPairings: ['Interchangeable joiners: Chenko (Lethality), Yeonwoo (Lethality), Amadeus (Lethality)'],
-    pvpRating: 'B', pveRating: 'A', bearRating: 'A', f2pRating: 'A',
+    pvpRating: 'B', pveRating: 'A', bearRating: 'A', bearJoinRating: 'A', f2pRating: 'A',
     firstSkill: { name: 'Tri-Phalanx', effect: 'All squads\' Attack up to +25%', use: 'offense' },
     expeditionSkills: 'Tri-Phalanx: all squads\' Attack up to +25%. Exorcism: faster Infirmary healing (utility).',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
-    recommendedInvestment: { f2p: 'Raise stars only as far as Tri-Phalanx needs to reach Lv. 5 - check the star it needs in-game', midSpender: 'Same - the first Expedition skill is the goal', whale: 'Same - more stars are optional' },
-    starTarget: { f2p: null, midSpender: null, whale: null },
+    recommendedInvestment: { f2p: '4-star, then Tri-Phalanx to Lv. 5', midSpender: '4-star, then Tri-Phalanx to Lv. 5', whale: '4-star, then Tri-Phalanx to Lv. 5' },
+    starTarget: { f2p: 4, midSpender: 4, whale: 4 },
     notes: 'Good third joiner after Chenko and Yeonwoo.',
     tags: ['Archer', 'Joiner', 'Bear', 'F2P Friendly'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026'
   },
   {
     id: 'fahd', name: 'Fahd', generation: 1, rarity: 'Epic',
-    troopType: 'Cavalry', primaryRole: 'Joiner', secondaryRole: 'Garrison',
-    acquisitionMethod: 'Recruitment, Oasis & Beyond', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Cavalry', primaryRole: 'Joiner', secondaryRole: 'Garrison', joiner: 'defense',
+    acquisitionMethod: 'Recruitment, Oasis & Beyond', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🛡️',
     image: 'https://tactichub.github.io/KS/images/heroes/Fahd.jpg',
@@ -17786,98 +17808,98 @@ const HERO_DATA = [
     weaknesses: ['No Lethality kit', 'No Bear Hunt value - the Bear deals no return damage'],
     bestUses: ['Defensive joiner for garrisons', 'Solo hunting march speed'],
     bestPairings: ['Howard or Quinn (damage reduction)', 'Gordon (Health)'],
-    pvpRating: '-', pveRating: 'B', bearRating: 'C', f2pRating: 'B',
+    pvpRating: 'B', pveRating: 'B', bearRating: 'D', bearLeadRating: 'D', bearJoinRating: 'D', f2pRating: 'B',
     firstSkill: { name: 'Desert Eclipse', effect: 'Enemy squads\' damage reduced by up to 20%', use: 'defense' },
     expeditionSkills: 'Desert Eclipse: enemy squads\' damage dealt reduced by up to 20%. Pathfinder: solo hunting march speed up to +100%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
     widgetPriority: 'None',
-    recommendedInvestment: { f2p: 'Raise stars only as far as Desert Eclipse needs to reach Lv. 5 - check the star it needs in-game', midSpender: 'Same - the first Expedition skill is the goal', whale: 'Same - more stars are optional' },
+    recommendedInvestment: { f2p: 'Only if your garrison lead wants this joiner: 4-star gets Desert Eclipse to Lv. 5', midSpender: 'Only if your garrison lead wants this joiner: 4-star gets Desert Eclipse to Lv. 5', whale: 'Only if your garrison lead wants this joiner: 4-star gets Desert Eclipse to Lv. 5' },
     starTarget: { f2p: null, midSpender: null, whale: null },
-    notes: 'PvP rating is under review: the old one assumed a Cavalry Lethality kit he does not have.',
+    notes: 'Useful when a garrison lead wants less incoming damage. Skip for Bear Hunt.',
     tags: ['Cavalry', 'Joiner', 'Garrison', 'Hunting'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'saul', name: 'Saul', generation: 1, rarity: 'Legendary',
-    troopType: 'Archer', primaryRole: 'Garrison', secondaryRole: 'Development',
-    acquisitionMethod: 'Hero Roulette, Daily Deals, Hall of Heroes, Swordland Shop', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Archer', primaryRole: 'Garrison', secondaryRole: 'Development', joiner: 'defense',
+    acquisitionMethod: 'Hero Roulette, Daily Deals, Hall of Heroes, Swordland Shop', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🎯',
     image: 'https://tactichub.github.io/KS/images/heroes/Saul.jpg',
-    shortDescription: 'Gen 1 Archer Legendary for defense and city building. He raises squad Defense and Health, adds Lethality, and makes construction faster and cheaper.',
-    strengths: ['Squad Defense and Health from his first Expedition skill', 'Squad-wide Lethality (Positional Battler)', 'Construction speed and cost bonuses'],
-    weaknesses: ['No Beast Damage skill - he is not a Bear Hunt specialist', 'His exclusive weapon helps defenders, not rallies'],
-    bestUses: ['Garrison Archer slot', 'Construction bonus before planned building upgrades'],
+    shortDescription: 'Gen 1 Archer Legendary for defense and city building. Saul raises squad Defense and Health, adds Lethality, and makes construction faster and cheaper.',
+    strengths: ['Squad Defense and Health from the first Expedition skill', 'Squad-wide Lethality (Positional Battler)', 'Construction speed and cost bonuses'],
+    weaknesses: ['No Beast Damage skill - not a Bear Hunt specialist', 'The weapon\'s extra Expedition skill only counts when defending'],
+    bestUses: ['Garrison Archer slot', 'Construction bonus before planned building upgrades', 'Archer slot for an early-generation rally leader'],
     bestPairings: ['Helga or Eric (Infantry slot)', 'Jabel or Hilde (Cavalry slot)'],
-    pvpRating: 'C', pveRating: '-', bearRating: '-', f2pRating: 'B',
+    pvpRating: 'C', pveRating: 'B', bearRating: 'B', bearLeadRating: 'B', bearJoinRating: 'D', f2pRating: 'B',
     firstSkill: { name: 'Taskforce Training', effect: 'Squad Defense up to +10% and Health up to +15%', use: 'defense' },
     expeditionSkills: 'Taskforce Training: squad Defense up to +10% and Health up to +15%. Resourceful: construction speed up to +15% and cost down by up to 15%. Positional Battler: squad Lethality up to +25%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Rabbitgear Cannon', type: 'defender' },
-    widget: 'Rabbitgear Cannon - defender squads\' Attack up to +15%. It works when defending, not in Bear Hunt.',
+    exclusiveWeapon: { name: 'Rabbitgear Cannon', skill: 'Defend to Attack', type: 'defender', effect: 'defender squads\' Attack up to +15%' },
+    widget: 'Rabbitgear Cannon. Always on: the weapon\'s own stats, which grow with its level. Conditional (Defend to Attack): defender squads\' Attack up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Low - only for dedicated garrison Archer builds',
-    recommendedInvestment: { f2p: 'Under review', midSpender: 'Under review', whale: 'Under review' },
-    starTarget: { f2p: null, midSpender: null, whale: null },
-    notes: 'PvE and Bear ratings and the star target are under review: the old ones assumed a Beast Damage skill he does not have.',
+    recommendedInvestment: { f2p: 'No new shards at Gen 5 by default', midSpender: 'No new shards at Gen 5 by default', whale: 'No new shards at Gen 5 by default' },
+    starTarget: { f2p: 0, midSpender: 0, whale: 0 },
+    notes: 'Early-generation rally leaders can aim for 4-star (Lv. 5 skills). At Gen 5, only invest if you use Saul as a dedicated garrison Hero. Do not use for Bear Hunt joining.',
     tags: ['Archer', 'Garrison', 'Development'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'helga', name: 'Helga', generation: 1, rarity: 'Legendary',
     troopType: 'Infantry', primaryRole: 'Rally', secondaryRole: 'Garrison',
-    acquisitionMethod: 'First purchase, VIP packs', releaseTiming: 'Base roster (Gen 1)',
+    acquisitionMethod: 'First purchase, VIP packs', releaseTiming: 'Base roster (Gen 1)', generalShards: false,
     availableNow: true,
     emoji: '⚔️',
     image: 'https://tactichub.github.io/KS/images/heroes/Helga.jpg',
-    shortDescription: 'Gen 1 Infantry Legendary with squad-wide Attack, squad-wide Lethality, and a chance to halve damage taken. Strong as the Infantry slot when she starts the rally.',
-    strengths: ['Squad-wide Attack and Lethality, up to +25% each', 'Chance to halve damage taken for every squad', 'Exclusive weapon adds Lethality to rallies she starts'],
-    weaknesses: ['Comes from paid packs', 'Her weapon bonus only counts when she starts the rally'],
+    shortDescription: 'Gen 1 Infantry Legendary with squad-wide Attack, squad-wide Lethality, and a chance to halve damage taken. A strong Infantry slot for a rally leader.',
+    strengths: ['Squad-wide Attack and Lethality, up to +25% each', 'Chance to halve damage taken for every squad', 'Weapon adds Lethality to rallies Helga starts'],
+    weaknesses: ['Shards come from paid packs', 'General Mythic shards cannot be used on Helga', 'The weapon\'s extra rally skill only counts when this Hero starts the rally'],
     bestUses: ['Infantry slot for a rally leader', 'Frontline in your own march'],
     bestPairings: ['Jabel or Petra (Cavalry slot)', 'Marlin or Rosa (Archer slot)'],
     pvpRating: 'A', pveRating: 'C', bearRating: 'C', f2pRating: 'B',
     firstSkill: { name: 'Oath of Guardian', effect: 'Up to 40% chance to reduce damage taken by 50%, all squads', use: 'defense' },
     expeditionSkills: 'Oath of Guardian: up to 40% chance to reduce damage taken by 50%. Echoes of Valhalla: squads\' Attack up to +25%. Nature\'s Balance: squads\' Lethality up to +25%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Bands of Tyre', type: 'rally' },
-    widget: 'Bands of Tyre - Rally Squads\' Lethality up to +15% when Helga starts the rally. Nearby allies do not matter.',
-    widgetPriority: 'Medium - for governors who lead rallies with her',
-    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus her weapon if you lead rallies with her' },
+    exclusiveWeapon: { name: 'Bands of Tyre', skill: 'Zeal', type: 'rally', effect: 'Rally Squads\' Lethality up to +15%' },
+    widget: 'Bands of Tyre. Always on: the weapon\'s own stats, which grow with its level. Conditional (Zeal): Rally Squads\' Lethality up to +15%, only when Helga starts the rally. The Conquest skill is separate.',
+    widgetPriority: 'Medium if Helga leads your rallies',
+    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus the weapon if Helga leads your rallies' },
     starTarget: { f2p: 4, midSpender: 5, whale: 5 },
-    notes: 'Her bonuses apply to the squads in her own battle. She has no aura for nearby alliance members.',
+    notes: 'All bonuses apply to squads in the same battle. There is no aura for nearby alliance members.',
     tags: ['Infantry', 'Rally', 'Garrison', 'KvK', 'Long-Term Viable'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'amadeus', name: 'Amadeus', generation: 1, rarity: 'Legendary',
-    troopType: 'Infantry', primaryRole: 'Rally', secondaryRole: 'Joiner',
-    acquisitionMethod: 'Hall of Governors (Gen 1), VIP packs', releaseTiming: 'Base roster (Gen 1)',
+    troopType: 'Infantry', primaryRole: 'Rally', secondaryRole: 'Joiner', joiner: 'offense',
+    acquisitionMethod: 'Hall of Governors (Gen 1), VIP packs', releaseTiming: 'Base roster (Gen 1)', generalShards: false,
     availableNow: true,
     emoji: '🎖️',
     image: 'https://tactichub.github.io/KS/images/heroes/Amadeus.jpg',
-    shortDescription: 'Gen 1 Infantry Legendary and one of the strongest rally leads in the game: squad-wide Lethality and Attack, a damage proc, and an account-wide bonus that works even when he stays home.',
-    strengths: ['Squad-wide Lethality and Attack, up to +25% each', 'Born Leader talent boosts all deployed troops even when he is not marching', 'Exclusive weapon adds Attack to rallies he starts', 'Also a top joiner - his first skill is Lethality'],
-    weaknesses: ['Not in the normal Hero Roulette', 'Hard to star up without spending'],
+    shortDescription: 'Gen 1 Infantry Legendary and one of the strongest rally leads in the game: squad-wide Lethality and Attack, a damage proc, and an account-wide bonus that works even outside the march.',
+    strengths: ['Squad-wide Lethality and Attack, up to +25% each', 'Born Leader talent boosts all deployed troops even when Amadeus is not marching', 'Weapon adds Attack to rallies Amadeus starts', 'Also a top joiner - the first skill is Lethality'],
+    weaknesses: ['General Mythic shards cannot be used on Amadeus', 'Not in the normal Hero Roulette, and hard to star up without spending', 'The weapon\'s extra rally skill only counts when this Hero starts the rally'],
     bestUses: ['Infantry slot for a rally leader', 'First-slot Hero when joining rallies', 'KvK attack rallies'],
     bestPairings: ['Petra (Cavalry slot)', 'Marlin or Rosa (Archer slot)'],
-    pvpRating: 'S', pveRating: 'B', bearRating: '-', f2pRating: 'B',
+    pvpRating: 'S', pveRating: 'A', bearRating: 'S', bearLeadRating: 'S', bearJoinRating: 'S', f2pRating: 'B',
     firstSkill: { name: 'Battle Ready', effect: 'All squads\' Lethality up to +25%', use: 'offense' },
-    expeditionSkills: 'Battle Ready: squads\' Lethality up to +25%. Way of the Blade: squads\' Attack up to +25%. Unrighteous Strike: up to 40% chance to deal 50% more damage. Talent - Born Leader: Lethality and Health for all deployed troops, up to +15% with stars, even when he is not in the march.',
+    expeditionSkills: 'Battle Ready: squads\' Lethality up to +25%. Way of the Blade: squads\' Attack up to +25%. Unrighteous Strike: up to 40% chance to deal 50% more damage. Talent - Born Leader: Lethality and Health for all deployed troops, up to +15% with stars, even outside the march.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Aegis of Fate', type: 'rally' },
-    widget: 'Aegis of Fate - Rally Squad\'s Attack up to +15% when Amadeus starts the rally.',
+    exclusiveWeapon: { name: 'Aegis of Fate', skill: 'Discernment', type: 'rally', effect: 'Rally Squad\'s Attack up to +15%' },
+    widget: 'Aegis of Fate. Always on: the weapon\'s own stats, which grow with its level. Conditional (Discernment): Rally Squad\'s Attack up to +15%, only when Amadeus starts the rally. The Conquest skill is separate.',
     widgetPriority: 'High if you lead rallies; low if you only join',
-    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus his weapon if you lead rallies' },
+    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus the weapon if you lead rallies' },
     starTarget: { f2p: 4, midSpender: 5, whale: 5 },
-    notes: 'Bear rating is under review: the old one said he was not a Bear Hunt pick, but his Lethality first skill is on our joiner list.',
+    notes: 'Only Amadeus shards work here. Never plan general Mythic shards for this Hero.',
     tags: ['Infantry', 'Rally', 'Joiner', 'PvP', 'S-Tier', 'Long-Term Viable', 'KvK'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'olive', name: 'Olive', generation: 1, rarity: 'Rare',
     troopType: 'Archer', primaryRole: 'Gathering', secondaryRole: 'Development',
-    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)',
+    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Olive.jpg',
@@ -17887,8 +17909,8 @@ const HERO_DATA = [
     bestUses: ['Lead a gathering march on Bread tiles', 'Development tasks'],
     bestPairings: ['The other gathering Heroes: Seth (Iron), Olive (Bread), Forrest (Wood), Edwin (Stone)'],
     pvpRating: 'D', pveRating: 'C', bearRating: 'D', f2pRating: 'C',
-    firstSkill: { name: 'Bread gathering', effect: 'Improves Bread gathering and production', use: 'utility' },
-    expeditionSkills: 'Utility skills: improve Bread gathering and production. They add nothing in combat.',
+    firstSkill: { name: 'Green Thumb', effect: 'Town Mill output up to +25%', use: 'utility' },
+    expeditionSkills: 'Green Thumb: Town Mill output up to +25%. Forager\'s Luck: Bread gathering speed up to +25%. Neither helps in combat.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
@@ -17897,12 +17919,12 @@ const HERO_DATA = [
     starTarget: { f2p: 0, midSpender: 0, whale: 0 },
     notes: 'Send on Bread tiles. Save shards for the Heroes you fight with.',
     tags: ['Archer', 'Gathering', 'Development', 'Early Game'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'forrest', name: 'Forrest', generation: 1, rarity: 'Rare',
     troopType: 'Infantry', primaryRole: 'Gathering', secondaryRole: 'Development',
-    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)',
+    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🌿',
     image: 'https://tactichub.github.io/KS/images/heroes/Forrest.jpg',
@@ -17912,8 +17934,8 @@ const HERO_DATA = [
     bestUses: ['Lead a gathering march on Wood tiles', 'Development tasks'],
     bestPairings: ['The other gathering Heroes: Seth (Iron), Olive (Bread), Forrest (Wood), Edwin (Stone)'],
     pvpRating: 'D', pveRating: 'C', bearRating: 'D', f2pRating: 'C',
-    firstSkill: { name: 'Wood gathering', effect: 'Improves Wood gathering and production', use: 'utility' },
-    expeditionSkills: 'Utility skills: improve Wood gathering and production. They add nothing in combat.',
+    firstSkill: { name: 'Woodland Inheritor', effect: 'Town Sawmill output up to +25%', use: 'utility' },
+    expeditionSkills: 'Woodland Inheritor: Town Sawmill output up to +25%. Master Woodcutter: Wood gathering speed up to +25%. Neither helps in combat.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
@@ -17922,12 +17944,12 @@ const HERO_DATA = [
     starTarget: { f2p: 0, midSpender: 0, whale: 0 },
     notes: 'Send on Wood tiles. Save shards for the Heroes you fight with.',
     tags: ['Infantry', 'Gathering', 'Development', 'Early Game'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'edwin', name: 'Edwin', generation: 1, rarity: 'Rare',
     troopType: 'Cavalry', primaryRole: 'Gathering', secondaryRole: 'Development',
-    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)',
+    acquisitionMethod: 'Recruitment, Intel Missions, Conquest', releaseTiming: 'Base roster (Gen 1)', generalShards: true,
     availableNow: true,
     emoji: '🗡️',
     image: 'https://tactichub.github.io/KS/images/heroes/Edwin.jpg',
@@ -17937,8 +17959,8 @@ const HERO_DATA = [
     bestUses: ['Lead a gathering march on Stone tiles', 'Development tasks'],
     bestPairings: ['The other gathering Heroes: Seth (Iron), Olive (Bread), Forrest (Wood), Edwin (Stone)'],
     pvpRating: 'D', pveRating: 'C', bearRating: 'D', f2pRating: 'B',
-    firstSkill: { name: 'Stone gathering', effect: 'Improves Stone gathering and production', use: 'utility' },
-    expeditionSkills: 'Utility skills: improve Stone gathering and production. They add nothing in combat.',
+    firstSkill: { name: 'Demolitions Expert', effect: 'Town Quarry output up to +25%', use: 'utility' },
+    expeditionSkills: 'Demolitions Expert: Town Quarry output up to +25%. Stone Mining: Stone gathering speed up to +25%. Neither helps in combat.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
     exclusiveWeapon: null,
     widget: 'No exclusive weapon - Epic and Rare Heroes don\'t have one, so there are no Widgets to spend here.',
@@ -17947,13 +17969,13 @@ const HERO_DATA = [
     starTarget: { f2p: 0, midSpender: 0, whale: 0 },
     notes: 'Send on Stone tiles. Save shards for the Heroes you fight with.',
     tags: ['Cavalry', 'Gathering', 'Development', 'Early Game'],
-    evidence: 'Community data from our Dec 2026 audit - confirm on the Hero\'s in-game skill screen'
+    evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   // ── GEN 2 ──
   {
     id: 'marlin', name: 'Marlin', generation: 2, rarity: 'Legendary',
     troopType: 'Archer', primaryRole: 'Rally', secondaryRole: 'PvP',
-    acquisitionMethod: 'Hall of Heroes, Daily Deals (later generations)', releaseTiming: 'Around Day 40-50',
+    acquisitionMethod: 'Hall of Heroes, Daily Deals (later generations)', releaseTiming: 'Around Day 40-50', generalShards: true,
     availableNow: true,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Marlin.jpg',
@@ -17966,9 +17988,9 @@ const HERO_DATA = [
     firstSkill: { name: 'Wild Card', effect: 'Up to 40% chance to deal 50% more damage', use: 'offense' },
     expeditionSkills: 'Wild Card: up to 40% chance to deal 50% more damage. Values for the other skills are not listed here - check in-game.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: null, type: 'rally' },
-    widget: 'Adds Rally Squad Lethality when Marlin starts the rally - check the exact value in-game.',
-    widgetPriority: 'Medium to high if he is your rally Archer; low if you only join',
+    exclusiveWeapon: { name: null, skill: null, type: 'rally', effect: 'Rally Squad Lethality - check the exact value in-game' },
+    widget: 'Exclusive weapon. Always on: the weapon\'s own stats, which grow with its level. Conditional: Rally Squad Lethality - check the exact value in-game, only when Marlin starts the rally. The Conquest skill is separate.',
+    widgetPriority: 'Medium to high if Marlin is your rally Archer; low if you only join',
     recommendedInvestment: { f2p: '3-star', midSpender: '4-star', whale: '5-star for rally leaders' },
     starTarget: { f2p: 3, midSpender: 4, whale: 5 },
     notes: 'For joining, use Chenko, Yeonwoo, Amane or Amadeus in the first slot instead.',
@@ -17978,50 +18000,50 @@ const HERO_DATA = [
   {
     id: 'zoe', name: 'Zoe', generation: 2, rarity: 'Legendary',
     troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'Rally',
-    acquisitionMethod: 'Hero Roulette, Daily Deals and Hall of Heroes (later generations)', releaseTiming: 'Around Day 40-50',
+    acquisitionMethod: 'Hero Roulette, Daily Deals and Hall of Heroes (later generations)', releaseTiming: 'Around Day 40-50', generalShards: true,
     availableNow: true,
     emoji: '⚔️',
     image: 'https://tactichub.github.io/KS/images/heroes/Zoe.jpg',
-    shortDescription: 'Gen 2 Infantry Legendary with offensive Expedition skills and a defender exclusive weapon, so her best home depends on which one you build.',
+    shortDescription: 'Gen 2 Infantry Legendary with offensive Expedition skills and a weapon that favors defenders. A good low-spend Infantry slot for rally leaders and garrisons.',
     strengths: ['Squad Attack up to +25%', 'Chance to raise damage enemies take', 'Gen 2 Roulette Hero - reachable with gems'],
-    weaknesses: ['Two of her three skills are chance-based', 'Her exclusive weapon helps defenders, not rallies'],
-    bestUses: ['Garrison Infantry slot with her weapon built', 'Infantry slot in your own rally'],
+    weaknesses: ['Two of the three Expedition skills are chance-based', 'The weapon\'s extra Expedition skill only counts when defending'],
+    bestUses: ['Infantry slot in your own rally, including Bear Hunt', 'Garrison Infantry slot with the weapon built'],
     bestPairings: ['Hilde or Petra (Cavalry slot)', 'Marlin or Jaeger (Archer slot)'],
     pvpRating: 'A', pveRating: 'B', bearRating: 'D', f2pRating: 'B',
     firstSkill: { name: 'Sundering Wound', effect: '20% chance to deal damage over 3 turns, up to 40% a turn', use: 'offense' },
     expeditionSkills: 'Sundering Wound: 20% chance to deal up to 40% damage a turn for 3 turns. Charisma: squad Attack up to +25%. Infinite Arsenal: 50% chance to raise enemy damage taken by up to 50%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'The Unrighteous', type: 'defender' },
-    widget: 'The Unrighteous - defender squads\' Attack up to +15%. It works when defending, not when leading a rally.',
+    exclusiveWeapon: { name: 'The Unrighteous', skill: 'Dark Lady', type: 'defender', effect: 'defender squads\' Attack up to +15%' },
+    widget: 'The Unrighteous. Always on: the weapon\'s own stats, which grow with its level. Conditional (Dark Lady): defender squads\' Attack up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Medium for garrison leads; low for rally leaders',
-    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus her weapon for garrison leads' },
+    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus the weapon for garrison leads' },
     starTarget: { f2p: 4, midSpender: 5, whale: 5 },
-    notes: 'Compare her with your built Amadeus, Helga, Eric or Alcar before adding more shards.',
+    notes: 'Compare with your built Amadeus, Helga, Eric or Alcar before adding more shards.',
     tags: ['Infantry', 'Garrison', 'Rally', 'PvP', 'KvK'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
   {
     id: 'hilde', name: 'Hilde', generation: 2, rarity: 'Legendary',
-    troopType: 'Cavalry', primaryRole: 'Garrison', secondaryRole: 'Joiner',
-    acquisitionMethod: 'Strongest Governor, Hall of Governors, Daily Deals, Hero Rally, Hall of Heroes (later generations)', releaseTiming: 'Around Day 40-50',
+    troopType: 'Cavalry', primaryRole: 'Garrison', secondaryRole: 'Joiner', joiner: 'defense',
+    acquisitionMethod: 'Strongest Governor, Hall of Governors, Daily Deals, Hero Rally, Hall of Heroes (later generations)', releaseTiming: 'Around Day 40-50', generalShards: true,
     availableNow: true,
     emoji: '🏰',
     image: 'https://tactichub.github.io/KS/images/heroes/Hilde.jpg',
     shortDescription: 'Gen 2 Cavalry Legendary for defense: squad Attack and Defense, a chance to halve damage taken, and a defender exclusive weapon.',
-    strengths: ['Squad Attack and Defense from her first skill', 'Chance to halve damage taken', 'Defender exclusive weapon'],
-    weaknesses: ['Her weapon does nothing when leading a rally', 'Her Conquest healing is not an Expedition effect', 'Not a Roulette Hero'],
+    strengths: ['Squad Attack and Defense from the first skill', 'Chance to halve damage taken', 'Weapon favors defenders'],
+    weaknesses: ['The weapon\'s extra Expedition skill only counts when defending', 'The Conquest healing is not an Expedition effect', 'Not a Roulette Hero'],
     bestUses: ['Garrison Cavalry slot', 'City and castle defense'],
     bestPairings: ['Eric, Zoe or Alcar (Infantry slot)', 'Jaeger or Saul (Archer slot)'],
     pvpRating: 'B', pveRating: 'D', bearRating: 'D', f2pRating: 'C',
     firstSkill: { name: 'Noble Path', effect: 'Squad Attack up to +15% and Defense up to +10%', use: 'offense' },
     expeditionSkills: 'Noble Path: squad Attack up to +15% and Defense up to +10%. Elixir of Strength: 25% chance to deal up to 200% damage. Trial by Fire: up to 40% chance to reduce damage taken by 50%.',
-    conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen. Her healing is a Conquest effect only.',
-    exclusiveWeapon: { name: 'Revelation', type: 'defender' },
-    widget: 'Revelation - defender squads\' Health up to +15%.',
+    conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen. Healing from Hilde is a Conquest effect only.',
+    exclusiveWeapon: { name: 'Revelation', skill: 'Fortitude', type: 'defender', effect: 'defender squads\' Health up to +15%' },
+    widget: 'Revelation. Always on: the weapon\'s own stats, which grow with its level. Conditional (Fortitude): defender squads\' Health up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Medium for garrison leads; low otherwise',
     recommendedInvestment: { f2p: '3-star', midSpender: '4-star for garrison mains', whale: '5-star + widget for garrison priority' },
     starTarget: { f2p: 3, midSpender: 4, whale: 5 },
-    notes: 'Build her if your alliance uses you as a garrison lead.',
+    notes: 'Build Hilde if your alliance uses you as a garrison lead.',
     tags: ['Cavalry', 'Garrison', 'Defense', 'KvK'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
@@ -18029,46 +18051,46 @@ const HERO_DATA = [
   {
     id: 'petra', name: 'Petra', generation: 3, rarity: 'Legendary',
     troopType: 'Cavalry', primaryRole: 'Rally', secondaryRole: 'Bear',
-    acquisitionMethod: 'Hero Roulette, Swordland Shop', releaseTiming: 'Around Day 113-120',
+    acquisitionMethod: 'Hero Roulette, Swordland Shop', releaseTiming: 'Around Day 113-120', generalShards: true,
     availableNow: true,
     emoji: '⚡',
     image: 'https://tactichub.github.io/KS/images/heroes/Petra.jpg',
-    shortDescription: 'Gen 3 Cavalry Legendary for rally leaders. Her first skill makes enemies take more damage from every squad, and her exclusive weapon adds rally Attack.',
+    shortDescription: 'Gen 3 Cavalry Legendary for rally leaders. The first skill makes enemies take more damage from every squad, and the weapon adds rally Attack.',
     strengths: ['50% chance to raise enemy damage taken by up to 50%, for every squad', 'Exclusive weapon adds rally Attack', 'Roulette Hero - reachable with gems'],
-    weaknesses: ['Chance-based first skill', 'Her weapon only counts when she starts the rally'],
+    weaknesses: ['Chance-based first skill', 'The weapon\'s extra rally skill only counts when this Hero starts the rally'],
     bestUses: ['Cavalry slot for a rally leader', 'KvK attack rallies', 'Leading Bear Hunt rallies'],
     bestPairings: ['Amadeus (Infantry slot)', 'Marlin or Rosa (Archer slot)'],
     pvpRating: 'S', pveRating: 'B', bearRating: 'A', f2pRating: 'B',
     firstSkill: { name: 'Evil Eye', effect: '50% chance to raise enemy damage taken by up to 50%', use: 'offense' },
     expeditionSkills: 'Evil Eye: 50% chance to raise enemy damage taken by up to 50%. The Favor: an Attack proc - check the value in-game.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Cosmic Eye', type: 'rally' },
-    widget: 'Cosmic Eye - adds Rally Squad Attack when Petra starts the rally.',
+    exclusiveWeapon: { name: 'Cosmic Eye', skill: null, type: 'rally', effect: 'Rally Squad Attack - check the exact value in-game' },
+    widget: 'Cosmic Eye. Always on: the weapon\'s own stats, which grow with its level. Conditional: Rally Squad Attack - check the exact value in-game, only when Petra starts the rally. The Conquest skill is separate.',
     widgetPriority: 'High if you lead rallies; low if you only join',
-    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus her weapon if you lead rallies' },
+    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus the weapon if you lead rallies' },
     starTarget: { f2p: 4, midSpender: 5, whale: 5 },
-    notes: 'Her skills help every squad, not only Cavalry.',
+    notes: 'The skills help every squad, not only Cavalry.',
     tags: ['Cavalry', 'Rally', 'PvP', 'KvK', 'S-Tier', 'Long-Term Viable'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026; weapon from Kingshot Mastery'
   },
   {
     id: 'jaeger', name: 'Jaeger', generation: 3, rarity: 'Legendary',
     troopType: 'Archer', primaryRole: 'Garrison', secondaryRole: 'PvP',
-    acquisitionMethod: 'Daily Deals, Hero Rally, Swordland Shop, Strongest Governor', releaseTiming: 'Around Day 113-120',
+    acquisitionMethod: 'Daily Deals, Hero Rally, Swordland Shop, Strongest Governor', releaseTiming: 'Around Day 113-120', generalShards: true,
     availableNow: true,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Jaeger.jpg',
     shortDescription: 'Gen 3 Archer Legendary that leans defensive: a damage proc, a chance to cut enemy Lethality, squad Health, and a defender exclusive weapon.',
     strengths: ['Chance to cut enemy Lethality by up to 50%', 'Squad Health up to +25%', 'Defender exclusive weapon'],
-    weaknesses: ['Two of three skills are chance-based', 'His weapon does nothing when leading a rally', 'Not a Roulette Hero'],
+    weaknesses: ['Two of three skills are chance-based', 'The weapon\'s extra Expedition skill only counts when defending', 'Not a Roulette Hero'],
     bestUses: ['Garrison Archer slot', 'Castle and turret defense'],
     bestPairings: ['Eric, Zoe or Alcar (Infantry slot)', 'Hilde (Cavalry slot)'],
     pvpRating: 'A', pveRating: 'C', bearRating: 'D', f2pRating: 'C',
     firstSkill: { name: 'The Tempest', effect: '20% chance to raise damage by up to 40% for 3 turns', use: 'offense' },
     expeditionSkills: 'The Tempest: 20% chance to raise damage by up to 40% for 3 turns. The Resistance: 20% chance to cut enemy squads\' Lethality by up to 50% for 2 turns when attacking. The Celebration: squads\' Health up to +25%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Wanderwail', type: 'defender' },
-    widget: 'Wanderwail - defender squads\' Health up to +15%.',
+    exclusiveWeapon: { name: 'Wanderwail', skill: 'Hymn to Survival', type: 'defender', effect: 'defender squads\' Health up to +15%' },
+    widget: 'Wanderwail. Always on: the weapon\'s own stats, which grow with its level. Conditional (Hymn to Survival): defender squads\' Health up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Medium for garrison leads; low for rally leaders',
     recommendedInvestment: { f2p: '3-star', midSpender: '4-star', whale: '5-star for garrison leads' },
     starTarget: { f2p: 3, midSpender: 4, whale: 5 },
@@ -18079,7 +18101,7 @@ const HERO_DATA = [
   {
     id: 'eric', name: 'Eric', generation: 3, rarity: 'Legendary',
     troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'PvP',
-    acquisitionMethod: 'Hall of Heroes, Swordland Shop', releaseTiming: 'Around Day 113-120',
+    acquisitionMethod: 'Hall of Heroes, Swordland Shop', releaseTiming: 'Around Day 113-120', generalShards: true,
     availableNow: true,
     emoji: '⚔️',
     image: 'https://tactichub.github.io/KS/images/heroes/Eric.jpg',
@@ -18092,8 +18114,8 @@ const HERO_DATA = [
     firstSkill: { name: 'Holy Warrior', effect: 'Enemy squads\' Attack reduced by up to 20%', use: 'defense' },
     expeditionSkills: 'Holy Warrior: enemy squads\' Attack reduced by up to 20%. Conviction: damage taken reduced by up to 20%. Exhortation: squads\' Health up to +25%.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Anvil of Truth', type: 'defender' },
-    widget: 'Anvil of Truth - defender squads\' Defense up to +15%.',
+    exclusiveWeapon: { name: 'Anvil of Truth', skill: 'Vanguard', type: 'defender', effect: 'defender squads\' Defense up to +15%' },
+    widget: 'Anvil of Truth. Always on: the weapon\'s own stats, which grow with its level. Conditional (Vanguard): defender squads\' Defense up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'High for garrison leads; low otherwise',
     recommendedInvestment: { f2p: '4-star', midSpender: '4-star', whale: '5-star for garrison leads' },
     starTarget: { f2p: 4, midSpender: 4, whale: 5 },
@@ -18105,23 +18127,23 @@ const HERO_DATA = [
   {
     id: 'alcar', name: 'Alcar', generation: 4, rarity: 'Legendary',
     troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'Rally',
-    acquisitionMethod: 'Hero Rally, Daily Deals, Strongest Governor, Kingdom of Power, Swordland Shop', releaseTiming: 'Around Day 195',
+    acquisitionMethod: 'Hero Rally, Daily Deals, Strongest Governor, Kingdom of Power, Swordland Shop', releaseTiming: 'Around Day 195', generalShards: true,
     availableNow: true,
     emoji: '🛡️',
     image: 'https://tactichub.github.io/KS/images/heroes/Alcar.jpg',
-    shortDescription: 'Gen 4 Infantry Legendary for the frontline. He cuts damage to Infantry and Archers on a cycle, boosts Infantry damage, and carries a defender exclusive weapon.',
+    shortDescription: 'Gen 4 Infantry Legendary for the frontline. Alcar cuts damage to Infantry and Archers on a cycle, boosts Infantry damage, and has a weapon that favors defenders.',
     strengths: ['Cuts Infantry and Archer damage taken by up to 70% for 2 turns out of every 5', 'Large Infantry damage boost', 'Defender exclusive weapon'],
-    weaknesses: ['His protection runs on a cycle and does not cover Cavalry', 'His weapon does nothing when leading a rally', 'No guaranteed way to get him'],
+    weaknesses: ['The protection runs on a cycle and does not cover Cavalry', 'The weapon\'s extra Expedition skill only counts when defending', 'No guaranteed way to get shards'],
     bestUses: ['Garrison Infantry slot', 'Castle defense', 'Infantry-heavy PvP marches'],
     bestPairings: ['Hilde (Cavalry slot)', 'Jaeger or Rosa (Archer slot)'],
     pvpRating: 'S', pveRating: 'A', bearRating: 'C', f2pRating: 'B',
     firstSkill: { name: 'Rescuing Hands', effect: 'Infantry and Archer damage taken reduced by up to 70%, 2 turns out of every 5', use: 'defense' },
     expeditionSkills: 'Rescuing Hands: every 5 turns, Infantry and Archer damage taken reduced by up to 70% for 2 turns. Praetorian Will: Infantry damage up to +100%, Cavalry and Archer damage up to +10%. Carpe Diem: Infantry extra damage per attack up to 60% and enemy damage taken up to +25% for 1 turn.',
     conquestSkills: 'Defensive Infantry mitigation and team protection support - exact skill values unverified; check in-game',
-    exclusiveWeapon: { name: 'Praetorian Guard', type: 'defender' },
-    widget: 'Praetorian Guard - defender squads\' Health up to +15%.',
+    exclusiveWeapon: { name: 'Praetorian Guard', skill: 'Vow of Honor', type: 'defender', effect: 'defender squads\' Health up to +15%' },
+    widget: 'Praetorian Guard. Always on: the weapon\'s own stats, which grow with its level. Conditional (Vow of Honor): defender squads\' Health up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'High for garrison leads; low for rally leaders',
-    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus his weapon for garrison leads' },
+    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star, plus the weapon for garrison leads' },
     starTarget: { f2p: 4, midSpender: 5, whale: 5 },
     notes: 'A top defender for the right role, not an automatic pick for every account.',
     tags: ['Infantry', 'Garrison', 'PvP', 'Gen 4'],
@@ -18129,75 +18151,75 @@ const HERO_DATA = [
   },
   {
     id: 'margot', name: 'Margot', generation: 4, rarity: 'Legendary',
-    troopType: 'Cavalry', primaryRole: 'Rally', secondaryRole: 'Joiner',
-    acquisitionMethod: 'Hall of Heroes, Swordland Shop', releaseTiming: 'Around Day 195',
+    troopType: 'Cavalry', primaryRole: 'Rally', secondaryRole: 'Joiner', joiner: 'offense',
+    acquisitionMethod: 'Hall of Heroes, Swordland Shop', releaseTiming: 'Around Day 195', generalShards: true,
     availableNow: true,
     emoji: '🐎',
     image: 'https://tactichub.github.io/KS/images/heroes/Margot.jpg',
-    shortDescription: 'Gen 4 Cavalry Legendary for attack. Her first Expedition skill raises Attack for every squad, so she can lead or join.',
+    shortDescription: 'Gen 4 Cavalry Legendary for attack. The first Expedition skill raises Attack for every squad, so Margot can lead or join.',
     strengths: ['First Expedition skill gives all squads up to +25% Attack', 'Exclusive weapon adds rally Lethality'],
     weaknesses: ['Not a Roulette Hero', 'Little value on defense'],
-    bestUses: ['Cavalry slot for a rally leader', 'First-slot Hero when joining if she is built'],
+    bestUses: ['Cavalry slot for a rally leader', 'First-slot Hero when joining, if built'],
     bestPairings: ['Amadeus (Infantry slot)', 'Rosa or Marlin (Archer slot)'],
     pvpRating: 'A', pveRating: 'B', bearRating: 'C', f2pRating: 'C',
     firstSkill: { name: 'Warbringer', effect: 'All squads\' Attack up to +25%', use: 'offense' },
     expeditionSkills: 'Warbringer: all squads\' Attack up to +25%. Values for the other skills are not listed here - check in-game.',
     conquestSkills: 'Cavalry burst damage and mobility support - exact skill values unverified; check in-game',
-    exclusiveWeapon: { name: 'Revel Fang', type: 'rally' },
-    widget: 'Revel Fang - adds rally troop Lethality when Margot starts the rally.',
-    widgetPriority: 'Medium to high if she leads your rallies',
+    exclusiveWeapon: { name: 'Revel Fang', skill: null, type: 'rally', effect: 'rally troop Lethality - check the exact value in-game' },
+    widget: 'Revel Fang. Always on: the weapon\'s own stats, which grow with its level. Conditional: rally troop Lethality - check the exact value in-game, only when Margot starts the rally. The Conquest skill is separate.',
+    widgetPriority: 'Medium to high if Margot leads your rallies',
     recommendedInvestment: { f2p: '3-star', midSpender: '4-star', whale: '5-star for Cavalry PvP builds' },
     starTarget: { f2p: 3, midSpender: 4, whale: 5 },
-    notes: 'Compare her with a built Petra before switching.',
+    notes: 'Compare with a built Petra before switching.',
     tags: ['Cavalry', 'PvP', 'Rally', 'Gen 4'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026'
   },
   {
     id: 'rosa', name: 'Rosa', generation: 4, rarity: 'Legendary',
     troopType: 'Archer', primaryRole: 'Rally', secondaryRole: 'PvP',
-    acquisitionMethod: 'Hero Roulette, Swordland Shop', releaseTiming: 'Around Day 195',
+    acquisitionMethod: 'Hero Roulette, Swordland Shop', releaseTiming: 'Around Day 195', generalShards: true,
     availableNow: true,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Rosa.jpg',
     shortDescription: 'Gen 4 Archer Legendary for rally leaders: a damage proc, lower enemy damage, Archer Attack, and an exclusive weapon that adds rally Lethality.',
     strengths: ['40% chance to deal up to 50% more damage', 'Cuts enemy damage by up to 20%', 'Exclusive weapon adds rally Lethality', 'Roulette Hero - reachable with gems'],
-    weaknesses: ['Chance-based first skill', 'Her cleanse and healing reduction are Conquest effects - they do not help in rallies'],
+    weaknesses: ['Chance-based first skill', 'The cleanse and healing reduction are Conquest effects - they do not help in rallies', 'The weapon\'s extra rally skill only counts when this Hero starts the rally'],
     bestUses: ['Archer slot for a rally leader', 'Leading Bear Hunt rallies', 'Arena'],
     bestPairings: ['Amadeus (Infantry slot)', 'Petra or Margot (Cavalry slot)'],
-    pvpRating: 'S', pveRating: 'A', bearRating: 'A', f2pRating: 'S',
+    pvpRating: 'S', pveRating: 'A', bearRating: 'A', bearLeadRating: 'A', f2pRating: 'S',
     firstSkill: { name: 'Chaos Gambit', effect: '40% chance to deal up to 50% more damage', use: 'offense' },
     expeditionSkills: 'Chaos Gambit: 40% chance to raise damage dealt by up to 50%. Rose of War: enemy squads deal up to 20% less damage. Golden Rhythm: Archer Attack up to +30%.',
     conquestSkills: 'Ally cleanse and enemy healing reduction - Conquest and Arena effects only. Exact values unverified; check in-game.',
-    exclusiveWeapon: { name: 'Aeolian', type: 'rally' },
-    widget: 'Aeolian - Rally Squad Lethality up to +15% when Rosa starts the rally (Perihelion).',
+    exclusiveWeapon: { name: 'Aeolian', skill: 'Perihelion', type: 'rally', effect: 'Rally Squad Lethality up to +15%' },
+    widget: 'Aeolian. Always on: the weapon\'s own stats, which grow with its level. Conditional (Perihelion): Rally Squad Lethality up to +15%, only when Rosa starts the rally. The Conquest skill is separate.',
     widgetPriority: 'High if you lead rallies; low if you only join',
-    recommendedInvestment: { f2p: '5-star if you lead rallies', midSpender: '5-star', whale: '5-star, plus her weapon if you lead rallies' },
+    recommendedInvestment: { f2p: '5-star if you lead rallies', midSpender: '5-star', whale: '5-star, plus the weapon if you lead rallies' },
     starTarget: { f2p: 5, midSpender: 5, whale: 5 },
     notes: 'A top Archer for rally leaders. If you only join, finish your joiner Heroes first.',
     tags: ['Archer', 'Rally', 'PvP', 'Arena', 'S-Tier', 'Gen 4'],
     evidence: 'KingshotData Hero profile, checked Dec 27, 2026'
   },
-  // ── GEN 5 (released to K#1625 Nov 9, 2026 - ratings are provisional, community-informed) ──
+  // ── GEN 5 ──
   {
     id: 'longfei', name: 'Long Fei', generation: 5, rarity: 'Legendary',
     troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'PvP',
-    acquisitionMethod: 'Hero Roulette, Swordland Shop', releaseTiming: 'Nov 9, 2026',
+    acquisitionMethod: 'Hero Roulette, Swordland Shop', releaseTiming: 'Nov 9, 2026', generalShards: true,
     availableNow: true, comingSoon: false,
     emoji: '🛡️',
     image: 'https://tactichub.github.io/KS/images/heroes/Long%20Fei.jpg',
-    shortDescription: 'Gen 5 defensive Infantry hero for garrison, PvP frontline, and Arena. Obtainable from Hero Roulette, making him the most accessible Gen 5 hero and a good F2P progression opportunity.',
+    shortDescription: 'Gen 5 defensive Infantry Hero for garrison, PvP frontline, and Arena. The Gen 5 Roulette Hero, so the easiest of the three to get.',
     strengths: ['Defensive Infantry kit for garrison and PvP frontline', 'Strong PvP Infantry option for defense and Arena', 'Hero Roulette acquisition - the most accessible Gen 5 hero'],
-    weaknesses: ['Defensive kit is poorly suited to Bear Hunt damage', 'His weapon does nothing when leading a rally'],
+    weaknesses: ['Defensive kit is poorly suited to Bear Hunt damage', 'The weapon\'s extra Expedition skill only counts when defending'],
     bestUses: ['Garrison defense', 'PvP frontline', 'Arena'],
     bestPairings: ['Hilde (Cavalry slot)', 'Jaeger or Vivian (Archer slot)'],
     pvpRating: 'A', pveRating: 'B', bearRating: 'D', f2pRating: 'S',
     firstSkill: { name: 'Mighty Paragon', effect: '40% chance to reduce damage taken by up to 50%, all squads', use: 'defense' },
     expeditionSkills: 'Mighty Paragon: 40% chance to reduce damage taken by up to 50%. Celestial Sustenance: squad Defense up to +25%. Art of War: 25% chance for all squads to deal up to 200% damage.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Immortal\'s Flask', type: 'defender' },
-    widget: 'Immortal\'s Flask - defender squads\' Attack up to +15%.',
+    exclusiveWeapon: { name: 'Immortal\'s Flask', skill: 'Strategic Strike', type: 'defender', effect: 'defender squads\' Attack up to +15%' },
+    widget: 'Immortal\'s Flask. Always on: the weapon\'s own stats, which grow with its level. Conditional (Strategic Strike): defender squads\' Attack up to +15%, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Medium for garrison leads; low otherwise',
-    recommendedInvestment: { f2p: 'Good progression target via Roulette' },
+    recommendedInvestment: { f2p: 'No confirmed star target yet - a good Roulette target if you need a defensive Infantry Hero', midSpender: 'No confirmed star target yet - a good Roulette target if you need a defensive Infantry Hero', whale: 'No confirmed star target yet - a good Roulette target if you need a defensive Infantry Hero' },
     starTarget: { f2p: null, midSpender: null, whale: null },
     notes: 'Provisional ratings, community-informed. F2P S reflects Hero Roulette accessibility for affordable overall progression, not raw combat superiority.',
     tags: ['Infantry', 'Garrison', 'PvP', 'Arena', 'F2P Friendly', 'Gen 5'],
@@ -18206,23 +18228,23 @@ const HERO_DATA = [
   {
     id: 'thrud', name: 'Thrud', generation: 5, rarity: 'Legendary',
     troopType: 'Cavalry', primaryRole: 'Rally', secondaryRole: 'PvP',
-    acquisitionMethod: 'Hero Rally, Daily Deals, Strongest Governor, Kingdom of Power, Swordland Shop', releaseTiming: 'Nov 9, 2026',
+    acquisitionMethod: 'Hero Rally, Daily Deals, Strongest Governor, Kingdom of Power, Swordland Shop', releaseTiming: 'Nov 9, 2026', generalShards: true,
     availableNow: true, comingSoon: false,
     emoji: '🐎',
     image: 'https://tactichub.github.io/KS/images/heroes/Thrud.jpg',
     shortDescription: 'Gen 5 offensive Cavalry hero built to lead PvP rallies and mixed-troop attacks. A potential offensive upgrade for Cavalry-focused rally leaders, but not an automatic Petra replacement for Bear.',
     strengths: ['Strong offensive PvP rally leader', 'Especially suited to Cavalry-focused rally leaders', 'Players report strong offensive PvP and Arena performance (anecdotal)'],
-    weaknesses: ['Two of three skills need Cavalry in the march - weak in Archer-only Bear ratios', 'Not an automatic Petra replacement for Bear', 'Shard and exclusive weapon costs significantly reduce F2P appeal'],
+    weaknesses: ['Two of three skills need Cavalry in the march - weak in Archer-only Bear ratios', 'Not an automatic Petra replacement for Bear', 'Shard and exclusive weapon costs significantly reduce F2P appeal', 'The weapon\'s extra rally skill only counts when this Hero starts the rally'],
     bestUses: ['Offensive PvP rally leader', 'Mixed-troop attacks', 'Arena (anecdotal)'],
     bestPairings: ['Amadeus (Infantry slot)', 'Rosa or Marlin (Archer slot)'],
     pvpRating: 'S', pveRating: 'A', bearRating: 'B', f2pRating: 'C',
     firstSkill: { name: 'Battle Hunger', effect: 'Infantry and Archers take 15% less damage and deal 15% more', use: 'offense' },
     expeditionSkills: 'Battle Hunger: Infantry and Archers take 15% less damage and deal 15% more. Reckless Charge: Cavalry has a 20% chance to deal up to 100% extra damage. Ancestral Guidance: every 4 Cavalry attacks, all squads deal 25% more and take 25% less damage for 2 turns.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: 'Bloodfang', type: 'rally' },
-    widget: 'Bloodfang - Rally Squad Lethality up to +15% when Thrud starts the rally.',
+    exclusiveWeapon: { name: 'Bloodfang', skill: 'Wolf-Kissed', type: 'rally', effect: 'Rally Squad Lethality up to +15%' },
+    widget: 'Bloodfang. Always on: the weapon\'s own stats, which grow with its level. Conditional (Wolf-Kissed): Rally Squad Lethality up to +15%, only when Thrud starts the rally. The Conquest skill is separate.',
     widgetPriority: 'High if Thrud leads your rallies; low otherwise',
-    recommendedInvestment: { f2p: 'Lower priority - costly shards and weapon' },
+    recommendedInvestment: { f2p: 'Lower priority - costly shards and weapon', midSpender: 'No confirmed star target yet', whale: 'No confirmed star target yet' },
     starTarget: { f2p: null, midSpender: null, whale: null },
     notes: 'Provisional ratings, community-informed. Bear B is the conservative score: guides focused on rally-leading damage may rate Thrud A, while players comparing Thrud against Petra often go lower.',
     tags: ['Cavalry', 'Rally', 'PvP', 'Arena', 'Gen 5'],
@@ -18230,26 +18252,26 @@ const HERO_DATA = [
   },
   {
     id: 'vivian', name: 'Vivian', generation: 5, rarity: 'Legendary',
-    troopType: 'Archer', primaryRole: 'Rally', secondaryRole: 'Bear',
-    acquisitionMethod: 'Hall of Heroes, Swordland Shop', releaseTiming: 'Nov 9, 2026',
+    troopType: 'Archer', primaryRole: 'Rally', secondaryRole: 'Joiner', joiner: 'offense',
+    acquisitionMethod: 'Hall of Heroes, Swordland Shop', releaseTiming: 'Nov 9, 2026', generalShards: true,
     availableNow: true, comingSoon: false,
     emoji: '🏹',
     image: 'https://tactichub.github.io/KS/images/heroes/Vivian.jpg',
-    shortDescription: 'Gen 5 Archer hero whose enemy-damage amplification skill makes her a valuable rally joiner for Bear and PvP, with Arena and defensive Archer utility.',
+    shortDescription: 'Gen 5 Archer Hero whose first Expedition skill makes enemies take more damage from every squad. A valuable rally joiner for Bear and PvP, with Arena and defensive uses.',
     strengths: ['Enemy-damage amplification skill', 'Valuable rally joiner for Bear and offensive PvE', 'First Expedition skill offers useful value without a maximized exclusive weapon'],
     weaknesses: ['Joiner effectiveness depends on the rally\'s selected skill bonuses', 'Bear S applies to joining - not a replacement for Rosa leading a Bear rally', 'Difficult event-based acquisition limits F2P efficiency'],
     bestUses: ['Bear Hunt rally joiner (situational)', 'PvP rally joiner', 'Arena', 'Defensive Archer utility'],
     bestPairings: ['Alcar or Long Fei (Infantry slot)', 'Hilde or Thrud (Cavalry slot)'],
-    pvpRating: 'A', pveRating: 'S', bearRating: 'S', f2pRating: 'B',
+    pvpRating: 'A', pveRating: 'S', bearRating: 'S', bearJoinRating: 'S', f2pRating: 'B',
     firstSkill: { name: 'Crouching Tiger', effect: 'Enemy damage taken from all squads\' attacks up to +25%', use: 'offense' },
     expeditionSkills: 'Crouching Tiger: enemies take up to 25% more damage from all squads. Focus Fire and Trap of Greed: extra damage on every fourth attack - check values in-game.',
     conquestSkills: 'Conquest and Arena use a separate skill set from the Expedition skills listed here - check the Conquest skills on the Hero\'s in-game screen.',
-    exclusiveWeapon: { name: null, type: 'defender' },
-    widget: 'Adds defender squad Defense - it does not add rally damage. Check the exact value in-game.',
+    exclusiveWeapon: { name: null, skill: null, type: 'defender', effect: 'defender squad Defense - check the exact value in-game' },
+    widget: 'Exclusive weapon. Always on: the weapon\'s own stats, which grow with its level. Conditional: defender squad Defense - check the exact value in-game, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Low for joiners and rally leaders; situational for garrison leads',
-    recommendedInvestment: { f2p: 'First Expedition skill usable without max weapon' },
+    recommendedInvestment: { f2p: 'No confirmed star target yet - a community guide says 4-star is enough to get Crouching Tiger to Lv. 5', midSpender: 'No confirmed star target yet - a community guide says 4-star is enough to get Crouching Tiger to Lv. 5', whale: 'No confirmed star target yet - a community guide says 4-star is enough to get Crouching Tiger to Lv. 5' },
     starTarget: { f2p: null, midSpender: null, whale: null },
-    notes: 'Provisional ratings, community-informed. Bear S is for joining rallies, not leading them. F2P could drop to C if heavily weighting expensive shard investment; B reflects her first Expedition skill being useful without a maximized exclusive weapon.',
+    notes: 'Provisional ratings, community-informed. Bear S is for joining rallies, not leading them. F2P could drop to C if you weigh the shard cost heavily; B reflects a first Expedition skill that is useful without a maxed weapon.',
     tags: ['Archer', 'Rally', 'Bear', 'Arena', 'Gen 5'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026; weapon from Kingshot Mastery'
   }
@@ -18257,10 +18279,22 @@ const HERO_DATA = [
 
 // Hero facts for the AI, built from HERO_DATA so the two can never disagree
 function heroKnowledge() {
-  return '\n\nHERO DATABASE (single source of truth; community profile data - tell players to confirm in-game; rating - means under review):\n' + HERO_DATA.map(function (h) {
+  const names = function (f) { return HERO_DATA.filter(f).map(function (h) { return h.name; }).join(', '); };
+  const stars = function (n) { return n === null ? 'not confirmed' : n === 0 ? 'no shards' : n + '-star'; };
+  return '\n\nHERO RULES (generated from the Hero Database):\n' +
+    'No exclusive weapon, never recommend Widgets: ' + names(function (h) { return !h.exclusiveWeapon; }) + '.\n' +
+    'General Mythic shards cannot be used on: ' + names(function (h) { return !h.generalShards; }) + '. General shards also cannot unlock a Hero the player does not own.\n' +
+    'Hero Roulette Heroes: ' + names(function (h) { return /roulette/i.test(h.acquisitionMethod); }) + '. No other Hero is on Roulette.\n' +
+    'Offensive joiners: ' + names(function (h) { return h.joiner === 'offense'; }) + '. Defensive joiners (garrison, not Bear): ' + names(function (h) { return h.joiner === 'defense'; }) + '.\n' +
+    '4-star is the usual point where regular skills can reach Lv. 5 (community guides); a pure joiner does not need a 5th star.\n' +
+    'An exclusive weapon has always-on stats plus one conditional skill that counts only when that Hero starts the rally, or only when defending.\n' +
+    '\nHERO DATABASE (single source of truth; community profile data - tell players to confirm in-game; ratings are editorial, not measured):\n' + HERO_DATA.map(function (h) {
     return h.name + ' | Gen ' + h.generation + ' ' + h.rarity + ' ' + h.troopType + ' | role: ' + h.primaryRole + '/' + h.secondaryRole +
-      ' | shards: ' + h.acquisitionMethod + ' | Expedition: ' + h.expeditionSkills + ' | exclusive weapon: ' + (h.exclusiveWeapon ? h.widget : 'none') +
-      ' | ratings PvP ' + h.pvpRating + ', PvE ' + h.pveRating + ', Bear ' + h.bearRating + ', F2P ' + h.f2pRating;
+      ' | shards: ' + h.acquisitionMethod + ' | Expedition: ' + h.expeditionSkills +
+      ' | weapon: ' + (h.exclusiveWeapon ? (h.exclusiveWeapon.name || 'unnamed') + ', ' + h.exclusiveWeapon.type + ' skill: ' + h.exclusiveWeapon.effect : 'none') +
+      ' | star target F2P/mid/big: ' + stars(h.starTarget.f2p) + '/' + stars(h.starTarget.midSpender) + '/' + stars(h.starTarget.whale) +
+      ' | ratings PvP ' + h.pvpRating + ', PvE ' + h.pveRating + (h.bearLeadRating ? ', Bear lead ' + h.bearLeadRating : '') + (h.bearJoinRating ? ', Bear join ' + h.bearJoinRating : '') +
+      (!h.bearLeadRating && !h.bearJoinRating ? ', Bear ' + h.bearRating : '') + ', F2P ' + h.f2pRating + ' | ' + h.notes;
   }).join('\n');
 }
 
@@ -18310,8 +18344,8 @@ function hdbRenderDetail(h) {
           <div class="hdb-detail-content" style="margin-bottom:8px;">${h.shortDescription || ''}</div>
           <div>${tags}</div>
           <div class="hdb-rating-row" style="margin-top:10px;">
-            ${['pvpRating','pveRating','bearRating','f2pRating'].map(k => {
-              const labels = {pvpRating:'PvP',pveRating:'PvE',bearRating:'Bear',f2pRating:'F2P'};
+            ${['pvpRating','pveRating'].concat(h.bearLeadRating || h.bearJoinRating ? ['bearLeadRating','bearJoinRating'].filter(k => h[k]) : ['bearRating'], ['f2pRating']).map(k => {
+              const labels = {pvpRating:'PvP',pveRating:'PvE',bearRating:'Bear',bearLeadRating:'Bear lead',bearJoinRating:'Bear join',f2pRating:'F2P'};
               return `<div class="hdb-rating-item">
                 <span class="hdb-rating-label">${labels[k]}</span>
                 <span class="hdb-rating-pill ${hdbRatingClass(h[k])}">${h[k] || '-'}</span>
@@ -18456,7 +18490,7 @@ function hdbFilterHeroes() {
     if (f === 'gen5') return h.generation === 5;
     if (f === 'Infantry' || f === 'Cavalry' || f === 'Archer') return h.troopType === f;
     if (f === 'rally') return (h.primaryRole === 'Rally' || h.secondaryRole === 'Rally') && h.availableNow !== false;
-    if (f === 'joiner') return !!h.firstSkill && (h.primaryRole === 'Joiner' || h.secondaryRole === 'Joiner') && h.availableNow !== false;
+    if (f === 'joiner') return !!h.joiner && h.availableNow !== false;
     if (f === 'garrison') return (h.primaryRole === 'Garrison' || h.secondaryRole === 'Garrison') && h.availableNow !== false;
     if (f === 'bear') return (h.bearRating === 'S' || h.bearRating === 'A') && h.availableNow !== false;
     if (f === 'f2p') return (h.f2pRating === 'S' || h.f2pRating === 'A') && h.availableNow !== false;
@@ -19309,7 +19343,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var loaded = false;
   function load() {
     if (loaded) return; loaded = true;
-    var v = '20261220d';
+    var v = '20261227a';
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'advisor/advisor.css?v=' + v; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = 'advisor/advisor.js?v=' + v; js.defer = true;
     js.onerror = function() { var a = document.getElementById('gaApp'); if (a) a.innerHTML = '<p class="ga-intro-loading">The advisor could not load. Check your connection and reload.</p>'; loaded = false; };

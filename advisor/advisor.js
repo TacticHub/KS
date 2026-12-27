@@ -19,7 +19,7 @@
 
   /* ================= CORE (no DOM - also used by tests) ================= */
 
-  var RULES_VERSION = '2026-12-27.1';
+  var RULES_VERSION = '2026-12-27.2';
   var NAMES = {
     gems: 'Gems', truegold: 'Truegold', truegoldDust: 'Truegold Dust', heroXp: 'Hero XP',
     stamina: 'Governor Stamina', petFood: 'Pet Food', bread: 'Bread', wood: 'Wood', stone: 'Stone', iron: 'Iron', gold: 'Gold',
@@ -305,7 +305,7 @@
   /* ---------- Recommendations ---------- */
   function evaluate(snapshot, goal, spend, kvk, heroData) {
     var v = snapshot.values, kvkMode = goal === 'kvk';
-    var first = [], next = [], skip = [], check = [];
+    var first = [], next = [], skip = [], check = [], confirm = [];
     var byName = {}; (heroData || []).forEach(function (h) { byName[h.name] = h; });
 
     var cov = prepCoverage(v, kvk);
@@ -338,36 +338,54 @@
     var heroes = snapshot.heroes || [], heroCard = null, xpCard = null;
     if (heroes.length) {
       var maxGen = heroes.reduce(function (m, h) { return Math.max(m, h.gen || 0); }, 0);
-      var gaps = [], locked = [];
+      /* Four separate cases - never mix them:
+       *   gaps      confirmed star target, and general shards of that rarity work
+       *   ownOnly   confirmed target, but only the Hero's own shards work (generalShards: false)
+       *   unknown   no confirmed target -> ask the player to confirm, never tell them to spend
+       *   locked    not owned -> general shards can't unlock it */
+      var gaps = [], ownOnly = [], unknown = [], locked = [];
       heroes.forEach(function (h) {
         if (h.locked) { if (h.gen && h.gen === maxGen) locked.push(h); return; }
-        if (!h.name) return;
-        var t = targetStars(byName[h.name], spend);
-        if (t.stars && h.stars < t.stars) gaps.push({ h: h, target: t.stars, gap: t.stars - h.stars, text: t.text });
-        else if (t.stars === null && h.gen === maxGen && h.stars < 5 && byName[h.name] && byName[h.name].rarity === 'Legendary') gaps.push({ h: h, target: null, gap: 5 - h.stars, text: t.text });
+        var d = h.name && byName[h.name];
+        if (!d) return;
+        var t = targetStars(d, spend);
+        if (t.stars === null) { if (d.rarity === 'Legendary' && h.stars < 5) unknown.push({ h: h, text: t.text }); return; }
+        if (t.stars > 0 && h.stars < t.stars) (d.generalShards === false ? ownOnly : gaps).push({ h: h, target: t.stars, gap: t.stars - h.stars, rarity: d.rarity });
       });
-      gaps.sort(function (a, b) { return (b.h.gen || 0) - (a.h.gen || 0) || b.gap - a.gap; });
-      var lockedNames = locked.map(function (h) {
-        var c = heroCandidates({ season_badge: 'S' + h.gen, troop_class: h.cls, rarity_color: h.color }, heroData);
-        return (c.length === 1 ? c[0].name : 'Season ' + h.gen + ' ' + h.cls) + (h.progress ? ' (' + h.progress + ')' : '');
-      });
-      if (gaps.length || locked.length) {
-        var top = gaps.slice(0, 3);
-        var ev = top.map(function (g) { return g.h.name + ': ' + g.h.stars + '\u2605' + (g.target ? ' - Heroes tab target ' + g.target + '\u2605 for your spending' : (g.text ? ' - Heroes tab: ' + g.text : '')); });
-        if (lockedNames.length) ev.push('Not unlocked yet: ' + lockedNames.join(', '));
-        var genShards = sumKeys(v, ['shardMythic']);
-        if (genShards) ev.push('You already hold ' + fmt(genShards) + ' general Mythic shards');
-        heroCard = { key: 'heroes', title: 'Hero shards' + (top.length ? ' for ' + top.map(function (g) { return g.h.name; }).join(', ') : ''), link: '#heroes', evidence: ev,
-          why: (top.length ? 'These heroes are furthest below the star level the Heroes tab recommends for your spending' + (top[0].h.gen === maxGen ? ', starting with your newest generation' : '') + '. ' : '') +
-            (lockedNames.length ? 'You also have newest-generation heroes still locked: ' + lockedNames.join(', ') + '. ' : '') +
-            (genShards ? 'Spend your ' + fmt(genShards) + ' general Mythic shards on them before buying more. ' : '') +
-            (kvkMode ? 'Ascend on prep Days 2-3, when shards score (Mythic 3,040 each).' : 'Buy shards for the heroes you actually march with.'),
-          strong: top.length > 0 && (top[0].gap >= 1.5 || top[0].h.gen === maxGen) };
+      var byNewest = function (x, y) { return (y.h.gen || 0) - (x.h.gen || 0) || (y.gap || 0) - (x.gap || 0); };
+      gaps.sort(byNewest);
+      var heroNames = function (l) { return l.map(function (g) { return g.h.name; }).join(', '); };
+      var targetLine = function (g) { return g.h.name + ': ' + g.h.stars + '\u2605 - Heroes tab target ' + g.target + '\u2605 for your spending'; };
+      if (gaps.length) {
+        var top = gaps.slice(0, 3), ev = top.map(targetLine);
+        var mythic = top.filter(function (g) { return g.rarity === 'Legendary'; }), epic = top.filter(function (g) { return g.rarity === 'Epic'; });
+        var held = function (key, word, list) {
+          var n = sumKeys(v, [key]);
+          if (!n || !list.length) return '';
+          ev.push('You hold ' + fmt(n) + ' general ' + word + ' shards');
+          return 'Your ' + fmt(n) + ' general ' + word + ' shards work on ' + heroNames(list) + ' - use those before buying more. ';
+        };
+        var use = held('shardMythic', 'Mythic', mythic) + held('shardEpic', 'Epic', epic);
+        heroCard = { key: 'heroes', title: 'Hero shards for ' + heroNames(top), link: '#heroes', evidence: ev,
+          why: 'These Heroes are below the star level the Heroes tab recommends for your spending. ' + use +
+            (kvkMode ? 'Ascend on prep Days 2-3, when shards score (Mythic 3,040, Epic 1,220 each).' : 'Only buy shards for the Heroes you actually march with.'),
+          strong: mythic.some(function (g) { return g.gap >= 1.5 || g.h.gen === maxGen; }) };
       }
-      var joiners = heroes.filter(function (h) { return !h.locked && h.name && byName[h.name] && byName[h.name].primaryRole === 'Joiner' && byName[h.name].firstSkill && byName[h.name].firstSkill.use === 'offense'; });
-      if (joiners.length) check.push({ key: 'joiner', title: 'Your rally joiner Hero', link: '#heroes',
+      if (ownOnly.length) confirm.push({ key: 'ownShards', title: heroNames(ownOnly) + ': own shards only', link: '#heroes', evidence: ownOnly.map(targetLine),
+        why: 'General Mythic shards can\'t be used on ' + heroNames(ownOnly) + '. Only that Hero\'s own shards work, and those mostly come from paid packs. Keep your general shards for other Heroes.' });
+      if (unknown.length) confirm.push({ key: 'unknownTarget', title: 'Confirm before you spend: ' + heroNames(unknown), link: '#heroes',
+        evidence: unknown.map(function (g) { return g.h.name + ': ' + g.h.stars + '\u2605' + (g.text ? ' - ' + g.text : ''); }),
+        why: 'The Heroes tab has no confirmed star target for ' + (unknown.length > 1 ? 'these Heroes' : 'this Hero') + ' at your spending, so don\'t spend shards yet. Check the role your alliance needs from you and the Hero\'s skills in-game first.' });
+      if (locked.length) confirm.push({ key: 'lockedHeroes', title: 'Newest Heroes you haven\'t unlocked', link: '#heroes',
+        evidence: locked.map(function (h) {
+          var c = heroCandidates({ season_badge: 'S' + h.gen, troop_class: h.cls, rarity_color: h.color }, heroData);
+          return (c.length === 1 ? c[0].name : 'Season ' + h.gen + ' ' + h.cls) + (h.progress ? ' (' + h.progress + ')' : '');
+        }),
+        why: 'General shards can\'t unlock a Hero - only that Hero\'s own shards can. Check the Heroes tab for where they come from, and only chase one that fits your role.' });
+      var joiners = heroes.filter(function (h) { return !h.locked && h.name && byName[h.name] && byName[h.name].joiner === 'offense'; });
+      if (joiners.length) confirm.push({ key: 'joiner', title: 'Your rally joiner Hero', link: '#heroes',
         evidence: joiners.map(function (h) { return h.name + ': ' + byName[h.name].firstSkill.name + ' - ' + byName[h.name].firstSkill.effect; }),
-        why: 'If you join rallies, get one of these first Expedition skills to Lv. 5 before chasing more stars. Skill levels aren\'t on the Heroes screenshot, so check in-game. These Heroes have no exclusive weapon - don\'t buy Widgets for them.' });
+        why: 'If you join rallies, get one of these first Expedition skills to Lv. 5. 4 stars is usually enough for that. Skill levels aren\'t on the Heroes screenshot, so check in-game. Widgets add nothing when you join.' });
       var unlocked = heroes.filter(function (h) { return !h.locked && h.level; });
       var at80 = unlocked.filter(function (h) { return h.level >= 80; }).length;
       if (unlocked.length) {
@@ -430,7 +448,7 @@
     if (v.stamina) skip.push({ key: 'stamina', title: 'Stamina', link: '#backpack', evidence: [fmt(v.stamina.value) + ' ' + (v.stamina.itemsOnly ? 'in items' : 'in stock')], why: 'A solid reserve for hunts and events.' });
 
     var gemsNote = v.gems ? 'You hold ' + fmt(v.gems.value) + ' packaged gems - use them on your Buy first items before spending money.' : '';
-    return { goal: goal, spend: spend, rulesVersion: RULES_VERSION, first: first, next: next, skip: skip, check: check, coverage: kvkMode ? cov : null, gemsNote: gemsNote };
+    return { goal: goal, spend: spend, rulesVersion: RULES_VERSION, first: first, next: next, skip: skip, check: check, confirm: confirm, coverage: kvkMode ? cov : null, gemsNote: gemsNote };
   }
 
   var core = { parseNumber: parseNumber, parseDuration: parseDuration, parseDenomination: parseDenomination, buildSnapshot: buildSnapshot,
@@ -526,7 +544,7 @@
   function renderReview() {
     var rows = state.snapshot.review.map(function (r) {
       if (r.hero) {
-        return '<div class="ga-review-row"><div><strong>' + esc(r.name) + '</strong><div class="ga-note">Two heroes fit this card - which one is it?</div></div>' +
+        return '<div class="ga-review-row"><div><strong>' + esc(r.name) + '</strong><div class="ga-note">More than one Hero fits this card - which one is it?</div></div>' +
           '<div class="ga-actions">' + r.options.map(function (o) { return '<button type="button" class="ga-btn ga-btn-ghost" data-act="hero" data-key="' + esc(r.key) + '" data-name="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
       }
       return '<div class="ga-review-row"><div><strong>' + esc(r.name) + '</strong>' +
@@ -577,6 +595,7 @@
     }
     h += group('Buy first', 'Your biggest gaps', r.first, 'prioritize');
     h += group('Buy next', 'Once the first ones are covered', r.next, 'evaluate');
+    h += group('Confirm first', 'Check these in-game before you spend', r.confirm, 'info');
     h += group('Skip buying', 'You already have plenty', r.skip, 'defer');
     h += group('Add a screenshot', 'To complete the picture', r.check, 'info');
 
