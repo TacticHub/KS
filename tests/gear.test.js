@@ -14,6 +14,7 @@ t('prep days are never typed on the page, only read from KVK_PREP', () => { asse
 t('every link inside the page has a target', () => { for (const m of page.matchAll(/href="#([a-z0-9-]+)"/g)) assert(s.includes('id="' + m[1] + '"'), m[1]); });
 t('tab is wired', () => { assert(s.includes("{ id: 'gear-charms',")); assert(s.includes("'gear-charms': 'gch'")); assert(s.includes('<a href="#gear-charms" style="display')); });
 t('Infusion stays out of the planner, the Advisor and the prep data', () => { const js = fs.readFileSync(path.join(__dirname, '../advisor/advisor.js'), 'utf8'); assert(!/infusion/i.test(js)); const k = s.indexOf('var KVK_PREP = {'); assert(!/infusion/i.test(s.slice(k, s.indexOf('\n};', k)))); });
-t('AI agrees with the page', () => { const ai = s.slice(s.indexOf('GEAR AND CHARMS (tab'), s.indexOf('WAR ACADEMY (LIVE')); ['TC 22', 'TC 25', '18 slots, no set bonus', 'Cloak, Breeches', 'Hood, Necklace', 'Ring, Staff', 'NOT in Kingdom 1625 yet'].forEach(x => assert(ai.includes(x), x)); });
+t('Infusion date shows on the page', () => assert(page.includes('Kingdom 1625 on <strong>October 11, 2027</strong>')));
+t('AI agrees with the page', () => { const ai = s.slice(s.indexOf('GEAR AND CHARMS (tab'), s.indexOf('WAR ACADEMY (LIVE')); ['TC 22', 'TC 25', '18 slots, no set bonus', 'Cloak, Breeches', 'Hood, Necklace', 'Ring, Staff', 'NOT in Kingdom 1625 yet', 'October 11, 2027'].forEach(x => assert(ai.includes(x), x)); });
 t('castle page no longer tells other alliances to fill the garrison', () => { assert(!s.includes('the others fill its garrison')); assert(s.includes('Join one of the larger battling alliances before the fight')); assert(s.includes('KINGDOM 1625 PLAN: members of smaller 1625 alliances join')); });
 console.log(n + ' passed');
