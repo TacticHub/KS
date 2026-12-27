@@ -37,9 +37,13 @@
     var t = short ? fill(settings.caption, v) : caption(v), own = t.replace(/#join(?![\w-])/g, '#join-' + v.id).replace(/Watch more:/g, 'Watch:');
     return own.indexOf(link(v)) >= 0 ? own : own + '\n\n' + link(v);
   }
+  /* For services that add the link themselves */
+  function inviteOnly(v) { return invite(v).split(link(v)).join('').replace(/\s*Watch:\s*$/, '').trim(); }
   var enc = encodeURIComponent;
   /* file: needs the video itself, page = where to upload it on a computer.
-     url: opens a ready-made post. paste: copies the invite and opens the app. */
+     url: opens a ready-made post. paste: copies the invite and opens the app.
+     text: no web address to post to, so phones open the share menu with the invite.
+     here: opens the phone's or computer's own app. more: shown under "More places". */
   var PLATFORMS = [
     { id: 'tiktok', name: 'TikTok', file: 1, page: 'https://www.tiktok.com/upload' },
     { id: 'instagram', name: 'Instagram', file: 1, page: 'https://www.instagram.com/' },
@@ -49,8 +53,26 @@
     { id: 'discord', name: 'Discord', paste: 1, page: 'https://discord.com/channels/@me' },
     { id: 'whatsapp', name: 'WhatsApp', url: function (v) { return 'https://wa.me/?text=' + enc(invite(v)); } },
     { id: 'x', name: 'X', url: function (v) { return 'https://x.com/intent/post?text=' + enc(invite(v, true)); } },
-    { id: 'reddit', name: 'Reddit', url: function (v) { return 'https://www.reddit.com/submit?url=' + enc(link(v)) + '&title=' + enc(v.title + ' - Join Kingdom 1625'); } }
+    { id: 'reddit', name: 'Reddit', url: function (v) { return 'https://www.reddit.com/submit?url=' + enc(link(v)) + '&title=' + enc(v.title + ' - Join Kingdom 1625'); } },
+    { id: 'telegram', name: 'Telegram', url: function (v) { return 'https://t.me/share/url?url=' + enc(link(v)) + '&text=' + enc(inviteOnly(v)); } },
+    { id: 'line', name: 'LINE', url: function (v) { return 'https://social-plugins.line.me/lineit/share?url=' + enc(link(v)) + '&text=' + enc(inviteOnly(v)); } },
+    { id: 'snapchat', name: 'Snapchat', more: 1, file: 1, page: 'https://www.snapchat.com/' },
+    { id: 'messenger', name: 'Messenger', more: 1, text: 1 },
+    { id: 'kakaotalk', name: 'KakaoTalk', more: 1, text: 1 },
+    { id: 'wechat', name: 'WeChat', more: 1, text: 1 },
+    { id: 'viber', name: 'Viber', more: 1, text: 1 },
+    { id: 'vk', name: 'VK', more: 1, url: function (v) { return 'https://vk.com/share.php?url=' + enc(link(v)) + '&title=' + enc(v.title + ' - Join Kingdom 1625'); } },
+    { id: 'threads', name: 'Threads', more: 1, url: function (v) { return 'https://www.threads.com/intent/post?text=' + enc(invite(v, true)); } },
+    { id: 'bluesky', name: 'Bluesky', more: 1, url: function (v) { return 'https://bsky.app/intent/compose?text=' + enc(invite(v, true)); } },
+    { id: 'sms', name: 'your messages', label: 'Text message', more: 1, here: function (v) { return 'sms:?&body=' + enc(invite(v)); } },
+    { id: 'email', name: 'your email', label: 'Email', more: 1, here: function (v) { return 'mailto:?subject=' + enc('Come play with us in Kingdom 1625') + '&body=' + enc(invite(v)); } }
   ];
+  function btnText(p) { return p.label || 'Share to ' + p.name; }
+  function shareButtons(more) {
+    return PLATFORMS.filter(function (p) { return !!p.more === more; }).map(function (p) {
+      return '<button type="button" class="jn-btn' + (more ? ' jn-ghost' : '') + '" data-to="' + p.id + '">' + btnText(p) + '</button>';
+    }).join('');
+  }
   function platform(id) { return PLATFORMS.filter(function (p) { return p.id === id; })[0]; }
   function token() { return typeof deviceToken === 'function' ? deviceToken() : null; }
   function headers(extra) { var h = extra || {}, t = token(); if (t) h['X-MT-Token'] = t; return h; }
@@ -104,9 +126,10 @@
       + '<p class="jn-by">By ' + by(v) + (v.players ? ' &middot; Featuring ' + esc(v.players) : '') + '</p>'
       + '<div class="jn-cta"><strong>Want to join 1625?</strong><p>Message any R4 in VIP before the next Kingdom Transfer.</p><p class="jn-note">For players in Transfer Group ' + esc(settings.group) + '.</p></div>'
       + '<div class="jn-share" id="jnShare"><div class="jn-more">Share this video</div><div class="jn-actions">'
-      + PLATFORMS.map(function (p) { return '<button type="button" class="jn-btn jn-p-' + p.id + '" data-to="' + p.id + '">Share to ' + p.name + '</button>'; }).join('')
+      + shareButtons(false)
       + '<button type="button" class="jn-btn" data-copy="world">Copy for World Chat</button>'
-      + (canShareFiles() ? '<button type="button" class="jn-btn" data-to="more">More apps</button>' : '') + '</div>'
+      + (canShareFiles() ? '<button type="button" class="jn-btn" data-to="more">Any other app</button>' : '') + '</div>'
+      + '<details class="jn-details jn-places"><summary>More places to share</summary><div class="jn-actions">' + shareButtons(true) + '</div></details>'
       + '<p class="jn-note jn-status" id="jnShareNote" role="status"></p></div>'
       + '<div class="jn-actions jn-plain"><a class="jn-btn jn-ghost" id="jnDown" href="' + src + '?dl=1">Download (' + mb(v.size) + ')</a>'
       + '<button type="button" class="jn-btn jn-ghost" data-copy="caption">Copy caption</button>'
@@ -142,6 +165,13 @@
       say(p.copy ? p.name + ' doesn\'t let websites fill in the text, so the invite is copied. Paste it above the link.' : 'Your ' + p.name + ' post is filled in. Check it, then send it.');
       return openPage(p.url(v), p.name);
     }
+    if (p.here) { say('Opening ' + p.name + ' with the invite filled in.'); location.href = p.here(v); return; }
+    if (p.text) {
+      copy(invite(v));
+      if (!navigator.share || !window.matchMedia('(pointer: coarse)').matches) return say('The invite and video link are copied. Open ' + p.name + ' and paste.');
+      say('Pick ' + p.name + ' in the menu. The invite is also copied, in case you need to paste it.');
+      return navigator.share({ text: invite(v) }).then(function () { toast('Shared - thank you!'); }, function () {});
+    }
     if (p.paste) {
       return copy(invite(v), 'Invite copied').then(function (ok) {
         say(ok ? 'The invite and video link are copied. Pick a channel in ' + p.name + ' and paste.' : 'Copy the text below, then paste it in ' + p.name + '.');
@@ -172,7 +202,7 @@
     app.querySelectorAll('[data-to]').forEach(function (b) {
       var q = platform(b.dataset.to);
       b.disabled = !!busy && !!(!q || q.file);
-      b.textContent = b.dataset.to === p.id && text ? text : q ? 'Share to ' + q.name : 'More apps';
+      b.textContent = b.dataset.to === p.id && text ? text : q ? btnText(q) : 'Any other app';
     });
   }
   function getFile(p) {

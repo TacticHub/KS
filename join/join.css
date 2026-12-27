@@ -17,6 +17,7 @@
 .jn-share .jn-btn { min-height: 48px; }
 .jn-plain { margin-top: 12px; }
 .jn-plain .jn-btn:first-child { grid-column: 1 / -1; }
+.jn-places .jn-actions { margin-top: 8px; }
 .jn-status { min-height: 1.5em; }
 .jn-status a { color: var(--gold-light); }
 @media (min-width: 700px) { .jn-share .jn-actions, .jn-plain { grid-template-columns: repeat(3, 1fr); } .jn-plain .jn-btn:first-child { grid-column: auto; } }
