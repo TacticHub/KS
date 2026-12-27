@@ -19,7 +19,7 @@
 
   /* ================= CORE (no DOM - also used by tests) ================= */
 
-  var RULES_VERSION = '2026-12-20.2';
+  var RULES_VERSION = '2026-12-27.1';
   var NAMES = {
     gems: 'Gems', truegold: 'Truegold', truegoldDust: 'Truegold Dust', heroXp: 'Hero XP',
     stamina: 'Governor Stamina', petFood: 'Pet Food', bread: 'Bread', wood: 'Wood', stone: 'Stone', iron: 'Iron', gold: 'Gold',
@@ -295,7 +295,8 @@
     if (!ri) return { stars: null, text: '' };
     var key = spend === 'big' ? 'whale' : spend === 'mid' ? 'midSpender' : 'f2p';
     var t = ri[key] || ri.f2p || '';
-    if (/^max\b/i.test(t)) return { stars: 5, text: t };
+    /* starTarget holds the real numbers; null means no star target. Never read stars out of words like "Max". */
+    if (hero.starTarget) return { stars: hero.starTarget[key] == null ? null : hero.starTarget[key], text: t };
     if (/^skip/i.test(t)) return { stars: 0, text: t };
     var m = /(\d)\s*-?\s*star/i.exec(t);
     return { stars: m ? Number(m[1]) : null, text: t };
@@ -343,7 +344,7 @@
         if (!h.name) return;
         var t = targetStars(byName[h.name], spend);
         if (t.stars && h.stars < t.stars) gaps.push({ h: h, target: t.stars, gap: t.stars - h.stars, text: t.text });
-        else if (t.stars === null && h.gen === maxGen && h.stars < 5) gaps.push({ h: h, target: null, gap: 5 - h.stars, text: t.text });
+        else if (t.stars === null && h.gen === maxGen && h.stars < 5 && byName[h.name] && byName[h.name].rarity === 'Legendary') gaps.push({ h: h, target: null, gap: 5 - h.stars, text: t.text });
       });
       gaps.sort(function (a, b) { return (b.h.gen || 0) - (a.h.gen || 0) || b.gap - a.gap; });
       var lockedNames = locked.map(function (h) {
@@ -363,6 +364,10 @@
             (kvkMode ? 'Ascend on prep Days 2-3, when shards score (Mythic 3,040 each).' : 'Buy shards for the heroes you actually march with.'),
           strong: top.length > 0 && (top[0].gap >= 1.5 || top[0].h.gen === maxGen) };
       }
+      var joiners = heroes.filter(function (h) { return !h.locked && h.name && byName[h.name] && byName[h.name].primaryRole === 'Joiner' && byName[h.name].firstSkill && byName[h.name].firstSkill.use === 'offense'; });
+      if (joiners.length) check.push({ key: 'joiner', title: 'Your rally joiner Hero', link: '#heroes',
+        evidence: joiners.map(function (h) { return h.name + ': ' + byName[h.name].firstSkill.name + ' - ' + byName[h.name].firstSkill.effect; }),
+        why: 'If you join rallies, get one of these first Expedition skills to Lv. 5 before chasing more stars. Skill levels aren\'t on the Heroes screenshot, so check in-game. These Heroes have no exclusive weapon - don\'t buy Widgets for them.' });
       var unlocked = heroes.filter(function (h) { return !h.locked && h.level; });
       var at80 = unlocked.filter(function (h) { return h.level >= 80; }).length;
       if (unlocked.length) {
