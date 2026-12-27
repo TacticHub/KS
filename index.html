@@ -1343,6 +1343,8 @@
     flex-shrink: 0;
     box-shadow: 0 2px 10px rgba(0,0,0,0.12);
   }
+  /* Thumbnail-size art: show it small and sharp instead of stretched. Larger files fill the frame by themselves. */
+  .hdb-detail-portrait.hdb-portrait-small { width: 72px; height: 72px; }
   .hdb-detail-portrait-fallback {
     width: 130px;
     height: 160px;
@@ -18999,7 +19001,7 @@ HERO_DATA.forEach(function (h) {
   h.availableNow = heroGen(h.generation).open;
   if (h.generation < 6) return;
   h.rarity = 'Legendary'; h.generalShards = true; h.comingSoon = !h.availableNow; h.releaseTiming = genDate(h.generation);
-  h.emoji = { Infantry: '🛡️', Cavalry: '🐎', Archer: '🏹' }[h.troopType]; h.image = null;
+  h.emoji = { Infantry: '🛡️', Cavalry: '🐎', Archer: '🏹' }[h.troopType]; h.image = 'https://tactichub.github.io/KS/images/heroes/' + (h.id === 'wee-woo' ? 'Weeandwoo' : h.name) + '.jpg';
   h.pvpRating = h.pveRating = h.bearRating = h.f2pRating = '-'; h.starTarget = { f2p: null, midSpender: null, whale: null };
   h.widget = h.exclusiveWeapon.name + '. Always on: the weapon\'s own stats, which grow with its level. Conditional (' + h.exclusiveWeapon.skill + '): ' + h.exclusiveWeapon.effect + ', only when ' + (h.exclusiveWeapon.type === 'rally' ? 'this Hero starts the rally' : 'defending') + '. In Hero battles only, ' + h.exclusiveWeapon.conquest + '.';
   h.tags = [h.troopType, h.primaryRole, 'Gen ' + h.generation]; h.evidence = 'Community sources, checked Dec 27, 2026. Not confirmed in Kingdom 1625';
@@ -19405,7 +19407,7 @@ function hdbRenderDetail(h) {
   return `
     <div class="hdb-detail-panel">
       <div class="hdb-detail-header">
-        ${h.image ? `<img class="hdb-detail-portrait" src="${h.image}" alt="${h.name}">` : `<div class="hdb-detail-portrait-fallback">${h.emoji || '⚔️'}</div>`}
+        ${h.image ? `<img class="hdb-detail-portrait" src="${h.image}" alt="${h.name}" onload="this.classList.toggle('hdb-portrait-small', this.naturalWidth < 130)">` : `<div class="hdb-detail-portrait-fallback">${h.emoji || '⚔️'}</div>`}
         <div class="hdb-detail-header-text">
           <div class="hdb-detail-label" style="margin-bottom:6px;">Overview</div>
           <div class="hdb-detail-content" style="margin-bottom:8px;">${h.shortDescription || ''}</div>
