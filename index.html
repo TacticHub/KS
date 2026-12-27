@@ -3357,7 +3357,6 @@
     <a href="#governor-advisor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F9ED;</span>Governor Advisor</a>
     <a href="#f2p"><span class="nav-icon">&#x1F4B0;</span>F2P Strategy</a>
     <a href="#transfer"><span class="nav-icon">&#x1F30D;</span>Kingdom Transfer</a>
-    <a href="#join"><span class="nav-icon">&#x1F3AC;</span>Join 1625</a>
     <a href="#kvk"><span class="nav-icon">&#x2694;</span>KvK</a>
     <a href="#master-academy"><span class="nav-icon">&#x1F393;</span>Master Academy</a>
     <a href="#pets" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F43E;</span>Pets</a>
@@ -3365,6 +3364,7 @@
     <a href="#war-academy"><span class="nav-icon">&#x2694;&#xFE0F;</span>War Academy</a>
 
     <div class="sidebar-divider">Resources</div>
+    <a href="#join"><span class="nav-icon">&#x1F3AC;</span>Recruit for 1625</a>
     <a href="#resources"><span class="nav-icon">&#x1F4DA;</span>Community Links</a>
     <a href="#gift-codes"><span class="nav-icon">&#x1F381;</span>Gift Codes</a>
     <a href="#tools"><span class="nav-icon">&#x1F9EE;</span>Tools &amp; Calculators</a>
@@ -14334,19 +14334,46 @@ const FishingMath = {
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
 
-<!-- JOIN 1625 (code lives in join/join.js and join.css, loaded when the tab opens; approvals at join/approve.html) -->
+<!-- RECRUIT FOR 1625 (tab id is still "join" so video links like #join-7 keep working; code lives in join/join.js and join.css, loaded when the tab opens; approvals at join/approve.html) -->
 <section id="join" class="tab-panel">
   <div class="section-header">
     <span class="section-icon">&#x1F3AC;</span>
-    <h2>Join 1625</h2>
+    <h2>Recruit for 1625</h2>
   </div>
-  <p>Our players star in their own music videos. Watch one, then come play with us. Kingdom 1625 is several alliances working as one: we share our strategy, plan for KvK together, and look for strong, active, team-first players. Tyrants and bullies need not apply.</p>
+
+  <div class="omen-hero-card" aria-label="Omen invites you to recruit for Kingdom 1625">
+    <div class="omen-hero-copy">
+      <span class="omen-kicker">Let's recruit for 1625 together</span>
+      <h2>Do you enjoy playing in 1625? We thought so.</h2>
+      <p>Let's bring more active players to our kingdom. Every video you share could reach someone who's looking for a new home, and together we'll have even more fun.</p>
+    </div>
+    <img class="omen-hero-art" src="assets/characters/omen/omen-pointing.webp" alt="Omen pointing the way" width="700" height="700" decoding="async" loading="lazy" onerror="this.hidden=true">
+  </div>
+
+  <h3 id="jn-how-it-works">How It Works</h3>
+  <div class="wa-role-grid">
+    <div class="wa-role-card">
+      <div class="wa-role-title">1. Share a video</div>
+      <div class="pet-desc">No video of your own? Use anyone's. Pick one below and tap where you want to share it: TikTok, Instagram, Discord, World Chat, and more. The invite is already written for you.</div>
+    </div>
+    <div class="wa-role-card">
+      <div class="wa-role-title">2. Add your own</div>
+      <div class="pet-desc">Been recruiting already? Have videos already? <a href="#jn-add-video" style="color:var(--gold);">Upload them here</a> so the whole kingdom can share them too.</div>
+    </div>
+    <div class="wa-role-card">
+      <div class="wa-role-title">3. Help them join</div>
+      <div class="pet-desc">When someone's interested, tell them to message any R4 in VIP before the next Kingdom Transfer. We want active, team-first players. See <a href="#transfer" style="color:var(--gold);">who we're looking for</a>.</div>
+    </div>
+  </div>
+
+  <h3 id="jn-videos">Videos to Share</h3>
+  <p>Everything here is ready to share. If you're visiting from another kingdom, welcome! Watch a few, then see how to join us under each video.</p>
 
   <div id="joinApp" aria-live="polite"><p>Loading videos...</p></div>
   <noscript><p>The videos need JavaScript.</p></noscript>
 
   <h3 id="jn-add-video">Add Your Video</h3>
-  <p>Made a video for 1625? Send it in. Every video is checked before it appears here. <strong>Approval should take 24 hours at the most.</strong></p>
+  <p>Already have a video that shows off 1625? Send it in, and everyone here can help share it. Every video is checked before it appears here. <strong>Approval should take 24 hours at the most.</strong></p>
   <p id="joinSoon" hidden>Uploads open soon.</p>
   <form id="joinUpload" class="jn-form" hidden>
     <div class="jn-field"><label for="jnFile">Your video <small>MP4, up to 250 MB</small></label><input type="file" id="jnFile" accept="video/mp4,.mp4"></div>
@@ -14415,7 +14442,7 @@ const FishingMath = {
   <h3>Recruitment Strategy - Bring Strength to 1625</h3>
   <div class="callout callout-info">
     <span class="callout-label">&#x1F3AC; Share Our Videos</span>
-    The <a href="#join" style="color:var(--gold);">Join 1625</a> tab has our players' music videos with a ready-made invite for social media and World Chat. Share one, or add your own.
+    Help us recruit on the <a href="#join" style="color:var(--gold);">Recruit for 1625</a> tab. It has our players' videos with a ready-made invite for social media and World Chat. Share one, or add your own.
   </div>
   <div class="callout callout-tip">
     <span class="callout-label">&#x1F3AF; The Goal</span>
@@ -14784,7 +14811,7 @@ PETS: Pets unlock based on kingdom age. Full roster (13 pets, verified via v2.ki
 
 KINGDOM TRANSFER: Every 40-60 days a transfer window opens. Players can move their entire account to a different kingdom. Troops, resources, heroes, and items transfer with you - map position resets - alliance membership does NOT auto-transfer. Players do NOT need R4/R5 permission or approval to transfer away - never say approval is required. Tone: the guide jokes that you're already in the best kingdom (1625), so why leave? Reasons players transfer: escape a dominated kingdom, reunite with allies, KvK bracket optimization (younger kingdoms matched against similar ages). Restrictions: target kingdom must be within an eligible age bracket, Town Center level may impose kingdom age requirements, clear active timers before transferring, line up an alliance invite for arrival. KINGDOM 1625 RECRUITMENT STRATEGY: use transfer windows to recruit strong players from other kingdoms who add value to the kingdom and especially our alliances. Look for: strong and active (power and development for their kingdom age, daily login, shows up for rallies/events/KvK), team players (join rallies, help members, follow event plans, communicate), KvK-minded (willing to save resources for KvK and follow a kingdom plan). Do NOT recruit tyrants or bullies no matter their power. Red flags: zeroing smaller players, breaking NAPs or agreements, toxic chat, demanding control or special treatment, kingdom hopping, burned their last kingdom. How to recruit: spot strong fair opponents in KvK/cross-kingdom events and players asking about transfers in world chat or Discord; vet first (chat with them, check public chat behavior, ask contacts in their kingdom about reputation); pitch 1625 as a KvK-first kingdom with organized alliances, event plans, this guide, planning tools, and no tolerance for bullies; confirm their kingdom age and TC level allow transfer to 1625; agree on their alliance and have an invite ready on arrival; welcome and onboard them to the guide, KvK saving rules, and alliance Discord/chat. Share promising recruits (name, power, what you learned) with alliance leadership for placement. Tools: Kingdom Age Tracker at v2.kingshot.net/kingdom-age-tracker, Transfer Planner at v2.kingshot.net/transfer-planner.
 
-JOIN 1625 (new tab, Dec 2026, #join): recruitment page with music videos made by and featuring Kingdom 1625 players. To join 1625, message any R4 in VIP before the next Kingdom Transfer (players must be in the same transfer group). Each video has its own short link (#join- plus its number), one share button per platform and copy buttons for a caption and a World Chat message. TikTok, Instagram and YouTube: phones open the share menu with the video attached (pick the app), computers download the video and open the site; the caption is copied to paste in. Discord: the invite and link are copied to paste into a channel. Facebook, WhatsApp, X and Reddit: a link post opens ready to send (on Facebook, paste the copied invite). In-game links can't be opened directly: tapping one in World Chat copies it, then paste it in a browser. Anyone can upload an MP4 up to 250 MB, 3 a day per device; every video waits for approval before it appears, which should take 24 hours at the most.
+RECRUIT FOR 1625 (new tab under Resources, Dec 2026, #join): goal is for the whole kingdom to recruit active, team-first players together. Members can 1) share anyone's video, 2) upload videos they already have, 3) point interested players to an R4 in VIP. Has music videos made by and featuring Kingdom 1625 players. To join 1625, message any R4 in VIP before the next Kingdom Transfer (players must be in the same transfer group). Each video has its own short link (#join- plus its number), one share button per platform and copy buttons for a caption and a World Chat message. TikTok, Instagram and YouTube: phones open the share menu with the video attached (pick the app), computers download the video and open the site; the caption is copied to paste in. Discord: the invite and link are copied to paste into a channel. Facebook, WhatsApp, X and Reddit: a link post opens ready to send (on Facebook, paste the copied invite). In-game links can't be opened directly: tapping one in World Chat copies it, then paste it in a browser. Anyone can upload an MP4 up to 250 MB, 3 a day per device; every video waits for approval before it appears, which should take 24 hours at the most.
 
 GIFT CODES: Gift codes provide free gems, speed-ups, and resources. Currently active: FIREFRIDAY (expires Mar 30 2026). Redeem at v2.kingshot.net/gift-codes/redeem (enter Player ID then paste code). Auto Redeem all codes at once: v2.kingshot.net/auto-redeem. Full active code list: v2.kingshot.net/gift-codes. New codes appear on official Kingshot Discord, social media, and kingshot.net. R4/R5 should post new codes in your alliance Discord #resources immediately when they drop.
 
@@ -15025,7 +15052,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
-  { date: '2026-12-27', label: 'New Join 1625 tab - watch our players\' music videos, share them with one button each for TikTok, Instagram, YouTube, Discord and more, and upload your own MP4 (every video is approved before it goes live).', link: '#join' },
+  { date: '2026-12-27', label: 'New Recruit for 1625 tab - let\'s bring more active players to our kingdom together. Share our players\' videos with one button each for TikTok, Instagram, Discord, World Chat and more, or upload your own (every video is approved before it goes live).', link: '#join' },
   { date: '2026-12-25', label: 'Dig Solver upgrade: see how often each layout worked, report the ones that did or didn\'t, and save new maps when you finish a stage. It now checks every layout that shares your board\'s shape, and the ones that work steer your next dig.', link: '#wth-dig-solver' },
   { date: '2026-12-23', label: 'New Winter Treasure Hunt tab (Dec 22-28) - team rules, 12 free Snow Shovels a day, rewards for stages 1-20, a Dig Solver where you tap your board and get the next tile to try, and a Three-Team Planner that shows which team is closest to Master Sculptor.', link: '#winter-treasure-hunt' },
   { date: '2026-12-21', label: 'Cleaner navigation: the wall of tab buttons is now one row - Home, City & Growth, Combat, Events, Strategy, Resources and Ask AI. Tap a category to see its guides. An orange dot on a category means something inside is new or updated.', link: '#home' },
@@ -16860,12 +16887,12 @@ const TABS = [
   { id: 'governor-advisor', label: 'Governor Advisor', group: 'Strategy', desc: 'Upload your profile, heroes and backpack screenshots and get a personal buy list - for KvK prep or natural progression.' },
   { id: 'f2p',            label: 'F2P Strategy',      group: 'Strategy', desc: 'Consistency and efficiency over speed.' },
   { id: 'transfer',       label: 'Kingdom Transfer',  group: 'Strategy', desc: 'You are already in the best kingdom - plus how to recruit strong players (not bullies) to 1625.' },
-  { id: 'join',           label: 'Join 1625',         group: 'Strategy', desc: 'Watch our players\' music videos, share them with a ready-made invite, or add your own.' },
   { id: 'kvk',            label: 'KvK',               group: 'Strategy', desc: 'Day-by-day prep plan, what to save for which day, minister sign-ups, and battle survival rules.' },
   { id: 'master-academy', label: 'Master Academy',    group: 'Strategy', desc: 'Masters, journeys, and which resources are KvK-sensitive.' },
   { id: 'pets',           label: 'Pets',              group: 'Strategy', desc: 'Pet gallery, max levels, refinement colors and caps, K#1625 dates, and priorities by playstyle.' },
   { id: 'truegold',       label: 'True Gold',         group: 'Strategy', desc: 'TG1 through TG8 - costs, sources, the Crucible, Super Refinement for Tempered Truegold, and upgrade order.' },
   { id: 'war-academy',    label: 'War Academy',       group: 'Strategy', desc: 'Truegold Dust research path to T11 troops, paced around KvK.' },
+  { id: 'join',           label: 'Recruit for 1625',  group: 'Resources', desc: 'Share our players\' videos, add your own, and help bring more active players to our kingdom.' },
   { id: 'resources',      label: 'Community Links',   group: 'Resources', desc: 'Creators and sites we trust for Kingshot strategy.' },
   { id: 'gift-codes',     label: 'Gift Codes',        group: 'Resources', desc: 'How to redeem codes and where new ones appear.' },
   { id: 'tools',          label: 'Tools & Calculators', group: 'Resources', desc: 'Calculators, planners, and databases on v2.kingshot.net.' },
@@ -18970,7 +18997,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'ask-ai': 'chat, ai, question, ask',
     'strongest-governor': 'sg, hall of governors, hog',
     'transfer': 'kingdom transfer, migrate, migration, recruiting',
-    'join': 'video, videos, music video, music videos, recruitment, recruit, upload video, mp4, share video, world chat invite',
+    'join': 'join 1625, recruiting, recruit for 1625, video, videos, music video, music videos, recruitment, recruit, upload video, mp4, share video, world chat invite',
     'mystic-trial': 'trial crystals, mystic trials, winning formations',
     'alliance-mobilization': 'mobilization, am',
     'all-out': 'all out event',
