@@ -4,9 +4,10 @@
  *
  *   Gallery: approved videos from the Worker (/join/videos). Links like
  *   #join-7 open straight to video 7.
- *   Sharing: phones get the share menu with the video attached; computers
- *   download it. Captions are copied, because TikTok and Instagram don't
- *   let a website fill them in.
+ *   Sharing: one button per platform (PLATFORMS below). TikTok, Instagram and
+ *   YouTube need the video itself: phones get the share menu with it attached,
+ *   computers download it and open the upload page. The others get a link post.
+ *   Text is copied wherever a website isn't allowed to fill it in.
  *   Upload: MP4 up to 250 MB, sent in pieces with retries. Nothing is
  *   public until it is approved on join/approve.html.
  */
@@ -28,6 +29,26 @@
   function link(v) { return SITE + '#join-' + v.id; }
   function fill(t, v) { return String(t).split('{group}').join(settings.group).split('{link}').join(link(v)); }
   function caption(v) { return (v.caption ? v.caption + '\n\n' : '') + fill(settings.caption, v); }
+  /* The invite with this video's own link in it, for posts that share a link */
+  function invite(v, short) {
+    var t = short ? fill(settings.caption, v) : caption(v), own = t.replace(/#join(?![\w-])/g, '#join-' + v.id).replace(/Watch more:/g, 'Watch:');
+    return own.indexOf(link(v)) >= 0 ? own : own + '\n\n' + link(v);
+  }
+  var enc = encodeURIComponent;
+  /* file: needs the video itself, page = where to upload it on a computer.
+     url: opens a ready-made post. paste: copies the invite and opens the app. */
+  var PLATFORMS = [
+    { id: 'tiktok', name: 'TikTok', file: 1, page: 'https://www.tiktok.com/upload' },
+    { id: 'instagram', name: 'Instagram', file: 1, page: 'https://www.instagram.com/' },
+    { id: 'youtube', name: 'YouTube', file: 1, page: 'https://www.youtube.com/upload' },
+    /* Facebook drops everything after #, so it gets ?join=7, which the guide turns back into #join-7 */
+    { id: 'facebook', name: 'Facebook', copy: 1, url: function (v) { return 'https://www.facebook.com/sharer/sharer.php?u=' + enc(SITE + '?join=' + v.id); } },
+    { id: 'discord', name: 'Discord', paste: 1, page: 'https://discord.com/channels/@me' },
+    { id: 'whatsapp', name: 'WhatsApp', url: function (v) { return 'https://wa.me/?text=' + enc(invite(v)); } },
+    { id: 'x', name: 'X', url: function (v) { return 'https://x.com/intent/post?text=' + enc(invite(v, true)); } },
+    { id: 'reddit', name: 'Reddit', url: function (v) { return 'https://www.reddit.com/submit?url=' + enc(link(v)) + '&title=' + enc(v.title + ' - Join Kingdom 1625'); } }
+  ];
+  function platform(id) { return PLATFORMS.filter(function (p) { return p.id === id; })[0]; }
   function token() { return typeof deviceToken === 'function' ? deviceToken() : null; }
   function headers(extra) { var h = extra || {}, t = token(); if (t) h['X-MT-Token'] = t; return h; }
 
@@ -60,10 +81,11 @@
     }
     app.innerHTML = '<div id="jnPlayer" class="jn-player"></div>'
       + (videos.length > 1 ? '<div class="jn-more">All videos</div><div class="jn-grid">' + videos.map(function (v) {
-        return '<button type="button" class="jn-card" data-id="' + v.id + '">'
+        return '<div class="jn-item"><button type="button" class="jn-card" data-id="' + v.id + '">'
           + '<span class="jn-thumb">' + (v.poster ? '<img src="' + API + '/poster/' + v.id + '" alt="" loading="lazy" decoding="async">' : '')
           + '<span class="jn-play" aria-hidden="true">&#9654;</span>' + (v.duration ? '<span class="jn-time">' + time(v.duration) + '</span>' : '') + '</span>'
-          + '<span class="jn-card-title">' + esc(v.title) + '</span><span class="jn-by">' + by(v) + '</span></button>';
+          + '<span class="jn-card-title">' + esc(v.title) + '</span><span class="jn-by">' + by(v) + '</span></button>'
+          + '<button type="button" class="jn-card-share" data-share-id="' + v.id + '" aria-label="Share ' + esc(v.title) + '">Share</button></div>';
       }).join('') + '</div>' : '');
   }
 
@@ -78,12 +100,14 @@
       + '<div class="jn-title">' + (v.featured ? '<span class="jn-badge">Featured</span> ' : '') + esc(v.title) + '</div>'
       + '<p class="jn-by">By ' + by(v) + (v.players ? ' &middot; Featuring ' + esc(v.players) : '') + '</p>'
       + '<div class="jn-cta"><strong>Want to join 1625?</strong><p>Message any R4 in VIP before the next Kingdom Transfer.</p><p class="jn-note">For players in Transfer Group ' + esc(settings.group) + '.</p></div>'
-      + '<div class="jn-actions"><button type="button" class="jn-btn" id="jnShare">Share this video</button>'
-      + '<a class="jn-btn jn-ghost" id="jnDown" href="' + src + '?dl=1">Download (' + mb(v.size) + ')</a>'
+      + '<div class="jn-share" id="jnShare"><div class="jn-more">Share this video</div><div class="jn-actions">'
+      + PLATFORMS.map(function (p) { return '<button type="button" class="jn-btn jn-p-' + p.id + '" data-to="' + p.id + '">Share to ' + p.name + '</button>'; }).join('')
+      + '<button type="button" class="jn-btn" data-copy="world">Copy for World Chat</button>'
+      + (canShareFiles() ? '<button type="button" class="jn-btn" data-to="more">More apps</button>' : '') + '</div>'
+      + '<p class="jn-note jn-status" id="jnShareNote" role="status"></p></div>'
+      + '<div class="jn-actions jn-plain"><a class="jn-btn jn-ghost" id="jnDown" href="' + src + '?dl=1">Download (' + mb(v.size) + ')</a>'
       + '<button type="button" class="jn-btn jn-ghost" data-copy="caption">Copy caption</button>'
-      + '<button type="button" class="jn-btn jn-ghost" data-copy="world">Copy for World Chat</button>'
       + '<button type="button" class="jn-btn jn-ghost" data-copy="link">Copy link</button></div>'
-      + '<p class="jn-note" id="jnShareNote" role="status">The caption is copied when you share. Paste it into your post.</p>'
       + '<details class="jn-details"><summary>See the sharing text</summary><div class="jn-label">Caption for social media</div><div class="jn-text">' + esc(caption(v)) + '</div>'
       + '<div class="jn-label">World Chat</div><div class="jn-text">' + esc(fill(settings.worldChat, v)) + '</div>'
       + '<div class="jn-label">World Chat, shorter</div><div class="jn-text">' + esc(fill(settings.worldChatShort, v)) + '</div>'
@@ -95,30 +119,64 @@
     if (opts.scroll) box.scrollIntoView({ block: 'start', behavior: opts.smooth ? 'smooth' : 'instant' });
   }
 
-  /* Phones only open the share menu right after a tap, and the video has to be
-     downloaded first. So: first tap gets the video ready, second tap shares it. */
+  /* Phones only open the share menu within a few seconds of a tap, and the video has to
+     download first. A small video opens the menu in one tap; a big one needs a second. */
   function canShareFiles() {
     try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(1)], 'a.mp4', { type: 'video/mp4' })] })); } catch (e) { return false; }
   }
-  function share() {
-    var v = current, btn = $('jnShare'), note = $('jnShareNote');
-    if (!canShareFiles()) {
-      copy(caption(v), 'Caption copied - paste it into your post');
-      note.textContent = 'Your video is downloading and the caption is copied. Upload the video to TikTok, Instagram, YouTube or Discord, then paste the caption.';
-      $('jnDown').click();
-      return;
+  function say(t) { var n = $('jnShareNote'); if (n) n.textContent = t; }
+  function openPage(url, name) {
+    var w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (e) {} return; }
+    var n = $('jnShareNote'), a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open ' + name;
+    n.appendChild(document.createTextNode(' ')); n.appendChild(a);
+  }
+  function shareTo(id) {
+    var v = current, p = platform(id) || { id: 'more', name: 'an app', file: 1 };
+    if (p.url) {
+      if (p.copy) copy(invite(v));
+      say(p.copy ? p.name + ' doesn\'t let websites fill in the text, so the invite is copied. Paste it above the link.' : 'Your ' + p.name + ' post is filled in. Check it, then send it.');
+      return openPage(p.url(v), p.name);
     }
-    if (shareFile) {
-      navigator.share({ files: [shareFile] }).then(function () { toast('Shared - thank you!'); }, function (e) {
-        if (e && e.name !== 'AbortError') note.textContent = 'Your phone couldn\'t open the share menu. Use Download, then post it from your gallery. The caption is copied.';
+    if (p.paste) {
+      return copy(invite(v), 'Invite copied').then(function (ok) {
+        say(ok ? 'The invite and video link are copied. Pick a channel in ' + p.name + ' and paste.' : 'Copy the text below, then paste it in ' + p.name + '.');
+        openPage(p.page, p.name);
       });
-      return;
     }
-    if (shareJob) return;
+    if (!canShareFiles()) {
+      return copy(caption(v), 'Caption copied').then(function () {
+        say('The video is downloading and the caption is copied. Add the video in ' + p.name + ', then paste the caption.');
+        $('jnDown').click();
+        openPage(p.page, p.name);
+      });
+    }
     copy(caption(v));
-    var ctl = shareJob = new AbortController();
-    btn.disabled = true; btn.textContent = 'Getting the video ready...';
-    note.textContent = 'Caption copied. Getting the video ready to attach.';
+    if (shareFile) return sendFile(p);
+    getFile(p);
+  }
+  function sendFile(p) {
+    var pick = p.id === 'more' ? 'Pick an app' : 'Pick ' + p.name;
+    say('Caption copied. ' + pick + ' in the menu, then paste it into your post.');
+    navigator.share({ files: [shareFile] }).then(function () { toast('Shared - thank you!'); }, function (e) {
+      if (!e || e.name === 'AbortError') return;
+      if (e.name === 'NotAllowedError') { label(p, 'Ready - tap again', false); say('The video is ready and the caption is copied. Tap again to open the share menu.'); return; }
+      say('Your phone couldn\'t open the share menu. Use Download, then post it from your gallery. The caption is copied.');
+    });
+  }
+  function label(p, text, busy) {
+    app.querySelectorAll('[data-to]').forEach(function (b) {
+      var q = platform(b.dataset.to);
+      b.disabled = !!busy && !!(!q || q.file);
+      b.textContent = b.dataset.to === p.id && text ? text : q ? 'Share to ' + q.name : 'More apps';
+    });
+  }
+  function getFile(p) {
+    if (shareJob) return;
+    var v = current, ctl = shareJob = new AbortController();
+    label(p, 'Getting ready...', true);
+    say('Caption copied. Getting the video ready to attach.');
     fetch(API + '/video/' + v.id, { signal: ctl.signal }).then(function (r) {
       if (!r.ok) throw new Error('load');
       if (!r.body || !r.body.getReader) return r.blob();
@@ -127,30 +185,35 @@
         return rd.read().then(function (x) {
           if (x.done) return new Blob(parts, { type: 'video/mp4' });
           parts.push(x.value); got += x.value.length;
-          if (current === v) btn.textContent = 'Getting ready... ' + Math.min(99, Math.round(got / v.size * 100)) + '%';
+          if (shareJob === ctl) label(p, 'Getting ready ' + Math.min(99, Math.round(got / v.size * 100)) + '%', true);
           return next();
         });
       })();
     }).then(function (blob) {
       if (shareJob !== ctl) return;
       shareJob = null; shareFile = new File([blob], 'join-1625-video-' + v.id + '.mp4', { type: 'video/mp4' });
-      btn.disabled = false; btn.textContent = 'Ready - tap to choose an app';
-      note.textContent = 'The caption is copied. Pick your app, then paste it into your post.';
+      label(p, '', false);
+      sendFile(p); /* opens right away if the download was quick; otherwise asks for one more tap */
     }).catch(function () {
       if (shareJob !== ctl) return;
-      shareJob = null; btn.disabled = false; btn.textContent = 'Share this video';
-      note.textContent = 'The video didn\'t finish loading. Check your connection and tap again.';
+      shareJob = null; label(p, '', false);
+      say('The video didn\'t finish loading. Check your connection and tap again.');
     });
   }
 
   app.addEventListener('click', function (e) {
-    var card = e.target.closest('.jn-card'), c = e.target.closest('[data-copy]');
+    var card = e.target.closest('.jn-card'), c = e.target.closest('[data-copy]'), to = e.target.closest('[data-to]'), sh = e.target.closest('[data-share-id]');
     if (card) {
       var v = find(Number(card.dataset.id));
       if (history.replaceState) history.replaceState(null, '', '#join-' + v.id);
       select(v, { scroll: true, smooth: true });
       var p = $('jnVideo').play(); if (p && p.catch) p.catch(function () {});
-    } else if (e.target.closest('#jnShare')) share();
+    } else if (to) shareTo(to.dataset.to);
+    else if (sh) {
+      select(find(Number(sh.dataset.shareId)));
+      if (history.replaceState) history.replaceState(null, '', '#join-' + current.id);
+      $('jnShare').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
     else if (e.target.closest('#jnRetry')) loadVideos();
     else if (c) {
       var k = c.dataset.copy;

@@ -13,7 +13,13 @@
 .jn-cta p { margin: 2px 0 0; font-size: 1rem; line-height: 1.5; }
 .jn-cta .jn-note { font-size: 0.84rem; }
 .jn-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.jn-actions .jn-btn:first-child { grid-column: 1 / -1; min-height: 52px; font-size: 1.05rem; }
+.jn-share { scroll-margin: 80px; }
+.jn-share .jn-btn { min-height: 48px; }
+.jn-plain { margin-top: 12px; }
+.jn-plain .jn-btn:first-child { grid-column: 1 / -1; }
+.jn-status { min-height: 1.5em; }
+.jn-status a { color: var(--gold-light); }
+@media (min-width: 700px) { .jn-share .jn-actions, .jn-plain { grid-template-columns: repeat(3, 1fr); } .jn-plain .jn-btn:first-child { grid-column: auto; } }
 .jn-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--gold); background: var(--gold); color: #1a1205; font: 700 0.92rem 'Lato', sans-serif; text-decoration: none; cursor: pointer; }
 .jn-btn:disabled { opacity: 0.6; cursor: default; }
 .jn-ghost { background: rgba(10,22,40,0.5); color: var(--gold-light); }
@@ -27,6 +33,10 @@
 .jn-more { font-size: 1.05rem; margin-bottom: 10px; }
 .jn-text { white-space: pre-line; overflow-wrap: anywhere; background: rgba(10,22,40,0.7); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; line-height: 1.5; user-select: text; }
 .jn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.jn-item { display: flex; flex-direction: column; min-width: 0; }
+.jn-item .jn-card { flex: 1; border-radius: 10px 10px 0 0; border-bottom: 0; }
+.jn-card-share { min-height: 44px; border: 1px solid rgba(224,163,57,0.3); border-radius: 0 0 10px 10px; background: rgba(224,163,57,0.16); color: var(--gold-light); font: 700 0.9rem 'Lato', sans-serif; cursor: pointer; }
+.jn-card-share:focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 2px; }
 .jn-card { display: flex; flex-direction: column; min-width: 0; text-align: left; padding: 0 0 10px; border: 1px solid rgba(224,163,57,0.3); border-radius: 10px; overflow: hidden; background: rgba(20,38,63,0.75); color: var(--text); font-family: 'Lato', sans-serif; cursor: pointer; }
 .jn-card.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .jn-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: #0a1628; }
