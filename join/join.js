@@ -369,7 +369,7 @@
     }).then(function () {
       try { localStorage.setItem('jn-who', JSON.stringify({ name: info.name, tag: info.tag })); } catch (e2) {}
       form.reset(); file = null; meta = {}; $('jnPick').hidden = true; who();
-      msg('Uploaded! It\'s waiting for approval and will show up here once it\'s approved.');
+      msg('Uploaded! Approval should take 24 hours at the most. Your video will show up here once it\'s approved.');
       loadMine();
     }).catch(function (err) {
       if (job.id) post('/upload/cancel', { id: job.id }).catch(function () {});
