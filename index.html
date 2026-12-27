@@ -9048,7 +9048,7 @@
   <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Real results from one Kingdom 1625 mid spender's scan, with <strong>KvK prep</strong> picked as the goal. Your list is built from your own screenshots, so it will look different.</p>
   <div class="ga-example" aria-label="Example Governor Advisor results">
     <div class="ga-example-tag">Example</div>
-    <p style="margin:0 0 10px;"><strong>Your buy list - KvK prep.</strong> Buy first: hero shards for Alcar and Rosa; Governor Gear materials. Confirm first: Vivian. Skip buying: extra prep items, speedups, Hero XP, stamina.</p>
+    <p style="margin:0 0 10px;"><strong>Your buy list - KvK prep.</strong> Buy first: hero shards for Vivian, Alcar and Rosa; Governor Gear materials. Skip buying: extra prep items, speedups, Hero XP, stamina.</p>
     <table class="ga-example-table">
       <thead><tr><th>Prep day</th><th>Top chest</th><th>Covered</th></tr></thead>
       <tbody>
@@ -9061,8 +9061,8 @@
     </table>
     <div class="ga-example-group ga-example-first">Buy first</div>
     <div class="ga-example-card">
-      <strong>Hero shards for Alcar, Rosa</strong>
-      <p>Furthest below the star level the Heroes tab recommends for a mid spender. The 436 general Mythic shards already in the backpack work on both, so use those first, and ascend on prep Days 2-3, when shards score.</p>
+      <strong>Hero shards for Vivian, Alcar, Rosa</strong>
+      <p>Furthest below the star level the Heroes tab recommends for a mid spender. The 436 general Mythic shards already in the backpack work on all three, so use those first, and ascend on prep Days 2-3, when shards score.</p>
     </div>
     <div class="ga-example-card">
       <strong>Governor Gear materials</strong>
@@ -9070,8 +9070,8 @@
     </div>
     <div class="ga-example-group">Confirm before you spend</div>
     <div class="ga-example-card">
-      <strong>Vivian, plus locked Thrud and Long Fei</strong>
-      <p>The Heroes tab has no confirmed star target for these yet, and general shards can't unlock a Hero. Check the role you need and the skills in-game before spending.</p>
+      <strong>Locked: Thrud and Long Fei</strong>
+      <p>General shards can't unlock a Hero - only that Hero's own shards can. Check the role you need and the skills in-game before spending.</p>
     </div>
     <div class="ga-example-group ga-example-skip">Skip buying</div>
     <ul class="tips" style="margin:0;">
@@ -18161,7 +18161,7 @@ const HERO_DATA = [
     weaknesses: ['Not a Roulette Hero', 'Little value on defense'],
     bestUses: ['Cavalry slot for a rally leader', 'First-slot Hero when joining, if built'],
     bestPairings: ['Amadeus (Infantry slot)', 'Rosa or Marlin (Archer slot)'],
-    pvpRating: 'A', pveRating: 'B', bearRating: 'C', f2pRating: 'C',
+    pvpRating: 'S', pveRating: 'B', bearRating: 'A', bearJoinRating: 'A', f2pRating: 'C',
     firstSkill: { name: 'Warbringer', effect: 'All squads\' Attack up to +25%', use: 'offense' },
     expeditionSkills: 'Warbringer: all squads\' Attack up to +25%. Values for the other skills are not listed here - check in-game.',
     conquestSkills: 'Cavalry burst damage and mobility support - exact skill values unverified; check in-game',
@@ -18170,7 +18170,7 @@ const HERO_DATA = [
     widgetPriority: 'Medium to high if Margot leads your rallies',
     recommendedInvestment: { f2p: '3-star', midSpender: '4-star', whale: '5-star for Cavalry PvP builds' },
     starTarget: { f2p: 3, midSpender: 4, whale: 5 },
-    notes: 'Compare with a built Petra before switching.',
+    notes: 'Ratings assume max stars (5-star). With fewer stars, treat Margot as a step lower. Compare with a built Petra before switching.',
     tags: ['Cavalry', 'PvP', 'Rally', 'Gen 4'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026'
   },
@@ -18269,9 +18269,9 @@ const HERO_DATA = [
     exclusiveWeapon: { name: null, skill: null, type: 'defender', effect: 'defender squad Defense - check the exact value in-game' },
     widget: 'Exclusive weapon. Always on: the weapon\'s own stats, which grow with its level. Conditional: defender squad Defense - check the exact value in-game, only when defending. The Conquest skill is separate.',
     widgetPriority: 'Low for joiners and rally leaders; situational for garrison leads',
-    recommendedInvestment: { f2p: 'No confirmed star target yet - a community guide says 4-star is enough to get Crouching Tiger to Lv. 5', midSpender: 'No confirmed star target yet - a community guide says 4-star is enough to get Crouching Tiger to Lv. 5', whale: 'No confirmed star target yet - a community guide says 4-star is enough to get Crouching Tiger to Lv. 5' },
-    starTarget: { f2p: null, midSpender: null, whale: null },
-    notes: 'Provisional ratings, community-informed. Bear S is for joining rallies, not leading them. F2P could drop to C if you weigh the shard cost heavily; B reflects a first Expedition skill that is useful without a maxed weapon.',
+    recommendedInvestment: { f2p: '4-star', midSpender: '5-star', whale: '5-star' },
+    starTarget: { f2p: 4, midSpender: 5, whale: 5 },
+    notes: '4-star gets Crouching Tiger to Lv. 5, which is all a joiner needs. Go to 5-star if Vivian is in your own marches. Provisional ratings, community-informed. Bear S is for joining rallies, not leading them. F2P could drop to C if you weigh the shard cost heavily; B reflects a first Expedition skill that is useful without a maxed weapon.',
     tags: ['Archer', 'Rally', 'Bear', 'Arena', 'Gen 5'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026; weapon from Kingshot Mastery'
   }

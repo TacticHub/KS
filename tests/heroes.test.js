@@ -39,6 +39,7 @@ Object.keys(EXPECT).forEach(id => t(EXPECT[id][0] + ': identity, rarity, class, 
   ['pvpRating', 'pveRating', 'bearRating', 'f2pRating'].forEach(k => assert(/^[SABCD]$/.test(h[k]), k));
   ['f2p', 'midSpender', 'whale'].forEach(k => { const v = h.starTarget[k]; assert(v === null || (v >= 0 && v <= 5)); });
 }));
+t('Rob\'s calls: Vivian 4-5 star, Margot rated at max stars', () => { assert.deepStrictEqual(by.vivian.starTarget, { f2p: 4, midSpender: 5, whale: 5 }); assert.deepStrictEqual([by.margot.pvpRating, by.margot.bearRating, by.margot.bearJoinRating], ['S', 'A', 'A']); });
 t('joiners', () => {
   const j = u => H.filter(h => h.joiner === u).map(h => h.id).sort();
   assert.deepStrictEqual(j('offense'), ['amadeus', 'amane', 'chenko', 'margot', 'vivian', 'yeonwoo']);
@@ -68,7 +69,7 @@ H.forEach(h => t('Advisor on ' + h.name + ' at 2 stars, all spend levels and goa
 })));
 t('mixed roster: shards only pointed at eligible Heroes', () => each((sp, g) => {
   const r = run([['amadeus', 2], ['longfei', 2], ['vivian', 2], ['thrud', 2], ['saul', 2], ['rosa', 2], ['alcar', 2]], sp, g), x = spendText(r);
-  assert(/work on Alcar, Rosa|work on Rosa, Alcar/.test(x)); ['Amadeus', 'Long Fei', 'Vivian', 'Thrud', 'Saul'].forEach(k => assert(!x.includes(k), k));
+  assert(/work on Vivian, (Alcar, Rosa|Rosa, Alcar)/.test(x)); ['Amadeus', 'Long Fei', 'Thrud', 'Saul'].forEach(k => assert(!x.includes(k), k));
 }));
 t('Mythic shards are never pointed at Epic Heroes', () => assert(!/Mythic shards work on[^.]*Chenko/.test(spendText(run([['chenko', 2], ['rosa', 2]], 'f2p', 'kvk')))));
 t('locked Heroes: no spending card, general shards explained', () => { const r = run([['thrud', 0, true]], 'mid', 'kvk'); assert.strictEqual(spendText(r), '[]'); assert(/can't unlock/.test(r.confirm.find(c => c.key === 'lockedHeroes').why)); });
