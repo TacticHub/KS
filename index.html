@@ -3357,6 +3357,7 @@
     <a href="#governor-advisor" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F9ED;</span>Governor Advisor</a>
     <a href="#f2p"><span class="nav-icon">&#x1F4B0;</span>F2P Strategy</a>
     <a href="#transfer"><span class="nav-icon">&#x1F30D;</span>Kingdom Transfer</a>
+    <a href="#join"><span class="nav-icon">&#x1F3AC;</span>Join 1625</a>
     <a href="#kvk"><span class="nav-icon">&#x2694;</span>KvK</a>
     <a href="#master-academy"><span class="nav-icon">&#x1F393;</span>Master Academy</a>
     <a href="#pets" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F43E;</span>Pets</a>
@@ -14333,6 +14334,42 @@ const FishingMath = {
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
 
+<!-- JOIN 1625 (code lives in join/join.js and join.css, loaded when the tab opens; approvals at join/approve.html) -->
+<section id="join" class="tab-panel">
+  <div class="section-header">
+    <span class="section-icon">&#x1F3AC;</span>
+    <h2>Join 1625</h2>
+  </div>
+  <p>Our players star in their own music videos. Watch one, then come play with us. Kingdom 1625 is several alliances working as one: we share our strategy, plan for KvK together, and look for strong, active, team-first players. Tyrants and bullies need not apply.</p>
+
+  <div id="joinApp" aria-live="polite"><p>Loading videos...</p></div>
+  <noscript><p>The videos need JavaScript.</p></noscript>
+
+  <h3 id="jn-add-video">Add Your Video</h3>
+  <p>Made a video for 1625? Send it in. Every video is checked before it appears here.</p>
+  <p id="joinSoon" hidden>Uploads open soon.</p>
+  <form id="joinUpload" class="jn-form" hidden>
+    <div class="jn-field"><label for="jnFile">Your video <small>MP4, up to 250 MB</small></label><input type="file" id="jnFile" accept="video/mp4,.mp4"></div>
+    <div class="jn-pick" id="jnPick" hidden><img id="jnPickImg" alt="Frame from your video"><span id="jnPickText"></span></div>
+    <div class="jn-field"><label for="jnTitle">Title</label><input id="jnTitle" maxlength="80" minlength="3" required></div>
+    <div class="jn-two">
+      <div class="jn-field"><label for="jnName">Your player name</label><input id="jnName" maxlength="20" minlength="2" required></div>
+      <div class="jn-field"><label for="jnTag">Alliance</label><input id="jnTag" maxlength="5" placeholder="VIP" required></div>
+    </div>
+    <div class="jn-field"><label for="jnPlayers">Who's in it? <small>Optional</small></label><input id="jnPlayers" maxlength="200" placeholder="Player names"></div>
+    <div class="jn-field"><label for="jnCaption">Your caption <small>Optional. The invite to join 1625 is added after it.</small></label><textarea id="jnCaption" rows="3" maxlength="500"></textarea></div>
+    <label class="jn-check"><input type="checkbox" id="jnOk" required><span>The players in this video are OK with it being shared publicly.</span></label>
+    <div class="jn-bar" id="jnBar" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" hidden><div id="jnFill"></div><div id="jnPct"></div></div>
+    <p class="jn-note" id="jnMsg" role="status"></p>
+    <button type="submit" class="jn-btn" id="jnSend">Send for approval</button>
+    <button type="button" class="jn-btn jn-ghost" id="jnCancel" hidden>Cancel upload</button>
+    <p class="jn-note">Up to 3 videos a day. Social apps may mute or block videos that use copyrighted songs.</p>
+    <div id="jnMine"></div>
+  </form>
+</section>
+
+<div class="divider">&#x2756; &#x2756; &#x2756;</div>
+
 <!-- KINGDOM TRANSFER -->
 <section id="transfer" class="tab-panel">
   <div class="section-header">
@@ -14376,6 +14413,10 @@ const FishingMath = {
   </div>
 
   <h3>Recruitment Strategy - Bring Strength to 1625</h3>
+  <div class="callout callout-info">
+    <span class="callout-label">&#x1F3AC; Share Our Videos</span>
+    The <a href="#join" style="color:var(--gold);">Join 1625</a> tab has our players' music videos with a ready-made invite for social media and World Chat. Share one, or add your own.
+  </div>
   <div class="callout callout-tip">
     <span class="callout-label">&#x1F3AF; The Goal</span>
     Every transfer window is a chance to make Kingdom 1625 and our alliances stronger. We want players who <strong>add value</strong> - strong, active, team-first governors. We do <strong>not</strong> want tyrants or bullies, no matter how much power they bring.
@@ -14743,6 +14784,8 @@ PETS: Pets unlock based on kingdom age. Full roster (13 pets, verified via v2.ki
 
 KINGDOM TRANSFER: Every 40-60 days a transfer window opens. Players can move their entire account to a different kingdom. Troops, resources, heroes, and items transfer with you - map position resets - alliance membership does NOT auto-transfer. Players do NOT need R4/R5 permission or approval to transfer away - never say approval is required. Tone: the guide jokes that you're already in the best kingdom (1625), so why leave? Reasons players transfer: escape a dominated kingdom, reunite with allies, KvK bracket optimization (younger kingdoms matched against similar ages). Restrictions: target kingdom must be within an eligible age bracket, Town Center level may impose kingdom age requirements, clear active timers before transferring, line up an alliance invite for arrival. KINGDOM 1625 RECRUITMENT STRATEGY: use transfer windows to recruit strong players from other kingdoms who add value to the kingdom and especially our alliances. Look for: strong and active (power and development for their kingdom age, daily login, shows up for rallies/events/KvK), team players (join rallies, help members, follow event plans, communicate), KvK-minded (willing to save resources for KvK and follow a kingdom plan). Do NOT recruit tyrants or bullies no matter their power. Red flags: zeroing smaller players, breaking NAPs or agreements, toxic chat, demanding control or special treatment, kingdom hopping, burned their last kingdom. How to recruit: spot strong fair opponents in KvK/cross-kingdom events and players asking about transfers in world chat or Discord; vet first (chat with them, check public chat behavior, ask contacts in their kingdom about reputation); pitch 1625 as a KvK-first kingdom with organized alliances, event plans, this guide, planning tools, and no tolerance for bullies; confirm their kingdom age and TC level allow transfer to 1625; agree on their alliance and have an invite ready on arrival; welcome and onboard them to the guide, KvK saving rules, and alliance Discord/chat. Share promising recruits (name, power, what you learned) with alliance leadership for placement. Tools: Kingdom Age Tracker at v2.kingshot.net/kingdom-age-tracker, Transfer Planner at v2.kingshot.net/transfer-planner.
 
+JOIN 1625 (new tab, Dec 2026, #join): recruitment page with music videos made by and featuring Kingdom 1625 players. To join 1625, message any R4 in VIP before the next Kingdom Transfer (players must be in the same transfer group). Each video has its own short link (#join- plus its number), a Share button (opens the phone's share menu with the video; computers download it), and copy buttons for a social media caption and a World Chat message. Captions must be pasted because TikTok and Instagram don't let websites fill them in. In-game links can't be opened directly: tapping one in World Chat copies it, then paste it in a browser. Anyone can upload an MP4 up to 250 MB, 3 a day per device; every video waits for approval before it appears.
+
 GIFT CODES: Gift codes provide free gems, speed-ups, and resources. Currently active: FIREFRIDAY (expires Mar 30 2026). Redeem at v2.kingshot.net/gift-codes/redeem (enter Player ID then paste code). Auto Redeem all codes at once: v2.kingshot.net/auto-redeem. Full active code list: v2.kingshot.net/gift-codes. New codes appear on official Kingshot Discord, social media, and kingshot.net. R4/R5 should post new codes in your alliance Discord #resources immediately when they drop.
 
 COMBAT MECHANICS (verified by StratGameSloth - youtube.com/@StratGameSloth): Combat is a hidden simulation. Round-by-round sequence: (1) Troops deploy Infantry→Cavalry→Archers. (2) All attack the frontmost enemy line. Exception: 20% of Cavalry bypass frontline every round to snipe Archers directly - this is why your Archers die even when you win. (3) Lethality vs Health determines removals. (4) When a line hits zero, all attacks retarget the next line. (5) Repeat until one side has zero troops. STAT PRIORITY: S-tier = Lethality (kills units) and Health/HP (absorbs damage). A-tier = Defense. B-tier = Attack. Speed is fixed at 11 for all troops - currently useless. INVESTMENT ORDER: 1st Archer Lethality, 2nd Infantry Health (buff HP not Defense - infantry have more base HP than Defense so HP buffs give more raw survivability), 3rd Infantry Defense/Archer Attack, 4th Cavalry (lowest ROI in current patch). Charms boost Health+Lethality; Governor Gear covers Attack+Defense - choose based on what you need. BUFF MATH: Standard buffs (Gear, Charms, research, buildings) are additive. Special buffs (hero abilities, widgets, Kingdom titles, consumable 12h/24h boosts) are multiplicative. With 200% Standard and 40% Special: result is 320% not 240%. Stronger standard buffs = bigger special buff multiplier. Debuffs are negative special buffs = disproportionately powerful vs whales. CRITICAL CONSUMABLE RULE: Only rally leaders and garrison defenders should use 12h/24h buff consumables - rally joiners' consumables do NOTHING. RALLY LAWS: (1) Rally captain's build applies to entire rally - their heroes, research, skins, titles, consumables. (2) Joiners bring bodies not buffs - send high-tier troops in correct ratio, don't burn consumables. (3) Widgets only activate for rally/garrison leader, not joiners. (4) Flat skill bonuses stack; proc-based abilities don't add linearly. TROOP RATIOS: Bear Hunt/PvE = 10/10/80 (Infantry/Cavalry/Archer). Rally/City Attack = 45/25/30. PvP Defense = 55/20/25. CASUALTY TYPES: City attacks and certain PvP structures can cause permanent troop losses - avoid unless you are prepared to absorb them. Hunting beasts causes no permanent losses. Level 4 Outposts can cause permanent losses for both attacker and defender - check the tooltip before committing. Infirmary overflow converts Injured to permanent deaths - keep hospital beds free before war. Always verify current event rules in-game.
@@ -14982,6 +15025,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-27', label: 'New Join 1625 tab - watch our players\' music videos, share them to social media or World Chat with a ready-made invite, and upload your own MP4 (every video is approved before it goes live).', link: '#join' },
   { date: '2026-12-25', label: 'Dig Solver upgrade: see how often each layout worked, report the ones that did or didn\'t, and save new maps when you finish a stage. It now checks every layout that shares your board\'s shape, and the ones that work steer your next dig.', link: '#wth-dig-solver' },
   { date: '2026-12-23', label: 'New Winter Treasure Hunt tab (Dec 22-28) - team rules, 12 free Snow Shovels a day, rewards for stages 1-20, a Dig Solver where you tap your board and get the next tile to try, and a Three-Team Planner that shows which team is closest to Master Sculptor.', link: '#winter-treasure-hunt' },
   { date: '2026-12-21', label: 'Cleaner navigation: the wall of tab buttons is now one row - Home, City & Growth, Combat, Events, Strategy, Resources and Ask AI. Tap a category to see its guides. An orange dot on a category means something inside is new or updated.', link: '#home' },
@@ -16816,6 +16860,7 @@ const TABS = [
   { id: 'governor-advisor', label: 'Governor Advisor', group: 'Strategy', desc: 'Upload your profile, heroes and backpack screenshots and get a personal buy list - for KvK prep or natural progression.' },
   { id: 'f2p',            label: 'F2P Strategy',      group: 'Strategy', desc: 'Consistency and efficiency over speed.' },
   { id: 'transfer',       label: 'Kingdom Transfer',  group: 'Strategy', desc: 'You are already in the best kingdom - plus how to recruit strong players (not bullies) to 1625.' },
+  { id: 'join',           label: 'Join 1625',         group: 'Strategy', desc: 'Watch our players\' music videos, share them with a ready-made invite, or add your own.' },
   { id: 'kvk',            label: 'KvK',               group: 'Strategy', desc: 'Day-by-day prep plan, what to save for which day, minister sign-ups, and battle survival rules.' },
   { id: 'master-academy', label: 'Master Academy',    group: 'Strategy', desc: 'Masters, journeys, and which resources are KvK-sensitive.' },
   { id: 'pets',           label: 'Pets',              group: 'Strategy', desc: 'Pet gallery, max levels, refinement colors and caps, K#1625 dates, and priorities by playstyle.' },
@@ -16842,7 +16887,7 @@ const TABS = [
     'icefire-showdown': 'is', 'moonlit': 'mp', 'mystic-trial': 'mt', 'strongest-governor': 'sg',
     'swordland': 'sl', 'swordland-summit': 'ssl', 'treasure-raiders': 'tr', 'tri-alliance': 'ta', 'viking': 'vv', 'winter-treasure-hunt': 'wth',
     'kvk': 'kvk', 'truegold': 'tg', 'backpack': 'bp', 'governor-advisor': 'ga', 'war-academy': 'wa', 'master-academy': 'ma',
-    'pets': 'pet', 'f2p': 'f2p', 'transfer': 'kt',
+    'pets': 'pet', 'f2p': 'f2p', 'transfer': 'kt', 'join': 'jn',
     'combat': 'cm', 'heroes': 'hr', 'troops': 'tr',
     'resources': 'cl', 'gift-codes': 'gc', 'tools': 'tc',
     'city': 'cb', 'island': 'oi', 'research': 'rs'
@@ -17140,6 +17185,7 @@ const TABS = [
     if (!id) return null;
     if (ALIASES[id]) return { tab: ALIASES[id], target: id };
     if (byId[id]) return { tab: id, target: null };
+    if (/^join-\d+$/.test(id)) return { tab: 'join', target: null }; // one video; join.js opens it
     var el = document.getElementById(id);
     var panel = el && el.closest ? el.closest('.tab-panel') : null;
     if (panel && byId[panel.id]) return { tab: panel.id, target: id };
@@ -18921,6 +18967,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'ask-ai': 'chat, ai, question, ask',
     'strongest-governor': 'sg, hall of governors, hog',
     'transfer': 'kingdom transfer, migrate, migration, recruiting',
+    'join': 'video, videos, music video, music videos, recruitment, recruit, upload video, mp4, share video, world chat invite',
     'mystic-trial': 'trial crystals, mystic trials, winning formations',
     'alliance-mobilization': 'mobilization, am',
     'all-out': 'all out event',
@@ -19081,6 +19128,23 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   window.addEventListener('tabshown', function(e) { if (e.detail === 'governor-advisor') load(); });
   var p = document.getElementById('governor-advisor');
+  if (p && p.classList.contains('active')) load();
+})();
+</script>
+<script>
+/* Join 1625: load its code only when the tab is opened */
+(function() {
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var v = '20261227a';
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'join/join.css?v=' + v; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'join/join.js?v=' + v;
+    js.onerror = function() { var a = document.getElementById('joinApp'); if (a) a.innerHTML = '<p>The videos could not load. Check your connection and reload.</p>'; loaded = false; };
+    document.body.appendChild(js);
+  }
+  window.addEventListener('tabshown', function(e) { if (e.detail === 'join') load(); });
+  var p = document.getElementById('join');
   if (p && p.classList.contains('active')) load();
 })();
 </script>

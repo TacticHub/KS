@@ -1,0 +1,331 @@
+/*
+ * Kingdom 1625 - Join 1625 recruitment videos
+ * Loaded on demand when the Join 1625 tab opens.
+ *
+ *   Gallery: approved videos from the Worker (/join/videos). Links like
+ *   #join-7 open straight to video 7.
+ *   Sharing: phones get the share menu with the video attached; computers
+ *   download it. Captions are copied, because TikTok and Instagram don't
+ *   let a website fill them in.
+ *   Upload: MP4 up to 250 MB, sent in pieces with retries. Nothing is
+ *   public until it is approved on join/approve.html.
+ */
+(function () {
+  'use strict';
+  var app = document.getElementById('joinApp');
+  var form = document.getElementById('joinUpload');
+  if (!app || !form) return;
+
+  var API = (typeof WORKER_URL !== 'undefined' ? WORKER_URL : 'https://bbq-kingshot.burseer.workers.dev') + '/join';
+  var SITE = 'https://tactichub.github.io/KS/';
+  var MAX = 250 * 1024 * 1024;
+  var videos = [], settings = null, current = null, shareFile = null, shareJob = null, uploading = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function mb(n) { return n < 1048576 ? 'under 1 MB' : Math.round(n / 1048576) + ' MB'; }
+  function time(s) { return s ? Math.floor(s / 60) + ':' + ('0' + Math.round(s % 60)).slice(-2) : ''; }
+  function link(v) { return SITE + '#join-' + v.id; }
+  function fill(t, v) { return String(t).split('{group}').join(settings.group).split('{link}').join(link(v)); }
+  function caption(v) { return (v.caption ? v.caption + '\n\n' : '') + fill(settings.caption, v); }
+  function token() { return typeof deviceToken === 'function' ? deviceToken() : null; }
+  function headers(extra) { var h = extra || {}, t = token(); if (t) h['X-MT-Token'] = t; return h; }
+
+  var toastEl;
+  function toast(msg) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'sec-link-toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  function copy(text, msg) {
+    var old = function () {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); if (!ok) throw new Error('copy');
+    };
+    var p = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text).catch(old) : Promise.resolve().then(old);
+    return p.then(function () { if (msg) toast(msg); return true; }, function () { toast('Copy didn\'t work - press and hold the text to copy it'); return false; });
+  }
+
+  /* ================= GALLERY ================= */
+  function hashId() { var m = /^#join-(\d{1,9})$/.exec(location.hash); return m ? Number(m[1]) : 0; }
+  function find(id) { return videos.filter(function (v) { return v.id === id; })[0] || null; }
+  function by(v) { return '[' + esc(v.tag) + '] ' + esc(v.name); }
+
+  function renderGallery() {
+    if (!videos.length) {
+      app.innerHTML = '<div class="jn-empty"><strong>The first videos are on their way.</strong><p>Made one? Add it below and be the first on the page.</p></div>';
+      return;
+    }
+    app.innerHTML = '<div id="jnPlayer" class="jn-player"></div>'
+      + (videos.length > 1 ? '<div class="jn-more">All videos</div><div class="jn-grid">' + videos.map(function (v) {
+        return '<button type="button" class="jn-card" data-id="' + v.id + '">'
+          + '<span class="jn-thumb">' + (v.poster ? '<img src="' + API + '/poster/' + v.id + '" alt="" loading="lazy" decoding="async">' : '')
+          + '<span class="jn-play" aria-hidden="true">&#9654;</span>' + (v.duration ? '<span class="jn-time">' + time(v.duration) + '</span>' : '') + '</span>'
+          + '<span class="jn-card-title">' + esc(v.title) + '</span><span class="jn-by">' + by(v) + '</span></button>';
+      }).join('') + '</div>' : '');
+  }
+
+  function select(v, opts) {
+    opts = opts || {};
+    current = v; shareFile = null;
+    if (shareJob) { shareJob.abort(); shareJob = null; }
+    var box = $('jnPlayer'); if (!box) return;
+    var src = API + '/video/' + v.id;
+    box.innerHTML = (opts.note ? '<p class="jn-note jn-warn">' + esc(opts.note) + '</p>' : '')
+      + '<div class="jn-frame"><video id="jnVideo" controls playsinline preload="metadata" src="' + src + '"' + (v.poster ? ' poster="' + API + '/poster/' + v.id + '"' : '') + '></video></div>'
+      + '<div class="jn-title">' + (v.featured ? '<span class="jn-badge">Featured</span> ' : '') + esc(v.title) + '</div>'
+      + '<p class="jn-by">By ' + by(v) + (v.players ? ' &middot; Featuring ' + esc(v.players) : '') + '</p>'
+      + '<div class="jn-cta"><strong>Want to join 1625?</strong><p>Message any R4 in VIP before the next Kingdom Transfer.</p><p class="jn-note">For players in Transfer Group ' + esc(settings.group) + '.</p></div>'
+      + '<div class="jn-actions"><button type="button" class="jn-btn" id="jnShare">Share this video</button>'
+      + '<a class="jn-btn jn-ghost" id="jnDown" href="' + src + '?dl=1">Download (' + mb(v.size) + ')</a>'
+      + '<button type="button" class="jn-btn jn-ghost" data-copy="caption">Copy caption</button>'
+      + '<button type="button" class="jn-btn jn-ghost" data-copy="world">Copy for World Chat</button>'
+      + '<button type="button" class="jn-btn jn-ghost" data-copy="link">Copy link</button></div>'
+      + '<p class="jn-note" id="jnShareNote" role="status">The caption is copied when you share. Paste it into your post.</p>'
+      + '<details class="jn-details"><summary>See the sharing text</summary><div class="jn-label">Caption for social media</div><div class="jn-text">' + esc(caption(v)) + '</div>'
+      + '<div class="jn-label">World Chat</div><div class="jn-text">' + esc(fill(settings.worldChat, v)) + '</div>'
+      + '<div class="jn-label">World Chat, shorter</div><div class="jn-text">' + esc(fill(settings.worldChatShort, v)) + '</div>'
+      + '<button type="button" class="jn-btn jn-ghost jn-small" data-copy="short">Copy the shorter one</button></details>';
+    $('jnVideo').addEventListener('error', function () {
+      if (current === v) $('jnShareNote').textContent = 'This video can\'t play in this browser. Try downloading it.';
+    });
+    app.querySelectorAll('.jn-card').forEach(function (c) { c.classList.toggle('on', Number(c.dataset.id) === v.id); });
+    if (opts.scroll) box.scrollIntoView({ block: 'start', behavior: opts.smooth ? 'smooth' : 'instant' });
+  }
+
+  /* Phones only open the share menu right after a tap, and the video has to be
+     downloaded first. So: first tap gets the video ready, second tap shares it. */
+  function canShareFiles() {
+    try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(1)], 'a.mp4', { type: 'video/mp4' })] })); } catch (e) { return false; }
+  }
+  function share() {
+    var v = current, btn = $('jnShare'), note = $('jnShareNote');
+    if (!canShareFiles()) {
+      copy(caption(v), 'Caption copied - paste it into your post');
+      note.textContent = 'Your video is downloading and the caption is copied. Upload the video to TikTok, Instagram, YouTube or Discord, then paste the caption.';
+      $('jnDown').click();
+      return;
+    }
+    if (shareFile) {
+      navigator.share({ files: [shareFile] }).then(function () { toast('Shared - thank you!'); }, function (e) {
+        if (e && e.name !== 'AbortError') note.textContent = 'Your phone couldn\'t open the share menu. Use Download, then post it from your gallery. The caption is copied.';
+      });
+      return;
+    }
+    if (shareJob) return;
+    copy(caption(v));
+    var ctl = shareJob = new AbortController();
+    btn.disabled = true; btn.textContent = 'Getting the video ready...';
+    note.textContent = 'Caption copied. Getting the video ready to attach.';
+    fetch(API + '/video/' + v.id, { signal: ctl.signal }).then(function (r) {
+      if (!r.ok) throw new Error('load');
+      if (!r.body || !r.body.getReader) return r.blob();
+      var rd = r.body.getReader(), parts = [], got = 0;
+      return (function next() {
+        return rd.read().then(function (x) {
+          if (x.done) return new Blob(parts, { type: 'video/mp4' });
+          parts.push(x.value); got += x.value.length;
+          if (current === v) btn.textContent = 'Getting ready... ' + Math.min(99, Math.round(got / v.size * 100)) + '%';
+          return next();
+        });
+      })();
+    }).then(function (blob) {
+      if (shareJob !== ctl) return;
+      shareJob = null; shareFile = new File([blob], 'join-1625-video-' + v.id + '.mp4', { type: 'video/mp4' });
+      btn.disabled = false; btn.textContent = 'Ready - tap to choose an app';
+      note.textContent = 'The caption is copied. Pick your app, then paste it into your post.';
+    }).catch(function () {
+      if (shareJob !== ctl) return;
+      shareJob = null; btn.disabled = false; btn.textContent = 'Share this video';
+      note.textContent = 'The video didn\'t finish loading. Check your connection and tap again.';
+    });
+  }
+
+  app.addEventListener('click', function (e) {
+    var card = e.target.closest('.jn-card'), c = e.target.closest('[data-copy]');
+    if (card) {
+      var v = find(Number(card.dataset.id));
+      if (history.replaceState) history.replaceState(null, '', '#join-' + v.id);
+      select(v, { scroll: true, smooth: true });
+      var p = $('jnVideo').play(); if (p && p.catch) p.catch(function () {});
+    } else if (e.target.closest('#jnShare')) share();
+    else if (e.target.closest('#jnRetry')) loadVideos();
+    else if (c) {
+      var k = c.dataset.copy;
+      if (k === 'caption') copy(caption(current), 'Caption copied');
+      else if (k === 'world') copy(fill(settings.worldChat, current), 'Copied - paste it in World Chat');
+      else if (k === 'short') copy(fill(settings.worldChatShort, current), 'Copied - paste it in World Chat');
+      else copy(link(current), 'Link copied');
+    }
+  });
+
+  function openFromHash(first) {
+    var id = hashId(); if (!videos.length) return;
+    var v = id ? find(id) : null;
+    if (first || id) select(v || videos[0], { scroll: !!id, note: id && !v ? 'That video isn\'t available anymore. Here\'s another one.' : '' });
+  }
+  /* The guide scrolls to its tab bar while the page finishes loading. Someone who opened a
+     video link should end up on the video, so go back to it until they scroll themselves. */
+  function holdOnVideo() {
+    var stop = false, events = ['touchstart', 'wheel', 'keydown', 'mousedown'];
+    events.forEach(function (n) { window.addEventListener(n, function () { stop = true; }, { once: true, passive: true }); });
+    function jump() { var p = $('jnPlayer'); if (!stop && p) p.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    [0, 200, 600, 1200].forEach(function (t) { setTimeout(jump, t); });
+    if (document.readyState !== 'complete') window.addEventListener('load', function () { [60, 400].forEach(function (t) { setTimeout(jump, t); }); });
+  }
+  function loadVideos() {
+    app.innerHTML = '<p class="jn-note">Loading videos...</p>';
+    fetch(API + '/videos').then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); }).then(function (d) {
+      videos = d.videos || []; settings = d.settings;
+      form.hidden = !d.ready; $('joinSoon').hidden = !!d.ready;
+      renderGallery(); openFromHash(true);
+      if (hashId()) holdOnVideo();
+    }).catch(function () {
+      app.innerHTML = '<div class="jn-empty"><strong>The videos didn\'t load.</strong><p>Check your connection.</p><button type="button" class="jn-btn" id="jnRetry">Try again</button></div>';
+    });
+  }
+  window.addEventListener('hashchange', function () { if (hashId()) openFromHash(false); });
+  window.addEventListener('tabshown', function (e) { if (e.detail !== 'join') { var v = $('jnVideo'); if (v) v.pause(); } });
+
+  /* ================= UPLOAD ================= */
+  var file = null, meta = {};
+  function msg(text, bad) { var m = $('jnMsg'); m.textContent = text || ''; m.className = 'jn-note' + (bad ? ' jn-warn' : ''); }
+
+  /* Reads length and size, and grabs a frame for the thumbnail */
+  function inspect(f) {
+    return new Promise(function (done) {
+      var v = document.createElement('video'), url = URL.createObjectURL(f), out = {}, over = false;
+      function end() { if (over) return; over = true; clearTimeout(t); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); done(out); }
+      var t = setTimeout(end, 12000);
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.onerror = end;
+      v.onloadeddata = function () {
+        out = { duration: isFinite(v.duration) ? v.duration : 0, width: v.videoWidth, height: v.videoHeight };
+        v.currentTime = Math.min(3, (out.duration || 0) * 0.2);
+      };
+      v.onseeked = function () {
+        try {
+          var s = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+          c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
+          c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+          out.poster = c.toDataURL('image/jpeg', 0.78);
+        } catch (e) {}
+        end();
+      };
+      v.src = url;
+    });
+  }
+
+  $('jnFile').addEventListener('change', function () {
+    var f = this.files[0], input = this;
+    file = null; meta = {}; $('jnPick').hidden = true; msg('');
+    if (!f) return;
+    if (f.size > MAX) { input.value = ''; msg('That video is ' + mb(f.size) + '. The limit is 250 MB - export it at 1080p or 720p and try again.', true); return; }
+    f.slice(0, 12).arrayBuffer().then(function (b) {
+      var s = String.fromCharCode.apply(null, new Uint8Array(b));
+      if (s.slice(4, 8) !== 'ftyp' || s.slice(8, 10) === 'qt') { input.value = ''; msg('That file isn\'t an MP4. Export or save it as MP4, then pick it again.', true); return; }
+      msg('Checking the video...');
+      return inspect(f).then(function (m) {
+        if (input.files[0] !== f) return;
+        file = f; meta = m;
+        $('jnPick').hidden = false;
+        $('jnPickImg').hidden = !m.poster; if (m.poster) $('jnPickImg').src = m.poster;
+        $('jnPickText').textContent = f.name + ' - ' + mb(f.size) + (m.duration ? ', ' + time(m.duration) : '');
+        if (m.width) msg(''); else msg('We couldn\'t preview this video here, so some phones may not play it. MP4 with H.264 works everywhere.', true);
+      });
+    }).catch(function () { msg('That file couldn\'t be read. Pick it again.', true); });
+  });
+
+  function post(path, body) {
+    return fetch(API + path, { method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) })
+      .catch(function () { throw new Error('Connection problem. Check your internet and try again.'); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong. Try again.'); return d; }); });
+  }
+  function sendPart(job, n, blob, onProgress) {
+    var tries = 0;
+    return new Promise(function (ok, fail) {
+      function again(why) {
+        if (job.stop) return fail(new Error('cancelled'));
+        if (++tries > 4) return fail(new Error(why || 'The connection dropped. Try again on a stronger connection.'));
+        onProgress(0); setTimeout(go, 1500 * tries);
+      }
+      function go() {
+        if (job.stop) return fail(new Error('cancelled'));
+        var x = job.xhr = new XMLHttpRequest();
+        x.open('POST', API + '/upload/part?id=' + job.id + '&n=' + n);
+        x.setRequestHeader('X-MT-Token', token());
+        x.setRequestHeader('Content-Type', 'application/octet-stream');
+        x.timeout = 300000;
+        x.upload.onprogress = function (e) { onProgress(e.loaded); };
+        x.onload = function () {
+          var d = {}; try { d = JSON.parse(x.responseText); } catch (e) {}
+          if (x.status === 200 && d.part) return ok(d.part);
+          if (x.status === 404) return fail(new Error(d.error || 'Upload not found. Start again.'));
+          again(d.error);
+        };
+        x.onerror = x.ontimeout = function () { again(); };
+        x.onabort = function () { fail(new Error('cancelled')); };
+        x.send(blob);
+      }
+      go();
+    });
+  }
+
+  function setBusy(on) {
+    form.querySelectorAll('input, textarea, #jnSend').forEach(function (el) { el.disabled = on; });
+    $('jnBar').hidden = !on; $('jnCancel').hidden = !on; $('jnCancel').disabled = false;
+  }
+  function progress(p) { $('jnFill').style.width = p + '%'; $('jnBar').setAttribute('aria-valuenow', p); $('jnPct').textContent = p < 100 ? 'Uploading ' + p + '%' : 'Finishing...'; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (uploading) return;
+    if (!file) return msg('Pick your MP4 video first.', true);
+    if (!token()) return msg('Your browser is blocking site storage. Turn off private browsing, reload, and try again.', true);
+    var f = file, m = meta, job = uploading = { stop: false }, lock = null;
+    var info = { title: $('jnTitle').value, name: $('jnName').value, tag: $('jnTag').value, players: $('jnPlayers').value, caption: $('jnCaption').value,
+      consent: $('jnOk').checked, size: f.size, duration: m.duration, width: m.width, height: m.height };
+    setBusy(true); progress(0); msg('Keep this page open until the upload finishes.');
+    if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; if (uploading !== job) l.release(); }, function () {});
+    post('/upload/start', info).then(function (s) {
+      job.id = s.id;
+      var parts = [], n = 0;
+      return (function next() {
+        if (job.stop) throw new Error('cancelled');
+        if (n >= s.parts) return parts;
+        var from = n * s.partSize; n++;
+        return sendPart(job, n, f.slice(from, Math.min(f.size, from + s.partSize)), function (sent) {
+          progress(Math.min(99, Math.floor((from + sent) / f.size * 100)));
+        }).then(function (p) { parts.push(p); return next(); });
+      })();
+    }).then(function (parts) {
+      progress(100); $('jnCancel').disabled = true;
+      return post('/upload/finish', { id: job.id, parts: parts, poster: m.poster || '' });
+    }).then(function () {
+      try { localStorage.setItem('jn-who', JSON.stringify({ name: info.name, tag: info.tag })); } catch (e2) {}
+      form.reset(); file = null; meta = {}; $('jnPick').hidden = true; who();
+      msg('Uploaded! It\'s waiting for approval and will show up here once it\'s approved.');
+      loadMine();
+    }).catch(function (err) {
+      if (job.id) post('/upload/cancel', { id: job.id }).catch(function () {});
+      if (err.message === 'cancelled') msg('Upload cancelled.'); else msg(err.message, true);
+    }).then(function () { uploading = null; setBusy(false); if (lock) lock.release(); });
+  });
+  $('jnCancel').addEventListener('click', function () { if (uploading) { uploading.stop = true; if (uploading.xhr) uploading.xhr.abort(); } });
+  window.addEventListener('beforeunload', function (e) { if (uploading) { e.preventDefault(); e.returnValue = ''; } });
+
+  function who() { try { var w = JSON.parse(localStorage.getItem('jn-who') || 'null'); if (w) { $('jnName').value = w.name || ''; $('jnTag').value = w.tag || ''; } } catch (e) {} }
+  function loadMine() {
+    if (!token()) return;
+    fetch(API + '/mine', { headers: headers() }).then(function (r) { return r.ok ? r.json() : { videos: [] }; }).then(function (d) {
+      var label = { pending: 'Waiting for approval', approved: 'Live on this page', rejected: 'Not approved' };
+      $('jnMine').innerHTML = d.videos && d.videos.length ? '<div class="jn-label">Your uploads</div>' + d.videos.map(function (v) {
+        return '<div class="jn-mine"><span>' + esc(v.title) + '</span><span class="jn-st-' + esc(v.status) + '">' + (label[v.status] || '') + '</span></div>';
+      }).join('') : '';
+    }).catch(function () {});
+  }
+
+  who(); loadVideos(); loadMine();
+})();
