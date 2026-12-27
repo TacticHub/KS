@@ -127,7 +127,7 @@
       + '<div class="jn-cta"><strong>Want to join 1625?</strong><p>Message any R4 in VIP before the next Kingdom Transfer.</p><p class="jn-note">For players in Transfer Group ' + esc(settings.group) + '.</p></div>'
       + '<div class="jn-share" id="jnShare"><div class="jn-more">Share this video</div><div class="jn-actions">'
       + shareButtons(false)
-      + '<button type="button" class="jn-btn" data-copy="world">Copy for World Chat</button>'
+      + '<button type="button" class="jn-btn jn-wide" data-copy="world">Copy for World / Transfer Chat</button>'
       + (canShareFiles() ? '<button type="button" class="jn-btn" data-to="more">Any other app</button>' : '') + '</div>'
       + '<details class="jn-details jn-places"><summary>More places to share</summary><div class="jn-actions">' + shareButtons(true) + '</div></details>'
       + '<p class="jn-note jn-status" id="jnShareNote" role="status"></p></div>'
@@ -135,8 +135,8 @@
       + '<button type="button" class="jn-btn jn-ghost" data-copy="caption">Copy caption</button>'
       + '<button type="button" class="jn-btn jn-ghost" data-copy="link">Copy link</button></div>'
       + '<details class="jn-details"><summary>See the sharing text</summary><div class="jn-label">Caption for social media</div><div class="jn-text">' + esc(caption(v)) + '</div>'
-      + '<div class="jn-label">World Chat</div><div class="jn-text">' + esc(fill(settings.worldChat, v)) + '</div>'
-      + '<div class="jn-label">World Chat, shorter</div><div class="jn-text">' + esc(fill(settings.worldChatShort, v)) + '</div>'
+      + '<div class="jn-label">World / Transfer Chat</div><div class="jn-text">' + esc(fill(settings.worldChat, v)) + '</div>'
+      + '<div class="jn-label">World / Transfer Chat, shorter</div><div class="jn-text">' + esc(fill(settings.worldChatShort, v)) + '</div>'
       + '<button type="button" class="jn-btn jn-ghost jn-small" data-copy="short">Copy the shorter one</button></details>';
     $('jnVideo').addEventListener('error', function () {
       if (current === v) $('jnShareNote').textContent = 'This video can\'t play in this browser. Try downloading it.';
@@ -251,8 +251,8 @@
     else if (c) {
       var k = c.dataset.copy;
       if (k === 'caption') copy(caption(current), 'Caption copied');
-      else if (k === 'world') copy(fill(settings.worldChat, current), 'Copied - paste it in World Chat');
-      else if (k === 'short') copy(fill(settings.worldChatShort, current), 'Copied - paste it in World Chat');
+      else if (k === 'world') copy(fill(settings.worldChat, current), 'Copied - paste it in World Chat or Transfer Chat');
+      else if (k === 'short') copy(fill(settings.worldChatShort, current), 'Copied - paste it in World Chat or Transfer Chat');
       else copy(link(current), 'Link copied');
     }
   });

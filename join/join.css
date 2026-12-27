@@ -15,12 +15,13 @@
 .jn-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .jn-share { scroll-margin: 80px; }
 .jn-share .jn-btn { min-height: 48px; }
+.jn-wide { grid-column: 1 / -1; }
 .jn-plain { margin-top: 12px; }
 .jn-plain .jn-btn:first-child { grid-column: 1 / -1; }
 .jn-places .jn-actions { margin-top: 8px; }
 .jn-status { min-height: 1.5em; }
 .jn-status a { color: var(--gold-light); }
-@media (min-width: 700px) { .jn-share .jn-actions, .jn-plain { grid-template-columns: repeat(3, 1fr); } .jn-plain .jn-btn:first-child { grid-column: auto; } }
+@media (min-width: 700px) { .jn-share .jn-actions, .jn-plain { grid-template-columns: repeat(3, 1fr); } .jn-plain .jn-btn:first-child, .jn-wide { grid-column: auto; } }
 .jn-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--gold); background: var(--gold); color: #1a1205; font: 700 0.92rem 'Lato', sans-serif; text-decoration: none; cursor: pointer; }
 .jn-btn:disabled { opacity: 0.6; cursor: default; }
 .jn-ghost { background: rgba(10,22,40,0.5); color: var(--gold-light); }
