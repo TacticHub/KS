@@ -79,4 +79,12 @@ t('"Max widget" is never read as 5 stars', () => assert.strictEqual(A.targetStar
 t('stale guide copy is gone', () => ['Wounded troops heal for free', '(always free)', 'in hospital</strong>', 'overflow = permanent', 'capacity should always exceed', 'Stage-based solo', 'no other primary source', 'Quinn/Amadeus', 'Petra/Diana', 'Fahd/Jabel', 'PvP shields outside of KvK', 'Zoe, Jabel, Quinn, and Marlin', 'S-Tier: Amadeus', 'does nothing when leading'].forEach(x => assert(!s.includes(x), x)));
 t('Advisor cache tag matches its rules date (bump both together)', () => { const js = fs.readFileSync(path.join(root, 'advisor/advisor.js'), 'utf8'); const d = /RULES_VERSION = '(\d{4})-(\d\d)-(\d\d)/.exec(js); assert(s.includes("var v = '" + d[1] + d[2] + d[3])); });
 t('every inline script on the page parses', () => { const vm = require('vm'); let c = 0; for (const m of s.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) { if (/type="(?!text\/javascript|module)/.test(m[1])) continue; new vm.Script(m[2]); c++; } assert(c >= 5); });
+t('note boxes wrap links and bold text in a span (bare ones become side-by-side columns on phones)', () => {
+  for (const m of s.matchAll(/<div class="wa-placeholder-note"[^>]*>([\s\S]*?)<\/div>/g)) {
+    let depth = 0;
+    for (const x of m[1].matchAll(/<(\/?)(span|a|strong|em)\b/g)) {
+      if (x[2] === 'span') depth += x[1] ? -1 : 1; else assert(x[1] || depth > 0, m[1].slice(0, 80));
+    }
+  }
+});
 console.log(n + ' passed');
