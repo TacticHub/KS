@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- One shared video, on its own page. Links look like /KS/v/?7 (video 7). The number is after "?" and
+     not "#" because Facebook and some chat apps drop everything after "#". Made by join/join.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kingdom 1625 - Watch our video</title>
+<meta name="description" content="Come join the fun in Kingdom 1625. Watch our players' Kingshot videos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Come join the fun in Kingdom 1625">
+<meta property="og:description" content="Watch our players' Kingshot videos.">
+<meta property="og:image" content="https://tactichub.github.io/KS/v/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --gold: #e0a339; --gold-light: #f2be5c; --text: #f0e6d2; --dim: #c9b896; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: #0d1b2e; color: var(--text); font: 16px/1.5 'Lato', sans-serif; }
+#stage { position: relative; background: #000; height: 100vh; height: calc(100dvh - 92px); min-height: 220px; }
+video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+#play { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(0,0,0,0.25); color: #1a1205; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#play span { width: 84px; height: 84px; border-radius: 50%; background: var(--gold); font-size: 34px; display: flex; align-items: center; justify-content: center; padding-left: 7px; }
+#note { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #000; }
+main { max-width: 900px; margin: 0 auto; padding: 14px 16px calc(40px + env(safe-area-inset-bottom)); }
+h1 { font: 700 1.35rem/1.3 'Playfair Display', Georgia, serif; color: var(--gold-light); overflow-wrap: anywhere; }
+h2 { font-size: 1.05rem; margin: 26px 0 10px; color: var(--gold-light); }
+.dim { color: var(--dim); font-size: 0.9rem; overflow-wrap: anywhere; }
+.cta { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--gold); border-radius: 12px; background: rgba(224,163,57,0.14); }
+.cta strong { font-size: 1.1rem; color: #ffd580; }
+#more { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+#more a { display: block; border: 1px solid rgba(224,163,57,0.3); border-radius: 10px; overflow: hidden; background: #14263f; color: var(--text); text-decoration: none; padding-bottom: 10px; font-weight: 700; font-size: 0.92rem; line-height: 1.35; }
+#more b { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #0a1628 center / cover; color: #fff; font-size: 24px; margin-bottom: 8px; text-shadow: 0 0 8px #000; }
+#more i { display: block; font-style: normal; padding: 0 10px; overflow-wrap: anywhere; }
+a { color: var(--gold-light); }
+:focus-visible { outline: 3px solid #ffd580; outline-offset: -3px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="v" controls playsinline preload="metadata"></video>
+  <button id="play" type="button" aria-label="Play video" hidden><span aria-hidden="true">&#9654;</span></button>
+  <div id="note" role="status" hidden></div>
+</div>
+<main>
+  <h1 id="title">Kingdom 1625</h1>
+  <p class="dim" id="by"></p>
+  <div class="cta"><strong>Want to join 1625?</strong><p>Message any R4 in VIP before the next Kingdom Transfer.</p><p class="dim" id="group"></p></div>
+  <div id="moreWrap" hidden><h2>More from 1625</h2><div id="more"></div></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://bbq-kingshot.burseer.workers.dev/join';
+  function $(id) { return document.getElementById(id); }
+  var v = $('v'), m = /^\?(\d{1,9})(?:&|=|$)/.exec(location.search), id = m ? Number(m[1]) : 0;
+
+  function show(n, poster) {
+    if (poster) v.poster = API + '/poster/' + n;
+    v.src = API + '/video/' + n;
+    /* Browsers usually block sound until a tap, so offer a big play button when they do */
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { if (v.paused && $('note').hidden) $('play').hidden = false; });
+  }
+  function say(t) { $('play').hidden = true; $('note').textContent = t; $('note').hidden = false; }
+  $('play').addEventListener('click', function () { v.play(); });
+  v.addEventListener('play', function () { $('play').hidden = true; });
+  v.addEventListener('error', function () { if (v.getAttribute('src')) say('This video can\'t play in this browser. Try another browser, or pick one below.'); });
+
+  fetch(API + '/videos').then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); }).then(function (d) {
+    var all = d.videos || [], it = all.filter(function (x) { return x.id === id; })[0];
+    if (!it && !id) it = all[0];
+    if (it) {
+      $('title').textContent = it.title; document.title = it.title + ' - Kingdom 1625';
+      $('by').textContent = 'By [' + it.tag + '] ' + it.name + (it.players ? ' - Featuring ' + it.players : '');
+      show(it.id, it.poster);
+    } else say(all.length ? 'That video isn\'t available anymore. Pick another one below.' : 'That video isn\'t available anymore.');
+    if (d.settings && d.settings.group) $('group').textContent = 'For players in Transfer Group ' + d.settings.group + '.';
+    var rest = all.filter(function (x) { return x !== it; }).slice(0, 12);
+    rest.forEach(function (x) {
+      var a = document.createElement('a'), pic = document.createElement('b'), t = document.createElement('i');
+      a.href = '?' + x.id; pic.textContent = '\u25B6'; t.textContent = x.title;
+      if (x.poster) pic.style.backgroundImage = 'url("' + API + '/poster/' + x.id + '")';
+      a.appendChild(pic); a.appendChild(t); $('more').appendChild(a);
+    });
+    $('moreWrap').hidden = !rest.length;
+  }).catch(function () { if (id) show(id); else say('The video didn\'t load. Check your connection and reload.'); });
+})();
+</script>
+</body>
+</html>

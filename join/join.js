@@ -3,7 +3,7 @@
  * Loaded on demand when the Join 1625 tab opens.
  *
  *   Gallery: approved videos from the Worker (/join/videos). Links like
- *   #join-7 open straight to video 7.
+ *   /KS/v/?7 play video 7 on its own page (v/index.html).
  *   Sharing: one button per platform (PLATFORMS below). TikTok, Instagram and
  *   YouTube need the video itself: phones get the share menu with it attached,
  *   computers download it and open the upload page. The others get a link post.
@@ -29,14 +29,15 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function mb(n) { return n < 1048576 ? 'under 1 MB' : Math.round(n / 1048576) + ' MB'; }
   function time(s) { return s ? Math.floor(s / 60) + ':' + ('0' + Math.round(s % 60)).slice(-2) : ''; }
-  function link(v) { return SITE + '#join-' + v.id; }
+  function link(v) { return SITE + 'v/?' + v.id; }
   function fill(t, v) { return String(t).split('{group}').join(settings.group).split('{link}').join(link(v)); }
-  function caption(v) { return (v.caption ? v.caption + '\n\n' : '') + fill(settings.caption, v); }
-  /* The invite with this video's own link in it, for posts that share a link */
+  /* The gallery link in the saved caption becomes this video's own page: visitors should land on a video, not on the recruiting page */
   function invite(v, short) {
-    var t = short ? fill(settings.caption, v) : caption(v), own = t.replace(/#join(?![\w-])/g, '#join-' + v.id).replace(/Watch more:/g, 'Watch:');
-    return own.indexOf(link(v)) >= 0 ? own : own + '\n\n' + link(v);
+    var t = (v.caption && !short ? v.caption + '\n\n' : '') + fill(settings.caption, v);
+    t = t.replace(/https:\/\/tactichub\.github\.io\/KS\/#join(?![\w-])/g, link(v)).replace(/Watch more:/g, 'Watch:');
+    return t.indexOf(link(v)) >= 0 ? t : t + '\n\n' + link(v);
   }
+  var caption = invite;
   /* For services that add the link themselves */
   function inviteOnly(v) { return invite(v).split(link(v)).join('').replace(/\s*Watch:\s*$/, '').trim(); }
   var enc = encodeURIComponent;
@@ -48,8 +49,7 @@
     { id: 'tiktok', name: 'TikTok', file: 1, page: 'https://www.tiktok.com/upload' },
     { id: 'instagram', name: 'Instagram', file: 1, page: 'https://www.instagram.com/' },
     { id: 'youtube', name: 'YouTube', file: 1, page: 'https://www.youtube.com/upload' },
-    /* Facebook drops everything after #, so it gets ?join=7, which the guide turns back into #join-7 */
-    { id: 'facebook', name: 'Facebook', copy: 1, url: function (v) { return 'https://www.facebook.com/sharer/sharer.php?u=' + enc(SITE + '?join=' + v.id); } },
+    { id: 'facebook', name: 'Facebook', copy: 1, url: function (v) { return 'https://www.facebook.com/sharer/sharer.php?u=' + enc(link(v)); } },
     { id: 'discord', name: 'Discord', paste: 1, page: 'https://discord.com/channels/@me' },
     { id: 'whatsapp', name: 'WhatsApp', url: function (v) { return 'https://wa.me/?text=' + enc(invite(v)); } },
     { id: 'x', name: 'X', url: function (v) { return 'https://x.com/intent/post?text=' + enc(invite(v, true)); } },
@@ -238,13 +238,11 @@
     var card = e.target.closest('.jn-card'), c = e.target.closest('[data-copy]'), to = e.target.closest('[data-to]'), sh = e.target.closest('[data-share-id]');
     if (card) {
       var v = find(Number(card.dataset.id));
-      if (history.replaceState) history.replaceState(null, '', '#join-' + v.id);
       select(v, { scroll: true, smooth: true });
       var p = $('jnVideo').play(); if (p && p.catch) p.catch(function () {});
     } else if (to) shareTo(to.dataset.to);
     else if (sh) {
       select(find(Number(sh.dataset.shareId)));
-      if (history.replaceState) history.replaceState(null, '', '#join-' + current.id);
       $('jnShare').scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
     else if (e.target.closest('#jnRetry')) loadVideos();
@@ -262,22 +260,12 @@
     var v = id ? find(id) : null;
     if (first || id) select(v || videos[0], { scroll: !!id, note: id && !v ? 'That video isn\'t available anymore. Here\'s another one.' : '' });
   }
-  /* The guide scrolls to its tab bar while the page finishes loading. Someone who opened a
-     video link should end up on the video, so go back to it until they scroll themselves. */
-  function holdOnVideo() {
-    var stop = false, events = ['touchstart', 'wheel', 'keydown', 'mousedown'];
-    events.forEach(function (n) { window.addEventListener(n, function () { stop = true; }, { once: true, passive: true }); });
-    function jump() { var p = $('jnPlayer'); if (!stop && p) p.scrollIntoView({ block: 'start', behavior: 'instant' }); }
-    [0, 200, 600, 1200].forEach(function (t) { setTimeout(jump, t); });
-    if (document.readyState !== 'complete') window.addEventListener('load', function () { [60, 400].forEach(function (t) { setTimeout(jump, t); }); });
-  }
   function loadVideos() {
     app.innerHTML = '<p class="jn-note">Loading videos...</p>';
     fetch(API + '/videos').then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); }).then(function (d) {
       videos = d.videos || []; settings = d.settings;
       form.hidden = !d.ready; $('joinSoon').hidden = !!d.ready;
       renderGallery(); openFromHash(true);
-      if (hashId()) holdOnVideo();
     }).catch(function () {
       app.innerHTML = '<div class="jn-empty"><strong>The videos didn\'t load.</strong><p>Check your connection.</p><button type="button" class="jn-btn" id="jnRetry">Try again</button></div>';
     });
@@ -297,7 +285,8 @@
       var t = setTimeout(end, 12000);
       v.muted = true; v.playsInline = true; v.preload = 'auto';
       v.onerror = end;
-      v.onloadeddata = function () {
+      /* iPhones may not load any picture until the video plays, so start it muted, then seek */
+      v.onloadedmetadata = function () {
         out = { duration: isFinite(v.duration) ? v.duration : 0, width: v.videoWidth, height: v.videoHeight };
         v.currentTime = Math.min(3, (out.duration || 0) * 0.2);
       };
@@ -311,6 +300,7 @@
         end();
       };
       v.src = url;
+      var p = v.play(); if (p && p.then) p.then(function () { v.pause(); }, function () {});
     });
   }
 
