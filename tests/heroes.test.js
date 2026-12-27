@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..'), s = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const A = require(path.join(root, 'advisor/advisor.js'));
 const block = (a, b) => s.slice(s.indexOf(a), s.indexOf(b));
-const { H, know } = new Function(block('const HERO_DATA = [', '// ── HERO DB RENDER ENGINE') + ';return { H: HERO_DATA, know: heroKnowledge() };')();
+const { H, know } = new Function(block('const HERO_DATA = [', '// ── CASTLE BATTLE + RECOVERY PLANNER') + ';return { H: HERO_DATA, know: heroKnowledge() };')();
 const KVK = new Function(s.slice(s.indexOf('var KVK_PREP = {'), s.indexOf('\n};', s.indexOf('var KVK_PREP = {')) + 3) + ';return KVK_PREP;')();
 const by = Object.fromEntries(H.map(h => [h.id, h]));
 let n = 0; const t = (d, f) => { f(); n++; console.log('ok - ' + d); };
