@@ -8,7 +8,9 @@
  *   YouTube need the video itself: phones get the share menu with it attached,
  *   computers download it and open the upload page. The others get a link post.
  *   Text is copied wherever a website isn't allowed to fill it in.
- *   Upload: MP4 up to 250 MB, sent in pieces with retries. Nothing is
+ *   Upload: MP4 up to 250 MB, sent in pieces with retries. MOV files are turned
+ *   into MP4 on the player's device first (join/mediabunny.min.js, MPL-2.0,
+ *   https://mediabunny.dev, loaded only when someone picks a MOV). Nothing is
  *   public until it is approved on join/approve.html.
  */
 (function () {
@@ -19,7 +21,7 @@
 
   var API = (typeof WORKER_URL !== 'undefined' ? WORKER_URL : 'https://bbq-kingshot.burseer.workers.dev') + '/join';
   var SITE = 'https://tactichub.github.io/KS/';
-  var MAX = 250 * 1024 * 1024;
+  var MAX = 250 * 1024 * 1024, MAX_MOV = 1024 * 1024 * 1024;
   var videos = [], settings = null, current = null, shareFile = null, shareJob = null, uploading = null;
 
   function $(id) { return document.getElementById(id); }
@@ -281,24 +283,87 @@
     });
   }
 
+  /* ---------- MOV to MP4, on the player's device ---------- */
+  var toolJob = null, converting = null;
+  function loadTool() {
+    if (!toolJob) toolJob = new Promise(function (ok, fail) {
+      var js = document.createElement('script'); js.src = 'join/mediabunny.min.js?v=1.66.8';
+      js.onload = function () { ok(window.Mediabunny); };
+      js.onerror = function () { toolJob = null; js.remove(); fail(new Error('The converter didn\'t load. Check your connection and pick the video again.')); };
+      document.body.appendChild(js);
+    });
+    return toolJob;
+  }
+  /* H.264 MOVs are repackaged without quality loss in seconds. Others (iPhone HEVC, or files too
+     big to upload) are re-encoded to H.264 so they play on every phone. */
+  function toMp4(f, job, onProgress) {
+    return loadTool().then(async function (M) {
+      var input = new M.Input({ source: new M.BlobSource(f), formats: M.ALL_FORMATS });
+      try {
+        var vt = await input.getPrimaryVideoTrack();
+        if (!vt) throw new Error('We couldn\'t find a video in that file. Export it as MP4 and pick it again.');
+        var secs = await input.computeDuration(), big = f.size > MAX * 0.96, w = vt.displayWidth, h = vt.displayHeight;
+        var attempt = async function (video) {
+          var out = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new M.BufferTarget() });
+          /* tags: {} leaves out hidden details such as where the video was filmed */
+          var c = await M.Conversion.init({ input: input, output: out, video: video, audio: { codec: 'aac' }, tags: {}, showWarnings: false });
+          var lost = c.discardedTracks.filter(function (d) { return d.track.type === 'video' || d.track.type === 'audio'; });
+          return { c: c, out: out, video: lost.some(function (d) { return d.track.type === 'video'; }), audio: lost.some(function (d) { return d.track.type === 'audio'; }) };
+        };
+        var redo = { codec: 'avc', forceTranscode: true, bitrate: Math.round(Math.min(8e6, MAX * 0.85 * 8 / Math.max(1, secs) - 2e5)) };
+        if (Math.max(w, h) > 1920) redo[w >= h ? 'width' : 'height'] = 1920;
+        var again = big || vt.codec !== 'avc', a = await attempt(again ? redo : {});
+        if (a.video && again && !big) { again = false; a = await attempt({}); } /* can't re-encode here: keep the picture as it is */
+        if (a.audio && !a.video) throw new Error('This browser can\'t convert the sound in that MOV. Export it as MP4 and pick it again.');
+        if (a.video || !a.c.isValid) throw new Error('This browser can\'t convert that MOV. Export it as MP4 and pick it again.');
+        if (job.stop) throw new Error('cancelled');
+        job.cancel = function () { a.c.cancel(); };
+        a.c.onProgress = function (p) { onProgress(Math.min(99, Math.floor(p * 100)), again); };
+        await a.c.execute();
+        var mp4 = new File([a.out.target.buffer], f.name.replace(/\.[^.]*$/, '') + '.mp4', { type: 'video/mp4' });
+        if (mp4.size > MAX) throw new Error('That video is still over 250 MB as an MP4. Export a shorter or smaller version and try again.');
+        return mp4;
+      } finally { if (input.dispose) input.dispose(); }
+    });
+  }
+
   $('jnFile').addEventListener('change', function () {
     var f = this.files[0], input = this;
     file = null; meta = {}; $('jnPick').hidden = true; msg('');
+    if (converting) { converting.stop = true; if (converting.cancel) converting.cancel(); converting = null; }
     if (!f) return;
-    if (f.size > MAX) { input.value = ''; msg('That video is ' + mb(f.size) + '. The limit is 250 MB - export it at 1080p or 720p and try again.', true); return; }
     f.slice(0, 12).arrayBuffer().then(function (b) {
-      var s = String.fromCharCode.apply(null, new Uint8Array(b));
-      if (s.slice(4, 8) !== 'ftyp' || s.slice(8, 10) === 'qt') { input.value = ''; msg('That file isn\'t an MP4. Export or save it as MP4, then pick it again.', true); return; }
+      var s = String.fromCharCode.apply(null, new Uint8Array(b)), box = s.slice(4, 8);
+      var mov = (box === 'ftyp' && s.slice(8, 10) === 'qt') || ['moov', 'mdat', 'wide', 'free', 'skip'].indexOf(box) >= 0;
+      if (!mov && box !== 'ftyp') { input.value = ''; msg('That file isn\'t an MP4 or MOV video. Export or save it as MP4, then pick it again.', true); return; }
+      if (!mov) return f.size > MAX ? tooBig(f, '250 MB') : ready(f, f);
+      if (f.size > MAX_MOV) return tooBig(f, '1 GB for MOV files');
+      var job = converting = { stop: false };
+      msg('Converting your MOV to MP4 on this device. Keep this page open.');
+      return toMp4(f, job, function (p, slow) {
+        if (!job.stop) msg('Converting your MOV to MP4... ' + p + '%' + (slow ? ' This can take a few minutes for a long video.' : ''));
+      }).then(function (mp4) {
+        if (job.stop) return;
+        converting = null; return ready(f, mp4);
+      }, function (e) {
+        if (job.stop) return;
+        converting = null; input.value = '';
+        msg(/^(The converter|We couldn|This browser|That video)/.test(e && e.message) ? e.message : 'That MOV couldn\'t be converted here. Export it as MP4 and pick it again.', true);
+      });
+    }).catch(function () { msg('That file couldn\'t be read. Pick it again.', true); });
+    function tooBig(x, limit) { input.value = ''; msg('That video is ' + mb(x.size) + '. The limit is ' + limit + ' - export it at 1080p or 720p and try again.', true); }
+    function ready(picked, f) {
       msg('Checking the video...');
       return inspect(f).then(function (m) {
-        if (input.files[0] !== f) return;
+        if (input.files[0] !== picked) return;
         file = f; meta = m;
         $('jnPick').hidden = false;
         $('jnPickImg').hidden = !m.poster; if (m.poster) $('jnPickImg').src = m.poster;
         $('jnPickText').textContent = f.name + ' - ' + mb(f.size) + (m.duration ? ', ' + time(m.duration) : '');
-        if (m.width) msg(''); else msg('We couldn\'t preview this video here, so some phones may not play it. MP4 with H.264 works everywhere.', true);
+        if (m.width) msg(picked === f ? '' : 'Converted to MP4. Ready to send.');
+        else msg('We couldn\'t preview this video here, so some phones may not play it. MP4 with H.264 works everywhere.', true);
       });
-    }).catch(function () { msg('That file couldn\'t be read. Pick it again.', true); });
+    }
   });
 
   function post(path, body) {
@@ -345,7 +410,8 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (uploading) return;
-    if (!file) return msg('Pick your MP4 video first.', true);
+    if (converting) return msg('Your MOV is still converting. Send it once it\'s ready.', true);
+    if (!file) return msg('Pick your video first.', true);
     if (!token()) return msg('Your browser is blocking site storage. Turn off private browsing, reload, and try again.', true);
     var f = file, m = meta, job = uploading = { stop: false }, lock = null;
     var info = { title: $('jnTitle').value, name: $('jnName').value, tag: $('jnTag').value, players: $('jnPlayers').value, caption: $('jnCaption').value,
