@@ -19,7 +19,7 @@
 
   /* ================= CORE (no DOM - also used by tests) ================= */
 
-  var RULES_VERSION = '2026-12-27.3';
+  var RULES_VERSION = '2026-12-27.4';
   var NAMES = {
     gems: 'Gems', truegold: 'Truegold', truegoldDust: 'Truegold Dust', heroXp: 'Hero XP',
     stamina: 'Governor Stamina', petFood: 'Pet Food', bread: 'Bread', wood: 'Wood', stone: 'Stone', iron: 'Iron', gold: 'Gold',
@@ -303,7 +303,7 @@
   }
 
   /* ---------- Recommendations ---------- */
-  function evaluate(snapshot, goal, spend, kvk, heroData) {
+  function evaluate(snapshot, goal, spend, kvk, heroData, roles) {
     var v = snapshot.values, kvkMode = goal === 'kvk';
     var first = [], next = [], skip = [], check = [], confirm = [];
     var byName = {}; (heroData || []).forEach(function (h) { byName[h.name] = h; });
@@ -342,18 +342,32 @@
        *   gaps      confirmed star target, and general shards of that rarity work
        *   ownOnly   confirmed target, but only the Hero's own shards work (generalShards: false)
        *   unknown   no confirmed target -> ask the player to confirm, never tell them to spend
-       *   locked    not owned -> general shards can't unlock it */
-      var gaps = [], ownOnly = [], unknown = [], locked = [];
+       *   locked    not owned -> general shards can't unlock it
+       *   future    not in Kingdom 1625 yet -> planning only
+       *   hold      doesn't fit the roles picked on the Your Role tab */
+      var gaps = [], ownOnly = [], unknown = [], locked = [], future = [], hold = [];
+      var isFuture = function (h) { return (heroData || []).some(function (d) { return d.generation === h.gen && d.availableNow === false; }); };
+      maxGen = heroes.reduce(function (m, h) { return isFuture(h) ? m : Math.max(m, h.gen || 0); }, 0);
+      /* Only rally joiners or defensive support picked: shards matter for one joiner Hero, up to 4 stars */
+      var joinKinds = (roles || []).map(function (r) { return { joiner: 'offense', support: 'defense', farm: 'none' }[r]; });
+      var joinOnly = joinKinds.length > 0 && joinKinds.every(Boolean);
+      var hasJoiner = function (kind) { return heroes.some(function (h) { var d = h.name && byName[h.name]; return d && !h.locked && !isFuture(h) && d.joiner === kind && h.stars >= 4; }); };
+      var fitsRole = function (d) { return joinKinds.indexOf(d.joiner) !== -1 && !hasJoiner(d.joiner); };
       heroes.forEach(function (h) {
+        if (isFuture(h)) { if (h.name) future.push(h); return; }
         if (h.locked) { if (h.gen && h.gen === maxGen) locked.push(h); return; }
         var d = h.name && byName[h.name];
         if (!d) return;
         var t = targetStars(d, spend);
         if (t.stars === null) { if (d.rarity === 'Legendary' && h.stars < 5) unknown.push({ h: h, text: t.text }); return; }
+        if (joinOnly && t.stars > 0 && h.stars < t.stars) {
+          if (!fitsRole(d)) { hold.push(h); return; }
+          t = { stars: Math.min(4, t.stars), text: t.text };
+        }
         if (t.stars > 0 && h.stars < t.stars) (d.generalShards === false ? ownOnly : gaps).push({ h: h, target: t.stars, gap: t.stars - h.stars, rarity: d.rarity });
       });
-      var byNewest = function (x, y) { return (y.h.gen || 0) - (x.h.gen || 0) || (y.gap || 0) - (x.gap || 0); };
-      gaps.sort(byNewest);
+      /* Finish the Hero closest to target first. A newer generation only breaks ties. */
+      gaps.sort(function (x, y) { return x.gap - y.gap || (y.h.gen || 0) - (x.h.gen || 0); });
       var heroNames = function (l) { return l.map(function (g) { return g.h.name; }).join(', '); };
       var targetLine = function (g) { return g.h.name + ': ' + g.h.stars + '\u2605 - Heroes tab target ' + g.target + '\u2605 for your spending'; };
       if (gaps.length) {
@@ -365,17 +379,25 @@
           ev.push('You hold ' + fmt(n) + ' general ' + word + ' shards');
           return 'Your ' + fmt(n) + ' general ' + word + ' shards work on ' + heroNames(list) + ' - use those before buying more. ';
         };
+        var onWheel = top.filter(function (g) { return /roulette/i.test(byName[g.h.name].acquisitionMethod); });
+        var wheel = onWheel.length ? heroNames(onWheel) + (onWheel.length > 1 ? ' are Roulette Heroes' : ' is a Roulette Hero') + ', so check the wheel before using general shards. ' : '';
         var use = held('shardMythic', 'Mythic', mythic) + held('shardEpic', 'Epic', epic);
         heroCard = { key: 'heroes', title: 'Hero shards for ' + heroNames(top), link: '#heroes', evidence: ev,
-          why: 'These Heroes are below the star level the Heroes tab recommends for your spending. ' + use +
+          why: 'These Heroes are below the star level the Heroes tab recommends for your spending. ' + (top.length > 1 ? 'Finish the first one before you start the next. ' : '') + use + wheel +
             (kvkMode ? 'Ascend on prep Days 2-3, when shards score (Mythic 3,040, Epic 1,220 each).' : 'Only buy shards for the Heroes you actually march with.'),
-          strong: mythic.some(function (g) { return g.gap >= 1.5 || g.h.gen === maxGen; }) };
+          strong: mythic.some(function (g) { return g.gap >= 1.5; }) };
       }
       if (ownOnly.length) confirm.push({ key: 'ownShards', title: heroNames(ownOnly) + ': own shards only', link: '#heroes', evidence: ownOnly.map(targetLine),
         why: 'General Mythic shards can\'t be used on ' + heroNames(ownOnly) + '. Only that Hero\'s own shards work, and those mostly come from paid packs. Keep your general shards for other Heroes.' });
       if (unknown.length) confirm.push({ key: 'unknownTarget', title: 'Confirm before you spend: ' + heroNames(unknown), link: '#heroes',
         evidence: unknown.map(function (g) { return g.h.name + ': ' + g.h.stars + '\u2605' + (g.text ? ' - ' + g.text : ''); }),
         why: 'The Heroes tab has no confirmed star target for ' + (unknown.length > 1 ? 'these Heroes' : 'this Hero') + ' at your spending, so don\'t spend shards yet. Check the role your alliance needs from you and the Hero\'s skills in-game first.' });
+      var listed = function (l) { return l.map(function (h) { return h.name; }).join(', '); };
+      if (hold.length) skip.push({ key: 'heroHold', title: 'Shards for ' + listed(hold), link: '#your-role', evidence: [],
+        why: 'You picked only joining or support on the Your Role tab. One joiner Hero at 4 stars is enough for that, so keep these shards. Planning to lead? Add that role on the Your Role tab.' });
+      if (future.length) confirm.push({ key: 'futureHeroes', title: 'Not in Kingdom 1625 yet: ' + listed(future), link: '#hero-roadmap',
+        evidence: future.map(function (h) { return h.name + ': Gen ' + h.gen + ', due ' + byName[h.name].releaseTiming; }),
+        why: 'Don\'t spend on these yet. Use the Hero Roadmap to plan. If you already own one, you may be in an older kingdom, so check the dates there.' });
       if (locked.length) confirm.push({ key: 'lockedHeroes', title: 'Newest Heroes you haven\'t unlocked', link: '#heroes',
         evidence: locked.map(function (h) {
           var c = heroCandidates({ season_badge: 'S' + h.gen, troop_class: h.cls, rarity_color: h.color }, heroData);
@@ -467,6 +489,8 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function workerUrl() { try { return WORKER_URL; } catch (e) { return 'https://bbq-kingshot.burseer.workers.dev'; } }
+  /* Roles saved by the Your Role tab. Nothing saved = no role filter. */
+  function pickedRoles() { try { var r = JSON.parse(localStorage.getItem('yr-roles') || 'null'); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
   function heroData() { try { return HERO_DATA; } catch (e) { return []; } }
   function kvkData() { try { return KVK_PREP; } catch (e) { return null; } }
   function deviceToken() {
@@ -581,7 +605,7 @@
   }
 
   function renderResults() {
-    var r = evaluate(state.snapshot, state.goal, state.spend, kvkData(), heroData());
+    var r = evaluate(state.snapshot, state.goal, state.spend, kvkData(), heroData(), pickedRoles());
     var snap = state.snapshot;
     var lead = r.first.length ? 'Buy first: ' + r.first.map(function (c) { return c.title; }).join('; ') + '.' : 'Nothing scanned needs buying first.';
     var h = '<div class="ga-card ga-summary"><div class="ga-step">Your buy list - ' + (state.goal === 'kvk' ? 'KvK prep' : 'Natural progression') + '</div><p class="ga-p">' + esc(lead) +

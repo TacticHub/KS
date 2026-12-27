@@ -25,9 +25,13 @@ const EXPECT = {
   eric: ['Eric', 3, L, I, 'Hall of Heroes', 'Holy Warrior', 'defender', true], jaeger: ['Jaeger', 3, L, X, 'Hero Rally', 'The Tempest', 'defender', true],
   alcar: ['Alcar', 4, L, I, 'Kingdom of Power', 'Rescuing Hands', 'defender', true], margot: ['Margot', 4, L, C, 'Hall of Heroes', 'Warbringer', 'rally', true],
   rosa: ['Rosa', 4, L, X, 'Hero Roulette', 'Chaos Gambit', 'rally', true], longfei: ['Long Fei', 5, L, I, 'Hero Roulette', 'Mighty Paragon', 'defender', true],
-  thrud: ['Thrud', 5, L, C, 'Hero Rally', 'Battle Hunger', 'rally', true], vivian: ['Vivian', 5, L, X, 'Hall of Heroes', 'Crouching Tiger', 'defender', true]
+  thrud: ['Thrud', 5, L, C, 'Hero Rally', 'Battle Hunger', 'rally', true], vivian: ['Vivian', 5, L, X, 'Hall of Heroes', 'Crouching Tiger', 'defender', true],
+  triton: ['Triton', 6, L, I, 'Hall of Heroes', 'Command of Power', 'defender', true], sophia: ['Sophia', 6, L, C, 'Hero Roulette', 'Arcane Pact', 'defender', true], yang: ['Yang', 6, L, X, 'Strongest Governor', 'Avalanche', 'rally', true],
+  charles: ['Charles', 7, L, I, 'Strongest Governor', 'Intimidation', 'defender', true], ava: ['Ava', 7, L, C, 'Hall of Heroes', 'Dissolution', 'rally', true], 'wee-woo': ['Wee & Woo', 7, L, X, 'Hero Roulette', 'Artillerymen', 'defender', true],
+  diego: ['Diego', 8, L, I, 'Hero Roulette', 'Defensive Guidance', 'defender', true], liz: ['Liz', 8, L, C, 'Strongest Governor', 'Alloyed Agent', 'defender', true], luna: ['Luna', 8, L, X, 'Hall of Heroes', 'Driving Light', 'rally', true],
+  lotte: ['Lotte', 9, L, I, 'Hall of Heroes', 'Indefatigable', 'defender', true], bayar: ['Bayar', 9, L, C, 'Hero Roulette', 'Verdict of Sin', 'rally', true], theia: ['Theia', 9, L, X, 'Strongest Governor', 'Forest Snare', 'defender', true]
 };
-t('roster is exactly the expected 28', () => assert.deepStrictEqual(H.map(h => h.id).sort(), Object.keys(EXPECT).sort()));
+t('roster is exactly the expected 40', () => assert.deepStrictEqual(H.map(h => h.id).sort(), Object.keys(EXPECT).sort()));
 Object.keys(EXPECT).forEach(id => t(EXPECT[id][0] + ': identity, rarity, class, source, first skill, weapon, shards', () => {
   const h = by[id], e = EXPECT[id];
   assert.deepStrictEqual([h.name, h.generation, h.rarity, h.troopType, h.firstSkill.name, h.exclusiveWeapon ? h.exclusiveWeapon.type : null, h.generalShards], [e[0], e[1], e[2], e[3], e[5], e[6], e[7]]);
@@ -36,16 +40,16 @@ Object.keys(EXPECT).forEach(id => t(EXPECT[id][0] + ': identity, rarity, class, 
   assert.strictEqual(h.exclusiveWeapon === null, h.rarity !== 'Legendary');
   assert(h.expeditionSkills.startsWith(h.firstSkill.name), 'first skill listed first');
   assert(!/\b(he|she|him|his|her|hers)\b/i.test(JSON.stringify(h)), 'gendered pronoun');
-  ['pvpRating', 'pveRating', 'bearRating', 'f2pRating'].forEach(k => assert(/^[SABCD]$/.test(h[k]), k));
+  ['pvpRating', 'pveRating', 'bearRating', 'f2pRating'].forEach(k => assert((h.generation > 5 ? /^-$/ : /^[SABCD]$/).test(h[k]), k));
   ['f2p', 'midSpender', 'whale'].forEach(k => { const v = h.starTarget[k]; assert(v === null || (v >= 0 && v <= 5)); });
 }));
 t('Rob\'s calls: Vivian 4-5 star, Margot rated at max stars', () => { assert.deepStrictEqual(by.vivian.starTarget, { f2p: 4, midSpender: 5, whale: 5 }); assert.deepStrictEqual([by.margot.pvpRating, by.margot.bearRating, by.margot.bearJoinRating], ['S', 'A', 'A']); });
 t('joiners', () => {
-  const j = u => H.filter(h => h.joiner === u).map(h => h.id).sort();
+  const j = u => H.filter(h => h.generation < 6 && h.joiner === u).map(h => h.id).sort();
   assert.deepStrictEqual(j('offense'), ['amadeus', 'amane', 'chenko', 'margot', 'vivian', 'yeonwoo']);
   assert.deepStrictEqual(j('defense'), ['fahd', 'gordon', 'hilde', 'howard', 'quinn', 'saul']);
 });
-t('AI rules come from the data', () => { assert(/cannot be used on: Helga, Amadeus|cannot be used on: Amadeus, Helga/.test(know)); assert(/PvP attack joiners:[^\n]*Vivian/.test(know)); H.forEach(h => assert(know.includes('\n' + h.name + ' | Gen ' + h.generation))); });
+t('AI rules come from the data', () => { assert(/cannot be used on: Helga, Amadeus|cannot be used on: Amadeus, Helga/.test(know)); assert(/PvP attack joiners:[^\n]*Vivian/.test(know)); H.forEach(h => assert(know.includes('\n' + h.name + ' | Gen ' + h.generation), h.name)); });
 
 const COLOR = { Legendary: 'orange', Epic: 'purple', Rare: 'blue' };
 const scan = (list, held) => {
@@ -57,12 +61,13 @@ const scan = (list, held) => {
   if (held !== 0) { x.values.shardMythic = { value: held || 40, conf: 'high' }; x.values.shardEpic = { value: 30, conf: 'high' }; }
   return x;
 };
-const run = (list, spend, goal, held) => A.evaluate(scan(list, held), goal, spend, KVK, H);
+const run = (list, spend, goal, held, roles) => A.evaluate(scan(list, held), goal, spend, KVK, H, roles);
 const spendText = r => JSON.stringify([...r.first, ...r.next].filter(c => c.key === 'heroes'));
 const each = f => ['f2p', 'mid', 'big'].forEach(sp => ['kvk', 'progression'].forEach(g => f(sp, g)));
 H.forEach(h => t('Advisor on ' + h.name + ' at 2 stars, all spend levels and goals', () => each((sp, g) => {
   const r = run([[h.id, 2]], sp, g), txt = spendText(r), key = sp === 'big' ? 'whale' : sp === 'mid' ? 'midSpender' : 'f2p', target = h.starTarget[key];
   const keys = r.confirm.map(c => c.key);
+  if (h.generation > 5) { assert.strictEqual(txt, '[]'); assert(keys.includes('futureHeroes')); assert(!keys.includes('unknownTarget')); return; }
   if (target > 2 && h.generalShards) assert(txt.includes(h.name)); else assert.strictEqual(txt, '[]', h.name + ' must not get a spending card');
   if (target > 2 && !h.generalShards) { assert(keys.includes('ownShards')); assert(/can't be used on/.test(r.confirm.find(c => c.key === 'ownShards').why)); }
   if (target === null && h.rarity === 'Legendary') assert(keys.includes('unknownTarget')); else assert(!keys.includes('unknownTarget'));

@@ -1188,6 +1188,7 @@
   .hdb-r-a  { background: rgba(95,160,216,0.2);   color: var(--blue-bright); }
   .hdb-r-b  { background: rgba(109,194,95,0.2);   color: var(--green-bright); }
   .hdb-r-c  { background: rgba(192,104,32,0.15);  color: var(--orange); }
+  .hdb-r-na { background: transparent; color: var(--text-dim); border: 1px dashed var(--text-muted); }
   .hdb-r-d  { background: rgba(50,58,82,0.3);     color: var(--text-muted); }
   .hdb-acq-badge {
     font-size: 0.6rem;
@@ -3131,7 +3132,7 @@
     font-family: 'Merriweather', Georgia, serif; font-size: 0.82rem; line-height: 1.6;
   }
   section.tab-panel .home-card-links { font-family: 'Lato', sans-serif; }
-  #combat .tg-table, #troops .tg-table, #your-role .tg-table, #gear-charms .tg-table, #castle-battle .tg-table, #combat .tg-table, #backpack .tg-table, #governor-duel .tg-table, #kvk .tg-table, #strongest-governor .tg-table, #alliance-brawl .tg-table, #transfer .tg-table, #events .tg-table, #pets .tg-table, #harvest-celebration .tg-table, #champagne-fair .tg-table, #winter-treasure-hunt .tg-table { min-width: 0; }
+  #heroes .tg-table, #combat .tg-table, #troops .tg-table, #your-role .tg-table, #gear-charms .tg-table, #castle-battle .tg-table, #combat .tg-table, #backpack .tg-table, #governor-duel .tg-table, #kvk .tg-table, #strongest-governor .tg-table, #alliance-brawl .tg-table, #transfer .tg-table, #events .tg-table, #pets .tg-table, #harvest-celebration .tg-table, #champagne-fair .tg-table, #winter-treasure-hunt .tg-table { min-width: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   /* ── BACKPACK RESOURCE MANAGEMENT ── */
@@ -3278,7 +3279,7 @@
   .yr-card ol { margin: 6px 0 12px 20px; padding: 0; } .yr-card ol li { margin-bottom: 6px; }
   .yr-card dl { margin: 0; } .yr-card dt { font-family: 'Lato', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-top: 10px; }
   .yr-card dd { margin: 2px 0 0; line-height: 1.55; }
-  @media (max-width: 520px) { #combat .tg-table th, #combat .tg-table td, #troops .tg-table th, #troops .tg-table td, #your-role .tg-table th, #your-role .tg-table td, #gear-charms .tg-table th, #gear-charms .tg-table td, #castle-battle .tg-table th, #castle-battle .tg-table td, #combat .tg-table th, #combat .tg-table td { padding: 8px 7px; } }
+  @media (max-width: 520px) { #heroes .tg-table th, #heroes .tg-table td, #combat .tg-table th, #combat .tg-table td, #troops .tg-table th, #troops .tg-table td, #your-role .tg-table th, #your-role .tg-table td, #gear-charms .tg-table th, #gear-charms .tg-table td, #castle-battle .tg-table th, #castle-battle .tg-table td, #combat .tg-table th, #combat .tg-table td { padding: 8px 7px; } }
 </style>
 <noscript><style>.tab-panel{display:block !important;} .tab-bar{display:none;}</style></noscript>
 </head>
@@ -3746,6 +3747,10 @@
     <span class="callout-label">&#x2139; Joining, Leading, Defending</span>
     <strong>Joining a rally:</strong> only the first Expedition skill of the Hero in your first (left) slot can count. The game's own tooltip says only the 4 highest-level first skills among the captains take effect. <strong>Exclusive weapons (Widgets):</strong> only Legendary Heroes have them - never plan Widgets for an Epic or Rare Hero. A weapon's own stats are always on, but its extra Expedition skill is conditional: some only count when that Hero <strong>starts the rally</strong>, others only when <strong>defending</strong>. Check which one before you spend. <strong>Shards:</strong> general Mythic shards don't work on Amadeus or Helga, and they can't unlock a Hero you don't own yet. <strong>Stars:</strong> 4-star is the usual point where regular skills can reach Lv. 5, so a pure joiner doesn't need a 5th star.
   </div>
+  <div class="callout callout-info">
+    <span class="callout-label">&#x1F4C5; Gen 6 Arrives February 1, 2027</span>
+    Planning ahead? The <a href="#hero-roadmap" style="color:var(--gold);">Hero Roadmap</a> shows what's coming, who replaces whom, and what to save for.
+  </div>
   <!-- CONTROLS -->
   <div class="hdb-controls">
     <input class="hdb-search" id="hdbSearch" type="text" placeholder="&#x1F50D; Search heroes…" oninput="hdbApplyFilters()" />
@@ -3768,7 +3773,11 @@
     <button class="hdb-filter-btn"        data-filter="gen3"      onclick="hdbSetFilter(this,'gen3')">Gen 3</button>
     <button class="hdb-filter-btn"        data-filter="gen4"      onclick="hdbSetFilter(this,'gen4')">Gen 4</button>
     <button class="hdb-filter-btn"        data-filter="gen5"      onclick="hdbSetFilter(this,'gen5')">Gen 5</button>
-    <button class="hdb-filter-btn f-future" data-filter="future"  onclick="hdbSetFilter(this,'future')">&#x1F512; Future</button>
+    <button class="hdb-filter-btn"        data-filter="gen6"      onclick="hdbSetFilter(this,'gen6')">Gen 6</button>
+    <button class="hdb-filter-btn"        data-filter="gen7"      onclick="hdbSetFilter(this,'gen7')">Gen 7</button>
+    <button class="hdb-filter-btn"        data-filter="gen8"      onclick="hdbSetFilter(this,'gen8')">Gen 8</button>
+    <button class="hdb-filter-btn"        data-filter="gen9"      onclick="hdbSetFilter(this,'gen9')">Gen 9</button>
+    <button class="hdb-filter-btn f-future" data-filter="future"  onclick="hdbSetFilter(this,'future')">&#x1F512; Coming</button>
   </div>
 
   <!-- RATING LEGEND -->
@@ -3779,6 +3788,7 @@
     <span class="hdb-legend-item"><span class="hdb-rating hdb-r-b">B</span><span class="hdb-legend-desc">Situational</span></span>
     <span class="hdb-legend-item"><span class="hdb-rating hdb-r-c">C</span><span class="hdb-legend-desc">Limited use</span></span>
     <span class="hdb-legend-item"><span class="hdb-rating hdb-r-d">D</span><span class="hdb-legend-desc">Avoid</span></span>
+    <span class="hdb-legend-item"><span class="hdb-rating hdb-r-na">-</span><span class="hdb-legend-desc">Under review</span></span>
     <span class="hdb-legend-divider">&#xB7;</span>
     <span class="hdb-legend-note">Click any row to expand full hero details</span>
   </div>
@@ -3804,7 +3814,29 @@
     </table>
   </div>
   <div class="hdb-no-results" id="hdbNoResults">No heroes match current filters.</div>
-  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Ratings are Kingdom 1625's editorial picks, not measured scores. The Bear column shows a Hero's better side - open a Hero to see leading and joining separately where we rate both. Days and shard sources vary by kingdom, so check the event screen. Gen 5 ratings are provisional, based on available Hero skills and community recommendations. Ratings assume appropriate ascension, skills, and Hero investment. Bear ratings consider each Hero's strongest role as rally leader or joiner.</span></div>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span>Ratings are Kingdom 1625's editorial picks, not measured scores. The Bear column shows a Hero's better side - open a Hero to see leading and joining separately where we rate both. Days and shard sources vary by kingdom, so check the event screen. Gen 6-9 Heroes aren't rated yet. Gen 5 ratings are provisional, based on available Hero skills and community recommendations. Ratings assume appropriate ascension, skills, and Hero investment. Bear ratings consider each Hero's strongest role as rally leader or joiner.</span></div>
+
+  <h3 id="hero-roadmap">Hero Roadmap: Gen 6 to Gen 9</h3>
+  <p style="margin-bottom:10px;"><strong>None of these Heroes are in Kingdom 1625 yet.</strong> Use this to plan, not to spend.</p>
+  <div id="hrCalendar"></div>
+  <h3 id="hero-replacements">Who Replaces Whom</h3>
+  <p style="margin-bottom:10px;">A newer Hero only takes over the <strong>same troop type and the same job</strong>, and only once it's built. A finished older Hero can beat an unfinished new one.</p>
+  <div id="hrJobs"></div>
+  <div class="callout callout-tip">
+    <span class="callout-label">&#x1F91D; Only Join Rallies?</span>
+    You don't need any of these. Your Epic joiner Hero with a Lv. 5 first skill still does the job. The <a href="#bear-hunt" style="color:var(--gold);">Bear Hunt</a> joiner list hasn't changed.
+  </div>
+  <h3 id="hero-shard-plan">Plan Your Shards</h3>
+  <ol class="tips">
+    <li><strong>Pick one big project.</strong> Lead Archer or Bear Hunt rallies and need damage soon? Yang. Lead with Cavalry and can wait? Ava. Hold garrisons? See the table above. Only join? Skip both.</li>
+    <li><strong>Use the right shards.</strong> Get Roulette Heroes from the wheel. Save general Mythic shards for Heroes that aren't on it.</li>
+    <li><strong>Unlock first.</strong> A new Hero needs 10 of its own shards. General shards can't unlock anyone.</li>
+    <li><strong>Spend on prep <span id="hrDays"></span>.</strong> Shards score when you use them to add stars, and Roulette plays score then too.</li>
+    <li><strong>Battle comes first.</strong> If a castle fight is close and one star finishes a key skill, use the shards early.</li>
+  </ol>
+  <div id="hrCosts"></div>
+  <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;"><strong>Widgets:</strong> 275 of that Hero's own Widgets take a weapon to level 10 (15 for level 2, 50 for level 4, 105 for level 6, 180 for level 8). The rally or defense bonus grows on even levels, from +5% at level 2 to +15% at level 10. Skip Widgets on a Hero you only join with.</p>
+  <div class="wa-placeholder-note">&#x26A0;&#xFE0F; <span><strong>Skills are cross-checked community data, not official.</strong> Who replaces whom is our advice, not a game rule. Gen 9 advice is early, because the oldest kingdoms only got those Heroes in December 2026. Letter ratings stay blank until 1625 approves them. Costs: <a href="https://kingshotdata.com/database/hero-shards/" target="_blank" rel="noopener" style="color:var(--gold);">KingshotData</a>, <a href="https://kingshotmastery.com/guides/kingshot-widget-guide" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Mastery Widgets</a>. Roulette: <a href="https://kingshotmastery.com/guides/hero-summoning-events" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Mastery</a>. Checked December 27, 2026.</span></div>
 </section>
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
@@ -4659,6 +4691,7 @@
   <div class="callout callout-info">
     <span class="callout-label">&#x1F4AC; Gen 5 Joiner Note (Situational)</span>
     <strong>Vivian</strong> (Gen 5 Archer, available since Nov 9) has an enemy-damage amplification skill, and some players report excellent Bear joining value. It depends on which skill bonuses the rally ends up using, so treat Vivian as a situational alternative rather than a replacement for the joiner heroes above - follow your rally leader's call. This is anecdotal until our own rallies confirm it.
+    <br><br><strong>Planning ahead?</strong> No Gen 6-9 Hero is on the joiner list. See the <a href="#hero-roadmap" style="color:var(--gold);">Hero Roadmap</a> for future rally leaders.
   </div>
   <div class="callout callout-tip">
     <span class="callout-label">&#x1F43B; Have Fun</span>
@@ -14518,7 +14551,7 @@ const FishingMath = {
     Pets unlock progressively as your kingdom ages. Each has an active ability with a cooldown that can meaningfully affect combat, gathering, or construction. Pet abilities must be <strong>manually activated</strong> - build the habit before every Bear Hunt and KvK push.
   </div>
   <h3>Pet Gallery</h3>
-  <div class="wa-placeholder-note"><span>&#x1F4CD; Kingdom #1625-specific projected drop dates below are based on kingdom age progression as of this update - Great Moose &amp; Alpha Black Panther unlock on 11/09/2026, and Regal White Lion &amp; Ironclad War Elephant for 01/18/2027. A further pet, <strong>Ironclad War Bear</strong>, is projected for 04/12/2027 but has no confirmed ability data or artwork yet - it will be added once verified.</span></div>
+  <div class="wa-placeholder-note"><span>&#x1F4CD; Kingdom #1625-specific projected drop dates below are based on kingdom age progression as of this update - Great Moose &amp; Alpha Black Panther unlock on 11/09/2026, and Regal White Lion &amp; Ironclad War Elephant for 02/01/2027, the same day as Gen 6 Heroes. A further pet, <strong>Ironclad War Bear</strong>, is projected for 04/26/2027, with Gen 7 Heroes, but has no confirmed ability data or artwork yet - it will be added once verified.</span></div>
 
   <div class="pet-tier-label">Day 55+</div>
   <div class="pet-gallery-grid">
@@ -14683,7 +14716,7 @@ const FishingMath = {
   </div>
   <div class="wa-placeholder-note">Gen 5 skill values shown are the maximum listed effects, not necessarily the bonus available immediately on unlock.</div>
 
-  <div class="pet-tier-label">Day 350+ &nbsp;·&nbsp; Projected 01/18/2027 for K#1625</div>
+  <div class="pet-tier-label">Day 365+ &nbsp;·&nbsp; Projected 02/01/2027 for K#1625</div>
   <div class="pet-gallery-grid">
     <div class="pet-card pet-locked">
       <img class="pet-portrait" src="https://tactichub.github.io/KS/images/pets/regal-white-lion.png" alt="Regal White Lion" onerror="this.outerHTML='&lt;div class=&quot;pet-portrait-fallback&quot;&gt;&#x1F981;&lt;/div&gt;'">
@@ -14695,7 +14728,7 @@ const FishingMath = {
           <span class="pet-meta-badge">Gen 6</span>
           <span class="pet-meta-badge pet-maxlv">Max Lv 100</span>
           <span class="pet-meta-badge pet-cd">20h CD</span>
-          <span class="pet-meta-badge pet-coming">Coming 01/18/27</span>
+          <span class="pet-meta-badge pet-coming">Coming 02/01/27</span>
         </div>
       </div>
     </div>
@@ -14709,13 +14742,13 @@ const FishingMath = {
           <span class="pet-meta-badge">Gen 6</span>
           <span class="pet-meta-badge pet-maxlv">Max Lv 100</span>
           <span class="pet-meta-badge pet-cd">20h CD</span>
-          <span class="pet-meta-badge pet-coming">Coming 01/18/27</span>
+          <span class="pet-meta-badge pet-coming">Coming 02/01/27</span>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="pet-tier-label">Projected 04/12/2027 for K#1625</div>
+  <div class="pet-tier-label">Projected 04/26/2027 for K#1625</div>
   <div class="pet-gallery-grid">
     <div class="pet-card pet-locked">
       <div class="pet-portrait-fallback">&#x1F43B;</div>
@@ -14725,7 +14758,7 @@ const FishingMath = {
         <div class="pet-desc pet-unverified-note">Skill, cooldown, and artwork aren't verified yet - this card will be filled in once that data is confirmed.</div>
         <div class="pet-meta-row">
           <span class="pet-meta-badge">Gen 7 (unconfirmed)</span>
-          <span class="pet-meta-badge pet-coming">Coming 04/12/27</span>
+          <span class="pet-meta-badge pet-coming">Coming 04/26/27</span>
         </div>
       </div>
     </div>
@@ -15361,7 +15394,7 @@ F2P PRIORITY: VIP Level first, then Speed-ups during events, then Hero Roulette 
 
 NEW MASTERS - ISNOR AND AENA (Master Training Academy, arrived in Kingdom 1625 on Nov 9, 2026 and are available now; values from published Master skill tables, verify in-game): ISNOR (Legendary Explorer, High Priority for active Eternity's Reach players) - all bonuses scoped to Eternity's Reach unless specified; NOT a universal PvP, KvK, or Bear Trap combat Master. Skills (Lv.1 -> max): Old Hand expertise +2% Lethality and Health -> +30% each at Lv.11; Frontier Master +5% XP from Cesares Guards -> +50%; Survival Skills +5,000 deployment capacity and 6% faster Hero recovery -> +50,000 and 60%; Unexpected Benefits 6 Charm Designs per 200K Copper Ore -> 60; Backchannels 500 Copper Ore/min and 10 Charm Guides per 200K Ore -> 5,000/min and 100 Guides. Affinity unlocks: Lv.1 Stranger (Old Hand), Lv.10 Acquaintance 1 (Frontier Master), Lv.20 Acquaintance 2 (Survival Skills), Lv.30 Acquaintance 3 (Unexpected Benefits), Lv.40 Casual 1 (Backchannels - major economic milestone and main target). Mistakes: assuming the Lethality bonus works in Bear Trap, treating Copper Ore as permanent 24/7 income, abandoning Pan or Valora because Isnor is newer. AENA (Caravan Queen, Situational Priority - Merchant Empire) - Attack/Defense expertise restricted to caravan raids; NOT a general PvP or Bear Trap Master. Skills (Lv.1 -> max): Beneficient Mogul expertise +2% Squad Attack and Defense in raids -> +30% each at Lv.11; Shortcuts 2% shorter trips and +1 free refresh (further scaling unverified); Finder's Keepers 10% -> 100% chance of extra cargo after a successful raid; Delivery Drive chance to recover raided cargo, Elite Strongboxes unlock at skill Lv.6; Trading Ace guaranteed Legendary Caravan after 12 completed escorts -> after 4, +1 daily caravan at Lv.10. Elite Strongboxes are unraidable; possible rewards per box (not guaranteed bundles): 1,000 Gems, 5 Truegold, 1 Mythic General Hero Shard, 2 Artisan's Vision, 2 Charm Design, 2 Charm Guide, 1 Forgehammer. Affinity unlocks: Lv.10 Shortcuts, Lv.20 Finder's Keepers, Lv.30 Delivery Drive, Lv.40 Trading Ace. Best for active daily caravan players; occasional caravan users should invest elsewhere first. Mistakes: assuming the raid buff applies to KvK, confusing Affinity Lv.40 with Trading Ace Lv.10, spending heavy Manuscripts before confirming caravan frequency. PRIORITY: Isnor first is a reasonable default between the two (based mainly on one Oct 4, 2026 guide - anecdotal), not a universal rule; very active caravan players may get more from Aena; neither replaces existing Pan, Valora, Cassia, or Roman investments. DISPUTED: a guide's figure of up to 7.2 million Copper Ore per 24h at Backchannels Lv.10 is a mathematical rate, not a verified continuous reward; Elite Strongbox return per Manuscript vs. Isnor's Charm rewards is unestablished. Always save Master Emblems and Manuscripts for KvK prep scoring windows.
 
-PETS: Pets unlock based on kingdom age. Full roster (13 pets, verified via v2.kingshot.net/database/pets): Gray Wolf (Gen 1, day 55, Construction Speed +15% for 5 min, 23h CD). Lynx (Gen 2, day 55, restores 60 Stamina, 23h CD) - best for F2P stamina. Bison (Gen 2, day 55, instant gather on next tile, 15h CD) - best for gather events. Cheetah (Gen 2, day 80, locates 500 pet food, 23h CD) - use daily for food. Moose (Gen 2, day 80, enemy Squad Health -5% for 2h, 20h CD). Lion (Gen 3, day 110, unearths a Badlands item, no listed CD). Grizzly Bear (Gen 3, day 110, March Speed +30% and enemy Lethality -5% for 2h, 20h CD) - best for KvK. Mighty Bison (Gen 4, day 190, Squad Capacity +15,000 for 2h). Giant Rhino (Gen 4, day 190, all Squads Attack +10% for 2h) - best mid-game combat. Alpha Black Panther (Gen 5, Legendary, max level 100, day 270, Troop Lethality up to +10% for 2h, 20h CD) - best for Bear Hunt. Great Moose (Gen 5, Epic, max level 100, day 270, Rally Capacity up to +150,000 for 2h, 20h CD) - best for rally leaders. Gen 5 pet values are maximum listed effects, not necessarily the bonus available immediately on unlock. Regal White Lion (Gen 6, day 350, Squads' Defense +10% for 2h, 20h CD). Ironclad War Elephant (Gen 6, day 350, Squad Health +10% for 2h, 20h CD). KINGDOM #1625 TIMELINE: Great Moose and Alpha Black Panther unlocked on 11/09/2026 and are available now. Not yet unlocked as of this update: Regal White Lion and Ironclad War Elephant projected 01/18/2027. A further pet, Ironclad War Bear, is projected for 04/12/2027 but its ability, cooldown, and artwork are NOT yet confirmed - do not state specifics about it, only that it's expected on that date with details still unverified. CRITICAL: Pet abilities must be MANUALLY ACTIVATED before every Bear Hunt rally and KvK push. Full database: v2.kingshot.net/database/pets. PET MAX LEVELS (source: kingshotmastery.com, updated 10/31/2026): Gray Wolf max Lv 50 (skill Lv 5); Lynx and Bison Lv 60 (skill 6); Cheetah and Moose Lv 70 (skill 7); Lion and Grizzly Bear Lv 80 (skill 8); Giant Rhino, Mighty Bison, and every later pet Lv 100 (skill 10). Pets must be Advanced every 10 levels to keep leveling; each advancement raises the active skill one level. Advancement uses Growth Manuals, then Nutrient Potions from the Lv 30 advancement, then Promotion Medallions from the Lv 50 advancement (the main F2P bottleneck). PET REFINEMENT: separate from leveling. Uses Taming Marks (Common = blue icon, Advanced = orange icon) to roll 6 secondary buffs: Health and Lethality for Infantry, Cavalry, Archer. Buffs unlock at Pet Lv 10 at Common. Current tier ladder is 6 tiers: Common (gray), Uncommon (green), Rare (blue), Epic (purple), Mythic, Legendary - older guides list only 5 (Gray/Green/Blue/Purple/Gold); Mythic and Legendary colors are not confirmed. Pet level caps the reachable tier: Lv 10 Common, Lv 20 Uncommon, Lv 30 Rare, Lv 40 Epic, Lv 50 Mythic; the game also lists Legendary at Lv 50 without explaining the extra requirement - say so. When a buff fills its tier cap it promotes and locks permanently. Reading the screen: row color = tier; the second number (e.g. 1.81%/2.01%) is the current tier cap; the bar shows progress within the current tier only, so a freshly promoted buff shows a near-empty bar. Accept rolls that raise power; reroll negative ones unless they promote a buff. Auto keeps good rolls and rerolls bad ones. Refinement tier caps per buff (Common/Uncommon/Rare/Epic/Mythic/Legendary): Gray Wolf 1.01/2.01/3.35/4.69/6.70/8.70%; Lynx, Bison 2.01/4.02/6.70/9.39/13.41/17.40%; Cheetah, Moose 3.02/6.03/10.06/14.08/20.11/26.00%; Lion, Grizzly Bear 4.36/8.72/14.53/20.34/29.05/38.00%; Giant Rhino, Mighty Bison 6.70/13.41/22.35/31.28/44.69/58.00%; Great Moose, Alpha Black Panther Epic 34.41 / Mythic 49.16 / Legendary 63.90% (lower tiers not published); Regal White Lion, Ironclad War Elephant, Ironclad War Bear Epic 40.67 / Mythic 58.10 / Legendary 75.50% (lower tiers not published). Strategy: Common Marks for Common-Rare, Advanced Marks for Rare-Epic and up; Epic is a solid target at Lv 40; do not over-refine Gen 1 (get them to green, then move on); refinement stats stack additively across pets; save marks for event pet-days (KvK prep, Strongest Governor) since every mark spent scores points even if the roll is undone.
+PETS: Pets unlock based on kingdom age. Full roster (13 pets, verified via v2.kingshot.net/database/pets): Gray Wolf (Gen 1, day 55, Construction Speed +15% for 5 min, 23h CD). Lynx (Gen 2, day 55, restores 60 Stamina, 23h CD) - best for F2P stamina. Bison (Gen 2, day 55, instant gather on next tile, 15h CD) - best for gather events. Cheetah (Gen 2, day 80, locates 500 pet food, 23h CD) - use daily for food. Moose (Gen 2, day 80, enemy Squad Health -5% for 2h, 20h CD). Lion (Gen 3, day 110, unearths a Badlands item, no listed CD). Grizzly Bear (Gen 3, day 110, March Speed +30% and enemy Lethality -5% for 2h, 20h CD) - best for KvK. Mighty Bison (Gen 4, day 190, Squad Capacity +15,000 for 2h). Giant Rhino (Gen 4, day 190, all Squads Attack +10% for 2h) - best mid-game combat. Alpha Black Panther (Gen 5, Legendary, max level 100, day 270, Troop Lethality up to +10% for 2h, 20h CD) - best for Bear Hunt. Great Moose (Gen 5, Epic, max level 100, day 270, Rally Capacity up to +150,000 for 2h, 20h CD) - best for rally leaders. Gen 5 pet values are maximum listed effects, not necessarily the bonus available immediately on unlock. Regal White Lion (Gen 6, day 365, Squads' Defense +10% for 2h, 20h CD). Ironclad War Elephant (Gen 6, day 365, Squad Health +10% for 2h, 20h CD). KINGDOM #1625 TIMELINE: Great Moose and Alpha Black Panther unlocked on 11/09/2026 and are available now. Not yet unlocked as of this update: Regal White Lion and Ironclad War Elephant projected 02/01/2027. A further pet, Ironclad War Bear, is projected for 04/26/2027 but its ability, cooldown, and artwork are NOT yet confirmed - do not state specifics about it, only that it's expected on that date with details still unverified. CRITICAL: Pet abilities must be MANUALLY ACTIVATED before every Bear Hunt rally and KvK push. Full database: v2.kingshot.net/database/pets. PET MAX LEVELS (source: kingshotmastery.com, updated 10/31/2026): Gray Wolf max Lv 50 (skill Lv 5); Lynx and Bison Lv 60 (skill 6); Cheetah and Moose Lv 70 (skill 7); Lion and Grizzly Bear Lv 80 (skill 8); Giant Rhino, Mighty Bison, and every later pet Lv 100 (skill 10). Pets must be Advanced every 10 levels to keep leveling; each advancement raises the active skill one level. Advancement uses Growth Manuals, then Nutrient Potions from the Lv 30 advancement, then Promotion Medallions from the Lv 50 advancement (the main F2P bottleneck). PET REFINEMENT: separate from leveling. Uses Taming Marks (Common = blue icon, Advanced = orange icon) to roll 6 secondary buffs: Health and Lethality for Infantry, Cavalry, Archer. Buffs unlock at Pet Lv 10 at Common. Current tier ladder is 6 tiers: Common (gray), Uncommon (green), Rare (blue), Epic (purple), Mythic, Legendary - older guides list only 5 (Gray/Green/Blue/Purple/Gold); Mythic and Legendary colors are not confirmed. Pet level caps the reachable tier: Lv 10 Common, Lv 20 Uncommon, Lv 30 Rare, Lv 40 Epic, Lv 50 Mythic; the game also lists Legendary at Lv 50 without explaining the extra requirement - say so. When a buff fills its tier cap it promotes and locks permanently. Reading the screen: row color = tier; the second number (e.g. 1.81%/2.01%) is the current tier cap; the bar shows progress within the current tier only, so a freshly promoted buff shows a near-empty bar. Accept rolls that raise power; reroll negative ones unless they promote a buff. Auto keeps good rolls and rerolls bad ones. Refinement tier caps per buff (Common/Uncommon/Rare/Epic/Mythic/Legendary): Gray Wolf 1.01/2.01/3.35/4.69/6.70/8.70%; Lynx, Bison 2.01/4.02/6.70/9.39/13.41/17.40%; Cheetah, Moose 3.02/6.03/10.06/14.08/20.11/26.00%; Lion, Grizzly Bear 4.36/8.72/14.53/20.34/29.05/38.00%; Giant Rhino, Mighty Bison 6.70/13.41/22.35/31.28/44.69/58.00%; Great Moose, Alpha Black Panther Epic 34.41 / Mythic 49.16 / Legendary 63.90% (lower tiers not published); Regal White Lion, Ironclad War Elephant, Ironclad War Bear Epic 40.67 / Mythic 58.10 / Legendary 75.50% (lower tiers not published). Strategy: Common Marks for Common-Rare, Advanced Marks for Rare-Epic and up; Epic is a solid target at Lv 40; do not over-refine Gen 1 (get them to green, then move on); refinement stats stack additively across pets; save marks for event pet-days (KvK prep, Strongest Governor) since every mark spent scores points even if the roll is undone.
 
 KINGDOM TRANSFER: Every 40-60 days a transfer window opens. Players can move their entire account to a different kingdom. Troops, resources, heroes, and items transfer with you - map position resets - alliance membership does NOT auto-transfer. Players do NOT need R4/R5 permission or approval to transfer away - never say approval is required. Tone: the guide jokes that you're already in the best kingdom (1625), so why leave? Reasons players transfer: escape a dominated kingdom, reunite with allies, KvK bracket optimization (younger kingdoms matched against similar ages). Restrictions: target kingdom must be within an eligible age bracket, Town Center level may impose kingdom age requirements, clear active timers before transferring, line up an alliance invite for arrival. KINGDOM 1625 RECRUITMENT STRATEGY: use transfer windows to recruit strong players from other kingdoms who add value to the kingdom and especially our alliances. Look for: strong and active (power and development for their kingdom age, daily login, shows up for rallies/events/KvK), team players (join rallies, help members, follow event plans, communicate), KvK-minded (willing to save resources for KvK and follow a kingdom plan). Do NOT recruit tyrants or bullies no matter their power. Red flags: zeroing smaller players, breaking NAPs or agreements, toxic chat, demanding control or special treatment, kingdom hopping, burned their last kingdom. How to recruit: spot strong fair opponents in KvK/cross-kingdom events and players asking about transfers in world chat or Discord; vet first (chat with them, check public chat behavior, ask contacts in their kingdom about reputation); pitch 1625 as a KvK-first kingdom with organized alliances, event plans, this guide, planning tools, and no tolerance for bullies; confirm their kingdom age and TC level allow transfer to 1625; agree on their alliance and have an invite ready on arrival; welcome and onboard them to the guide, KvK saving rules, and alliance Discord/chat. Share promising recruits (name, power, what you learned) with alliance leadership for placement. Tools: Kingdom Age Tracker at v2.kingshot.net/kingdom-age-tracker, Transfer Planner at v2.kingshot.net/transfer-planner.
 
@@ -15614,6 +15647,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-27', label: 'Hero Roadmap: all 12 Gen 6-9 Heroes with arrival dates, who replaces whom, and what to save for. Gen 6 arrives February 1, 2027.', link: '#hero-roadmap' },
   { date: '2026-12-27', label: 'New Training Planner on the Troops tab: compare training new troops with promoting the ones you have - KvK points, power, time, and points per minute.', link: '#train-or-promote' },
   { date: '2026-12-27', label: 'New guide to reading battle reports: whose stats counted, where your troops went, and what to change first when a fight goes wrong.', link: '#battle-reports' },
   { date: '2026-12-27', label: 'New Your Role tab - pick your job in 1625 and see what to research, build, save, and skip. Starts with Rally Joiner, the best place to begin and a great fit for F2P.', link: '#your-role' },
@@ -16346,7 +16380,7 @@ const WHATS_NEW = [
   })();
   function fillHeroes() {
     var list = [];
-    try { list = (typeof HERO_DATA !== 'undefined' ? HERO_DATA : []).slice(); } catch (e) { list = []; }
+    try { list = (typeof HERO_DATA !== 'undefined' ? HERO_DATA : []).filter(function(h) { return h.availableNow !== false; }); } catch (e) { list = []; }
     if (!list.length) return false;
     var gens = {};
     list.forEach(function(x) { (gens[x.generation] = gens[x.generation] || []).push(x.name); });
@@ -18801,29 +18835,201 @@ const HERO_DATA = [
     notes: '4-star gets Crouching Tiger to Lv. 5, which is all a joiner needs. Go to 5-star if Vivian is in your own marches. Provisional ratings, community-informed. Bear S is for joining rallies, not leading them. F2P could drop to C if you weigh the shard cost heavily; B reflects a first Expedition skill that is useful without a maxed weapon.',
     tags: ['Archer', 'Rally', 'Bear', 'Arena', 'Gen 5'],
     evidence: 'Kingshot Cloud first-skill table, checked Dec 27, 2026; weapon from Kingshot Mastery'
-  }
+  },
+  // ── GEN 6 ── (Gen 6-9: community data cross-checked Dec 27, 2026. Letter ratings stay '-' and starTarget stays null until 1625 approves them.)
+  { id: 'triton', name: 'Triton', generation: 6, troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'PvP', joiner: 'defense', route: 'hall', acquisitionMethod: 'Hall of Heroes, Swordland Shop',
+    shortDescription: 'Tough Infantry Hero for holding buildings. Raises Defense and Health for your whole squad.',
+    strengths: ['Defense for every squad', 'Health for all three troop types', 'Weapon helps when defending'], weaknesses: ['First skill adds no damage', 'Charles can take over the same job one generation later'],
+    bestUses: ['Leading a garrison', 'Front line in your own PvP march', 'Joining a garrison'], bestPairings: ['Sophia (Cavalry slot)', 'Jaeger or Vivian (Archer slot)'],
+    firstSkill: { name: 'Command of Power', effect: 'Squad Defense up to +25%', use: 'defense' },
+    expeditionSkills: 'Command of Power: squad Defense up to +25%. Warfare of Power: squads\' skill damage up to +30% (skill damage only, not normal hits). Oath of Power: Infantry Health up to +20%, Cavalry and Archer Health up to +30%.',
+    conquestSkills: 'Tidewill: 2 seconds of invulnerability, then 140% area damage. Regal Wrath: Attack +24% and Defense +48% for 4 seconds. Striking Hit: normal attacks also hit a random enemy for 28%.',
+    exclusiveWeapon: { name: 'Tidal Scepter', skill: 'Whale Call', type: 'defender', effect: 'defender squads\' Defense up to +15%', conquest: 'Magnetic Reformation: damage up to +30%' },
+    widgetPriority: 'Only if you lead garrisons', recommendedInvestment: { f2p: 'Skip if Long Fei or Alcar already does the job', midSpender: '4-star, then 5-star if you lead garrisons', whale: '5-star if Triton is your main defender' },
+    notes: 'Build Triton to lead garrisons, not to join Bear Hunt.', replaces: 'Alcar or Long Fei, as garrison Infantry', keep: 'Until Charles (Gen 7) or Lotte (Gen 9) is fully built.', sources: ['kd6', 'km6', 'hg6'] },
+  { id: 'sophia', name: 'Sophia', generation: 6, troopType: 'Cavalry', primaryRole: 'Garrison', secondaryRole: 'PvP', joiner: 'defense', route: 'roulette', acquisitionMethod: 'Hero Roulette, Swordland Shop',
+    shortDescription: 'The Gen 6 Roulette Hero. Cuts damage taken and sets up big Cavalry hits. A defender first.',
+    strengths: ['Shards come from Hero Roulette', 'Chance to halve damage taken', 'Strong Cavalry burst'], weaknesses: ['Skills depend on chance and timing', 'Weapon only helps when defending', 'Little help in Archer-heavy Bear Hunt'],
+    bestUses: ['Cavalry slot when leading a garrison', 'Your own PvP march with plenty of Cavalry', 'Joining a garrison'], bestPairings: ['Triton or Long Fei (Infantry slot)', 'Jaeger or Vivian (Archer slot)'],
+    firstSkill: { name: 'Arcane Pact', effect: 'Up to 40% chance each turn to halve damage taken', use: 'defense' },
+    expeditionSkills: 'Arcane Pact: up to 40% chance each turn to halve damage taken. Terror - Deathblow: terrified enemies take up to 200% more Cavalry damage for one turn. Terror - Annihilation: all squads deal up to 75% more damage to terrified enemies.',
+    conquestSkills: 'Puppet Master: 140% area damage and 1 second of confusion. Scalding Mark: 70% damage, and the target takes 6% more damage for 4 seconds. Scalding Mark - Lash: Attack +24%, plus 12% more damage to marked targets.',
+    exclusiveWeapon: { name: 'Scarlet Rose', skill: 'Queen of Night', type: 'defender', effect: 'defender squads\' Lethality up to +15%', conquest: 'Eyes of Obedience: 8% chance to confuse for 1 second' },
+    widgetPriority: 'Only if you lead garrisons', recommendedInvestment: { f2p: 'Roulette only, and only if you need defensive Cavalry', midSpender: '4-star through Roulette, 5-star if you lead garrisons', whale: '5-star if Sophia is your main defender' },
+    notes: 'Use Roulette shards, not general shards.', unconfirmed: 'No source gives the chance to cause Terror.', replaces: 'Hilde, as garrison Cavalry', keep: 'Until Liz (Gen 8) is fully built. Ava does a different job.', sources: ['kd6', 'km6', 'hg6'] },
+  { id: 'yang', name: 'Yang', generation: 6, troopType: 'Archer', primaryRole: 'Rally', secondaryRole: 'Bear', joinNote: 'First skill is an extra strike every 4 turns, not a steady buff. Not a joiner pick.', route: 'event', acquisitionMethod: 'Strongest Governor, Kingdom of Power, Hero Rally, Daily Deals, Swordland Shop',
+    shortDescription: 'The Gen 6 damage Archer for players who start rallies. Every Expedition skill adds damage.',
+    strengths: ['All three Expedition skills add damage', 'Weapon helps the rallies you start', 'Fits Archer-heavy Bear Hunt'], weaknesses: ['Shards come mostly from events and packs', 'Not a good joiner', 'Weapon does nothing when defending'],
+    bestUses: ['Archer slot when leading attack rallies', 'Archer slot when leading Bear Hunt rallies'], bestPairings: ['Amadeus (Infantry slot)', 'Petra or Thrud now, Ava later (Cavalry slot)'],
+    firstSkill: { name: 'Avalanche', effect: 'Extra strike every 4 turns for up to 100% damage', use: 'offense' },
+    expeditionSkills: 'Avalanche: all squads get an extra strike every 4 turns for up to 100% damage. Ice Zone: Archers have a 40% chance to deal up to 100% extra damage. Ambush: up to 40% chance to raise squad damage by 50%.',
+    conquestSkills: 'Kin Throw: 140% damage in a line, then again on the way back. Combo: 35% chance of an extra round of damage. Deadshot: Crit Rate +15%.',
+    exclusiveWeapon: { name: 'Frostkin', skill: 'Offensive Defense', type: 'rally', effect: 'Rally Squad Lethality up to +15%', conquest: 'Quick Draw: five shots for 56% damage each at random enemies' },
+    widgetPriority: 'High if you lead rallies', recommendedInvestment: { f2p: 'Only if you lead rallies. Aim for 4-star first', midSpender: '4-star, then 5-star if you lead', whale: '5-star if you lead' },
+    notes: 'Yang is for starting rallies. If you only join, keep your current joiner Hero.', replaces: 'Rosa, as rally-lead Archer', keep: 'Through Gen 7. In Gen 8, move to Luna only once Luna is equally built.', sources: ['kd6', 'km6', 'hg6'] },
+  // ── GEN 7 ──
+  { id: 'charles', name: 'Charles', generation: 7, troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'PvP', joiner: 'defense', route: 'event', acquisitionMethod: 'Strongest Governor, Kingdom of Power, Hall of Governors, Hero Rally, Daily Deals, Swordland Shop',
+    shortDescription: 'A pure defender. Weakens enemy Lethality, cuts damage taken, and adds Health.',
+    strengths: ['Every Expedition skill helps you survive', 'Weapon adds Health when defending'], weaknesses: ['Adds no damage', 'Shards come mostly from events and packs'],
+    bestUses: ['Leading a castle or turret garrison', 'Joining a garrison'], bestPairings: ['Sophia, later Liz (Cavalry slot)', 'Wee & Woo (Archer slot)'],
+    firstSkill: { name: 'Intimidation', effect: 'Enemy squads\' Lethality reduced by up to 20%', use: 'defense' },
+    expeditionSkills: 'Intimidation: enemy squads\' Lethality reduced by up to 20%. Iron Bodies: damage taken reduced by up to 20%. Great Justice: squad Health up to +25%.',
+    conquestSkills: 'Vengeance: 140% damage in front, 1 second stun, and Attack +100% for a short time. Parting Gift: 280% area damage when the mech is destroyed. Nimble Soul: 50% chance to halve damage taken.',
+    exclusiveWeapon: { name: 'Justice Fist', skill: 'Shock and Awe', type: 'defender', effect: 'defender squads\' Health up to +15%', conquest: 'Mechanic: once per battle, heals up to 35% and adds Defense +30%' },
+    widgetPriority: 'Only if you lead garrisons', recommendedInvestment: { f2p: 'Skip unless you lead garrisons', midSpender: 'Only if you lead garrisons', whale: '5-star if Charles is your main defender' },
+    notes: 'For garrison leaders. If you don\'t hold structures, save for something else.', replaces: 'Triton, as garrison Infantry', keep: 'Until Lotte (Gen 9) is fully built. Diego doesn\'t automatically replace Charles.', sources: ['kd7', 'km7'] },
+  { id: 'ava', name: 'Ava', generation: 7, troopType: 'Cavalry', primaryRole: 'Rally', secondaryRole: 'Joiner', joiner: 'offense', bearCandidate: true, route: 'hall', acquisitionMethod: 'Hall of Heroes, Swordland Shop',
+    shortDescription: 'Attack Cavalry with the longest run ahead of any new rally leader. The whole kit adds damage.',
+    strengths: ['All three Expedition skills add damage', 'Weapon helps the rallies you start', 'Useful first skill when joining'], weaknesses: ['Takes a lot of general shards', 'Second skill is only active half the time'],
+    bestUses: ['Cavalry slot when leading attack rallies', 'Cavalry slot when leading Bear Hunt rallies', 'Joining PvP attack rallies'], bestPairings: ['Amadeus (Infantry slot)', 'Yang, later Luna (Archer slot)'],
+    firstSkill: { name: 'Dissolution', effect: 'Enemy squads\' Defense reduced by up to 25%', use: 'offense' },
+    expeditionSkills: 'Dissolution: enemy squads\' Defense reduced by up to 25%. Chiaroscuro: enemies take up to 50% more damage for 2 turns out of every 4. Light and Cold: squad Lethality up to +25%.',
+    conquestSkills: 'Color Bomb: 70% area damage every half second for 3 seconds. Corruption Bomb: 35% damage over time, and the target takes 25% more damage for 2 seconds. Disguise Pigment: Defense +75%.',
+    exclusiveWeapon: { name: 'Chameleos', skill: 'Color Storm', type: 'rally', effect: 'Rally Squad Lethality up to +15%', conquest: 'Irradiance: damage up to +25%, and affected targets lose 15% Attack' },
+    widgetPriority: 'High if you lead rallies, none if you only join', recommendedInvestment: { f2p: 'Worth saving for if you plan to lead', midSpender: '5-star if you lead, 4-star if you only join', whale: '5-star if you lead, 4-star if you only join' },
+    notes: 'A strong target for saved general shards if you lead. Joiners don\'t need Ava.', replaces: 'Petra, Margot or Thrud, as rally-lead Cavalry', keep: 'Through Gen 9 for Bear Hunt. Bayar only competes in PvP.', sources: ['kd7', 'km7', 'kt-ava'] },
+  { id: 'wee-woo', name: 'Wee & Woo', aliases: ['Wee and Woo', 'Wee Woo', 'WeeWoo'], generation: 7, troopType: 'Archer', primaryRole: 'Garrison', secondaryRole: 'Joiner', joiner: 'offense', bearCandidate: true, route: 'roulette', acquisitionMethod: 'Hero Roulette, Swordland Shop',
+    shortDescription: 'The Gen 7 Roulette Hero. Useful for joining attacks, and also a good Archer for garrisons.',
+    strengths: ['Shards come from Hero Roulette', 'First skill raises both Attack and Lethality', 'Works for joining and defending'], weaknesses: ['Weapon only helps when defending', 'Second skill doesn\'t work against Cavalry'],
+    bestUses: ['Joining PvP attack rallies', 'Archer slot when leading a garrison'], bestPairings: ['Charles or Triton (Infantry slot)', 'Sophia, later Liz (Cavalry slot)'],
+    firstSkill: { name: 'Artillerymen', effect: 'Squad Attack up to +15% and Lethality up to +10%', use: 'offense' },
+    expeditionSkills: 'Artillerymen: squad Attack up to +15% and Lethality up to +10%. Chain Shelling: up to 30% more damage to Archers and 25% more to Infantry. Boom Boom: up to 50% chance to deal 50% extra damage.',
+    conquestSkills: 'High Ground: 420% area damage. Incendiaries: 84% area damage plus a burning crater for 2 seconds. Frontal Support: Attack +26%.',
+    exclusiveWeapon: { name: 'Mortar', skill: 'Landmines', type: 'defender', effect: 'defender squads\' Attack up to +15%', conquest: 'Zero Sympathy: Attack Speed +14% for 5 seconds' },
+    widgetPriority: 'Only if you lead garrisons, none if you only join', recommendedInvestment: { f2p: 'Roulette only. 4-star is enough to join', midSpender: '4-star to join, 5-star to lead garrisons', whale: '4-star to join, 5-star to lead garrisons' },
+    notes: 'Use Roulette shards, not general shards. Yang stays the rally-lead Archer.', replaces: 'Vivian or Jaeger, as garrison Archer', keep: 'Until Theia (Gen 9) is fully built.', sources: ['kd7', 'km7'] },
+  // ── GEN 8 ──
+  { id: 'diego', name: 'Diego', generation: 8, troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'Rally', joiner: 'defense', route: 'roulette', acquisitionMethod: 'Hero Roulette, Swordland Shop',
+    shortDescription: 'The Gen 8 Roulette Hero. A front line that also adds damage, and easier to build than most Infantry Heroes.',
+    strengths: ['Shards come from Hero Roulette', 'Two of three Expedition skills add damage', 'Tough enough for the front line'], weaknesses: ['Weapon only helps when defending', 'First skill adds no damage when joining'],
+    bestUses: ['Front line in your own PvP march', 'Backup Infantry for leading attacks', 'Joining a garrison'], bestPairings: ['Ava (Cavalry slot)', 'Luna or Yang (Archer slot)'],
+    firstSkill: { name: 'Defensive Guidance', effect: 'Squad Defense up to +15% and Health up to +10%', use: 'defense' },
+    expeditionSkills: 'Defensive Guidance: squad Defense up to +15% and Health up to +10%. Piercing Aura: 50% chance to deal up to 50% extra damage. Cold Frost: squad Lethality up to +25%.',
+    conquestSkills: 'Undefendable: a shield worth 380% of Attack for 5 seconds. Blade Soul: enemy Attack -5%, and own Attack +5% per affected Hero, for 3 seconds. Shadow Flicker: 15% dodge and 20% crit chance.',
+    exclusiveWeapon: { name: 'Meteor Blade', skill: 'Extraordinary', type: 'defender', effect: 'defender squads\' Defense up to +15%', conquest: 'Doomblade: a bigger shield that reflects 30% of damage' },
+    widgetPriority: 'Only if you lead garrisons', recommendedInvestment: { f2p: 'Roulette only, if your Infantry is weak', midSpender: '5-star through Roulette if Diego is your main Infantry', whale: '5-star if Diego is your main Infantry' },
+    notes: 'Use Roulette shards, not general shards.', replaces: 'An underbuilt older Infantry Hero. Not Amadeus, and not a built Charles', keep: 'Through Gen 9 for your own PvP march.', sources: ['kd8', 'km8', 'hg8'] },
+  { id: 'liz', name: 'Liz', generation: 8, troopType: 'Cavalry', primaryRole: 'Garrison', secondaryRole: 'PvP', joinNote: 'First skill is chance-based. Join with Liz only if your leader asks.', route: 'event', acquisitionMethod: 'Strongest Governor, Kingdom of Power, Hall of Governors, Hero Rally, Daily Deals, Swordland Shop',
+    shortDescription: 'Defensive Cavalry for garrison leaders, with Health for the squad and chance-based damage.',
+    strengths: ['Health for every squad', 'Strong Cavalry burst', 'Weapon helps when defending'], weaknesses: ['Two of three skills depend on chance', 'Shards come mostly from events and packs'],
+    bestUses: ['Cavalry slot when leading a garrison', 'Your own PvP march with plenty of Cavalry'], bestPairings: ['Charles, later Lotte (Infantry slot)', 'Wee & Woo (Archer slot)'],
+    firstSkill: { name: 'Alloyed Agent', effect: 'Up to 50% chance each turn of Lethality +50%', use: 'offense' },
+    expeditionSkills: 'Alloyed Agent: up to 50% chance each turn of squad Lethality +50%. Vitalis Potion: squad Health up to +25%. Horsemaster: Cavalry attacks have a 50% chance to deal up to 150% extra damage.',
+    conquestSkills: 'Bubbletopia: 300% area damage and 1.5 seconds of disable. Slow Medicine: 140% damage, and nearby enemies lose 50% Attack Speed for 3 seconds. Quick Brew: Attack Speed +30%.',
+    exclusiveWeapon: { name: 'Midas Staff', skill: 'Power Mix', type: 'defender', effect: 'defender squads\' Lethality up to +15%', conquest: 'Bubble Splash: Attack +24% and 70% splash damage' },
+    widgetPriority: 'Only if you lead garrisons', recommendedInvestment: { f2p: 'Skip', midSpender: 'Only if you lead garrisons', whale: '5-star if Liz is your main defender' },
+    notes: 'For garrison leaders. Liz doesn\'t replace Ava.', replaces: 'Sophia, as garrison Cavalry', keep: 'Through Gen 9. Bayar is an attacker, so Liz stays the defender.', sources: ['kd8', 'km8', 'hg8', 'kc-liz'] },
+  { id: 'luna', name: 'Luna', generation: 8, troopType: 'Archer', primaryRole: 'Rally', secondaryRole: 'Joiner', joiner: 'offense', bearCandidate: true, route: 'hall', acquisitionMethod: 'Hall of Heroes, Swordland Shop',
+    shortDescription: 'Attack Archer for rally leaders. The first skill gives the same Attack boost as Amane\'s.',
+    strengths: ['Steady Attack boost with no chance involved', 'Weapon helps the rallies you start', 'Big Archer damage'], weaknesses: ['Takes a lot of general shards', 'Adds little over Yang until fully built'],
+    bestUses: ['Archer slot when leading attack rallies', 'Archer slot when leading Bear Hunt rallies', 'Joining PvP attack rallies'], bestPairings: ['Amadeus or Diego (Infantry slot)', 'Ava (Cavalry slot)'],
+    firstSkill: { name: 'Driving Light', effect: 'Squad Attack up to +25%', use: 'offense' },
+    expeditionSkills: 'Driving Light: squad Attack up to +25%. Woodland Vengeance: enemy squads\' Attack reduced by up to 50%, 1 turn out of every 2. Arrowflash: up to 50% extra damage per attack (reported for Archers).',
+    conquestSkills: 'Starfall: 300% area damage and 1.5 seconds of stun. Arrow Storm: 140% damage to enemies in range. One Hunt: Attack +2.5% per enemy defeated, up to 15 times.',
+    exclusiveWeapon: { name: 'Envoy of Ancients', skill: 'Moonlit Splendor', type: 'rally', effect: 'Rally Squad Attack up to +15%', conquest: 'Stars\' Glory: a decoy with 30% of Luna\'s Health for 5 seconds' },
+    widgetPriority: 'High if you lead rallies, none if you only join', recommendedInvestment: { f2p: 'Keep Yang or Amane unless you lead and can finish Luna', midSpender: '5-star if you lead, 4-star if you only join', whale: '5-star if you lead, 4-star if you only join' },
+    notes: 'Already have Amane\'s first skill at Lv. 5? Luna adds nothing new when you join.', replaces: 'Yang, as rally-lead Archer, once equally built', keep: 'Through Gen 9. Theia is a defender.', sources: ['kd8', 'km8', 'hg8'] },
+  // ── GEN 9 ──
+  { id: 'lotte', name: 'Lotte', generation: 9, troopType: 'Infantry', primaryRole: 'Garrison', secondaryRole: 'PvP', joiner: 'defense', route: 'hall', acquisitionMethod: 'Hall of Heroes, Swordland Shop',
+    shortDescription: 'The Gen 9 garrison leader. Cuts damage taken and still adds Attack and Lethality.',
+    strengths: ['Every squad takes less damage', 'Two skills also add damage', 'Weapon adds Health when defending'], weaknesses: ['Takes a lot of general shards', 'Second skill needs Infantry to attack', 'First skill adds no Bear damage'],
+    bestUses: ['Leading a castle or turret garrison', 'Joining a garrison'], bestPairings: ['Liz or Sophia (Cavalry slot)', 'Theia or Wee & Woo (Archer slot)'],
+    firstSkill: { name: 'Indefatigable', effect: 'Damage taken reduced by up to 25%, all squads', use: 'defense' },
+    expeditionSkills: 'Indefatigable: all squads take up to 25% less damage. Way of the Blades: each Infantry attack raises your squads\' Attack by up to 15% and the damage enemies take by up to 15%, for 1 turn. Martial Inspiration: squad Lethality up to +25%.',
+    conquestSkills: 'Whirlwind of Fury: taunts nearby enemies and deals 84% damage every half second for 3 seconds. Might Throw: 140% damage plus a 3-second bleed. Sunder: 30% chance of 70% extra damage and target Defense -25%.',
+    exclusiveWeapon: { name: 'Obsidian Blades', skill: 'Living Resolve', type: 'defender', effect: 'garrisoned squads\' Health up to +15%', conquest: 'Whirring Steel: damage taken -15% and Defense +75% during Whirlwind of Fury' },
+    widgetPriority: 'Only if you lead garrisons', recommendedInvestment: { f2p: 'Skip unless you lead garrisons', midSpender: 'Only if you lead garrisons', whale: '5-star if Lotte is your main defender' },
+    notes: 'For garrison leaders. Everyone else can keep a built Charles or Diego.', replaces: 'Charles, Triton or Diego, as garrison Infantry', keep: 'Too new to say. The oldest kingdoms only got Gen 9 in December 2026.', sources: ['kd9', 'km9', 'kc9'] },
+  { id: 'bayar', name: 'Bayar', generation: 9, troopType: 'Cavalry', primaryRole: 'Rally', secondaryRole: 'PvP', joiner: 'defense', route: 'roulette', acquisitionMethod: 'Hero Roulette, Swordland Shop',
+    shortDescription: 'The Gen 9 Roulette Hero. A PvP attacker that hits enemy Infantry hard. Don\'t join Bear Hunt with Bayar first.',
+    strengths: ['Shards come from Hero Roulette', 'Weapon helps the rallies you start', 'Extra damage to enemy Infantry'], weaknesses: ['First skill is defensive, so a poor attack joiner', 'Second skill is only active every other turn'],
+    bestUses: ['Cavalry slot in your own PvP march', 'Leading PvP attack rallies'], bestPairings: ['Diego (Infantry slot)', 'Luna or Yang (Archer slot)'],
+    firstSkill: { name: 'Verdict of Sin', effect: 'Enemy squads\' Lethality reduced by up to 25%', use: 'defense' },
+    expeditionSkills: 'Verdict of Sin: enemy squads\' Lethality reduced by up to 25%. Rallying Cry: all squads deal up to 60% more damage, 1 turn out of every 2. Breaker Flail: enemy Infantry take up to 30% more damage.',
+    conquestSkills: 'Judgment of Heaven: 84% area damage every half second for 3 seconds, and targets take 15% more damage. Purifying Flail: 280% damage and removes the target\'s buffs. Spirit of Resistance: Attack +24% and Defense +75% below half Health.',
+    exclusiveWeapon: { name: 'Flail of Judgment', skill: 'Call to the Pious', type: 'rally', effect: 'Rally Squad Attack up to +15%', conquest: 'Righteous Momentum: Attack +24%, plus Defense +10% per buff removed (up to 5)' },
+    widgetPriority: 'High if you lead PvP rallies', recommendedInvestment: { f2p: 'Roulette only. 5-star if Bayar is your main Cavalry', midSpender: '5-star through Roulette if you attack', whale: '5-star if you attack' },
+    notes: 'Use Roulette shards, not general shards. Keep Ava for Bear Hunt.', replaces: 'Ava in your own PvP marches only', keep: 'Too new to say. The oldest kingdoms only got Gen 9 in December 2026.', sources: ['kd9', 'km9', 'kc9', 'kt-bayar'] },
+  { id: 'theia', name: 'Theia', generation: 9, troopType: 'Archer', primaryRole: 'Garrison', secondaryRole: 'PvP', joiner: 'defense', route: 'event', acquisitionMethod: 'Strongest Governor, Kingdom of Power, Hall of Governors, Hero Rally, Daily Deals, Swordland Shop',
+    shortDescription: 'Defensive Archer for garrisons. Weakens enemy damage while raising your own Attack.',
+    strengths: ['Two skills weaken the enemy', 'Attack for every squad', 'Weapon helps when defending'], weaknesses: ['Both weakening skills depend on chance', 'First skill adds no Bear damage', 'Shards come mostly from events and packs'],
+    bestUses: ['Archer slot when leading a garrison', 'Joining a garrison'], bestPairings: ['Lotte or Charles (Infantry slot)', 'Liz or Sophia (Cavalry slot)'],
+    firstSkill: { name: 'Forest Snare', effect: '20% chance each turn to cut enemy damage by up to 40% for 3 turns', use: 'defense' },
+    expeditionSkills: 'Forest Snare: 20% chance each turn to cut enemy squads\' damage by up to 40% for 3 turns. Warding Wood: squad Attack up to +25%. Green Rage: 50% chance each turn to cut enemy squads\' Attack by up to 60%.',
+    conquestSkills: 'Forest Guardian: heals allied Heroes and halves damage taken for 3 seconds (Hero battles only, never your troops). Seeds of Denial: the target takes 140% damage each time it attacks, for 3 seconds. Paralysis Ointment: Attack +12% and a 20% chance to freeze a target for 1 second.',
+    exclusiveWeapon: { name: 'Soulforest Scepter', skill: 'Gift of the Guardian', type: 'defender', effect: 'garrisoned squads\' Attack up to +15%', conquest: 'Primeval Blessing: your highest-Attack ally deals 60% more damage for 4 seconds' },
+    widgetPriority: 'Only if you lead garrisons', recommendedInvestment: { f2p: 'Skip unless you lead garrisons', midSpender: 'Only if you lead garrisons', whale: '5-star if Theia is your main defender' },
+    notes: 'For garrison leaders. Luna and Yang stay the attack Archers.', unconfirmed: 'Sources disagree on which events give Theia shards.', replaces: 'Wee & Woo, as garrison Archer', keep: 'Too new to say. The oldest kingdoms only got Gen 9 in December 2026.', sources: ['kd9', 'km9', 'kc9', 'kt-theia'] }
 ];
+// One release calendar for the whole guide. When a generation really opens in 1625, set open: true - nothing else needs to change.
+// A date passing never unlocks Heroes by itself. Dates for Gen 6-9 supplied by Rob, Dec 27, 2026.
+const HERO_GENERATIONS = [
+  { gen: 1, open: true }, { gen: 2, open: true }, { gen: 3, open: true }, { gen: 4, open: true }, { gen: 5, open: true, release: '2026-11-09' },
+  { gen: 6, open: false, release: '2027-02-01' }, { gen: 7, open: false, release: '2027-04-26' }, { gen: 8, open: false, release: '2027-07-19' }, { gen: 9, open: false, release: '2027-10-11' }
+];
+const HERO_SOURCES = {
+  kd6: ['KingshotData Gen 6', 'https://kingshotdata.com/heroes/generation-6-heroes/'], kd7: ['KingshotData Gen 7', 'https://kingshotdata.com/heroes/generation-7-heroes/'],
+  kd8: ['KingshotData Gen 8', 'https://kingshotdata.com/heroes/generation-8-heroes/'], kd9: ['KingshotData Gen 9', 'https://kingshotdata.com/heroes/generation-9-heroes/'],
+  km6: ['Kingshot Mastery Gen 6', 'https://kingshotmastery.com/guides/kingshot-gen-6-heroes-guide'], km7: ['Kingshot Mastery Gen 7', 'https://kingshotmastery.com/guides/kingshot-gen-7-heroes-guide'],
+  km8: ['Kingshot Mastery Gen 8', 'https://kingshotmastery.com/guides/kingshot-gen-8-heroes-guide'], km9: ['Kingshot Mastery Gen 9', 'https://kingshotmastery.com/guides/kingshot-gen-9-heroes-guide'],
+  hg6: ['Heaven Guardian Gen 6', 'https://heaven-guardian.com/kingshot-generation-6-heroes-guide-best-picks-skills-and-upgrade-priorities/'], hg8: ['Heaven Guardian Gen 8', 'https://heaven-guardian.com/kingshot-generation-8-heroes-guide/'],
+  kc9: ['Kingshot Cloud Gen 9', 'https://kingshot.cloud/guides/kingshot-gen-9-heroes'], 'kc-liz': ['Kingshot Cloud: Liz', 'https://kingshot.cloud/heroes/liz'],
+  'kt-ava': ['KingShot Toolkit: Ava', 'https://ks-toolkit.com/data/heroes/ava'], 'kt-bayar': ['KingShot Toolkit: Bayar', 'https://ks-toolkit.com/data/heroes/bayar'], 'kt-theia': ['KingShot Toolkit: Theia', 'https://ks-toolkit.com/data/heroes/theia']
+};
+// Who takes over which job, by Hero id. Strategy, not mechanics.
+const HERO_ROADMAP = [
+  { job: 'Leading attacks: Infantry', now: ['amadeus'], next: [], note: 'No change through Gen 9. No Amadeus? Use your best built Infantry Hero.' },
+  { job: 'Leading attacks: Cavalry', now: ['petra', 'margot', 'thrud'], next: ['ava', 'bayar'], note: 'Bayar is for PvP. Ava stays better for Bear Hunt.' },
+  { job: 'Leading attacks: Archer', now: ['rosa'], next: ['yang', 'luna'], note: 'Move from Yang to Luna only once Luna is equally built.' },
+  { job: 'Leading garrisons: Infantry', now: ['alcar', 'longfei'], next: ['triton', 'charles', 'lotte'], note: 'This job changes often, so skip a generation if you can.' },
+  { job: 'Leading garrisons: Cavalry', now: ['hilde'], next: ['sophia', 'liz'], note: '' },
+  { job: 'Leading garrisons: Archer', now: ['jaeger', 'vivian'], next: ['wee-woo', 'theia'], note: '' }
+];
+function heroGen(g) { return HERO_GENERATIONS.filter(function (x) { return x.gen === g; })[0]; }
+function genDate(g) { var d = heroGen(g).release.split('-').map(Number); return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d[1] - 1] + ' ' + d[2] + ', ' + d[0]; }
+function heroOpen(h) { return h.availableNow !== false; }
+function currentGen() { return HERO_GENERATIONS.reduce(function (m, x) { return x.open ? Math.max(m, x.gen) : m; }, 0); }
+// Hero Roulette: this generation's wheel Hero or either of the two before (Kingshot Mastery)
+function wheelHeroes(gen) {
+  var wheel = { 1: 'saul', 2: 'zoe', 3: 'petra', 4: 'rosa', 5: 'longfei', 6: 'sophia', 7: 'wee-woo', 8: 'diego', 9: 'bayar' };
+  return [gen, gen - 1, gen - 2].filter(function (g) { return wheel[g]; }).map(function (g) { return HERO_DATA.filter(function (h) { return h.id === wheel[g]; })[0].name; });
+}
+// Fill in what every Gen 6+ record shares, and set availability from the calendar
+HERO_DATA.forEach(function (h) {
+  h.availableNow = heroGen(h.generation).open;
+  if (h.generation < 6) return;
+  h.rarity = 'Legendary'; h.generalShards = true; h.comingSoon = !h.availableNow; h.releaseTiming = genDate(h.generation);
+  h.emoji = { Infantry: '🛡️', Cavalry: '🐎', Archer: '🏹' }[h.troopType]; h.image = null;
+  h.pvpRating = h.pveRating = h.bearRating = h.f2pRating = '-'; h.starTarget = { f2p: null, midSpender: null, whale: null };
+  h.widget = h.exclusiveWeapon.name + '. Always on: the weapon\'s own stats, which grow with its level. Conditional (' + h.exclusiveWeapon.skill + '): ' + h.exclusiveWeapon.effect + ', only when ' + (h.exclusiveWeapon.type === 'rally' ? 'this Hero starts the rally' : 'defending') + '. In Hero battles only, ' + h.exclusiveWeapon.conquest + '.';
+  h.tags = [h.troopType, h.primaryRole, 'Gen ' + h.generation]; h.evidence = 'Community sources, checked Dec 27, 2026. Not confirmed in Kingdom 1625';
+});
 
 // Hero facts for the AI, built from HERO_DATA so the two can never disagree
 function heroKnowledge() {
-  const names = function (f) { return HERO_DATA.filter(f).map(function (h) { return h.name; }).join(', '); };
+  const now = HERO_DATA.filter(heroOpen), later = HERO_DATA.filter(function (h) { return !heroOpen(h); });
+  const names = function (f) { return now.filter(f).map(function (h) { return h.name; }).join(', '); };
   const stars = function (n) { return n === null ? 'not confirmed' : n === 0 ? 'no shards' : n + '-star'; };
   return '\n\nHERO RULES (generated from the Hero Database):\n' +
     'No exclusive weapon, never recommend Widgets: ' + names(function (h) { return !h.exclusiveWeapon; }) + '.\n' +
     'General Mythic shards cannot be used on: ' + names(function (h) { return !h.generalShards; }) + '. General shards also cannot unlock a Hero the player does not own.\n' +
-    'Hero Roulette Heroes: ' + names(function (h) { return /roulette/i.test(h.acquisitionMethod); }) + '. No other Hero is on Roulette.\n' +
+    'Kingdom 1625 is on Gen ' + currentGen() + '. Hero Roulette offers this generation\'s wheel Hero or either of the two before: ' + wheelHeroes(currentGen()).join(', ') + ' (tell players to check the wheel).\n' +
     'Bear Hunt joiners (kingdom rule): ' + names(function (h) { return h.bearJoiner === 'main'; }) + '; situational only: ' + names(function (h) { return h.bearJoiner === 'situational'; }) + '.\n' +
     'PvP attack joiners: ' + names(function (h) { return h.joiner === 'offense'; }) + '. Defensive joiners (garrison, not Bear): ' + names(function (h) { return h.joiner === 'defense'; }) + '.\n' +
     '4-star is the usual point where regular skills can reach Lv. 5 (community guides); a pure joiner does not need a 5th star.\n' +
     'An exclusive weapon has always-on stats plus one conditional skill that counts only when that Hero starts the rally, or only when defending.\n' +
-    '\nHERO DATABASE (single source of truth; community profile data - tell players to confirm in-game; ratings are editorial, not measured):\n' + HERO_DATA.map(function (h) {
+    '\nHERO DATABASE (single source of truth; community profile data - tell players to confirm in-game; ratings are editorial, not measured). AVAILABLE NOW IN KINGDOM 1625:\n' + now.map(function (h) {
     return h.name + ' | Gen ' + h.generation + ' ' + h.rarity + ' ' + h.troopType + ' | role: ' + h.primaryRole + '/' + h.secondaryRole +
       ' | shards: ' + h.acquisitionMethod + ' | Expedition: ' + h.expeditionSkills +
       ' | weapon: ' + (h.exclusiveWeapon ? (h.exclusiveWeapon.name || 'unnamed') + ', ' + h.exclusiveWeapon.type + ' skill: ' + h.exclusiveWeapon.effect : 'none') +
       ' | star target F2P/mid/big: ' + stars(h.starTarget.f2p) + '/' + stars(h.starTarget.midSpender) + '/' + stars(h.starTarget.whale) +
       ' | ratings PvP ' + h.pvpRating + ', PvE ' + h.pveRating + (h.bearLeadRating ? ', Bear lead ' + h.bearLeadRating : '') + (h.bearJoinRating ? ', Bear join ' + h.bearJoinRating : '') +
       (!h.bearLeadRating && !h.bearJoinRating ? ', Bear ' + h.bearRating : '') + ', F2P ' + h.f2pRating + ' | ' + h.notes;
-  }).join('\n');
+  }).join('\n') + (later.length ? '\n\nCOMING LATER - NOT IN KINGDOM 1625 YET. Release dates: ' + HERO_GENERATIONS.filter(function (g) { return !g.open; }).map(function (g) { return 'Gen ' + g.gen + ' ' + genDate(g.gen); }).join(', ') +
+    '. Never tell a player to use, buy or build these today, and never list them with current Heroes. Use them only for planning, always with the date. They have no letter ratings and no approved star targets - say so. None is approved as a Bear Hunt joiner: ' + later.filter(function (h) { return h.bearCandidate; }).map(function (h) { return h.name; }).join(', ') + ' will be reviewed when they arrive; ' + later.filter(function (h) { return h.joiner === 'defense'; }).map(function (h) { return h.name; }).join(', ') + ' have defensive first skills and should never be first when joining Bear Hunt.\n' + later.map(function (h) {
+    return h.name + ' | Gen ' + h.generation + ' ' + h.troopType + ' | ' + h.primaryRole + ' | shards: ' + h.acquisitionMethod + ' | Expedition: ' + h.expeditionSkills + ' | weapon: ' + h.exclusiveWeapon.name + ', ' + h.exclusiveWeapon.type + ' skill: ' + h.exclusiveWeapon.effect + ' | replaces: ' + h.replaces + ' | keep: ' + h.keep + ' | ' + h.notes + (h.unconfirmed ? ' UNCONFIRMED: ' + h.unconfirmed : '');
+  }).join('\n') + '\nWHO REPLACES WHOM (advice, not mechanics; same troop type and job only, and only once built): ' + HERO_ROADMAP.map(function (r) { const n = function (x) { return HERO_DATA.filter(function (h) { return h.id === x; })[0].name; }; return r.job + ' = ' + r.now.map(n).join(' or ') + (r.next.length ? ', then ' + r.next.map(n).join(', then ') : '') + '. ' + r.note; }).join(' ') +
+    ' SHARDS from unlocked: 465 to 4-star, 1,065 to 5-star, plus 10 of the Hero\'s own to unlock. WIDGETS: 275 for level 10. Page: #hero-roadmap.' : '');
 }
 
 // ── TRAINING PLANNER ──
@@ -18981,6 +19187,13 @@ function roleHeroes(kind) {
     return !!h.exclusiveWeapon && h.exclusiveWeapon.type === kind;
   }).map(function (h) { return h.name; }).join(', ');
 }
+// Heroes on the way for roles that lead. Joiners get told they need nothing new.
+function roleFuture(r) {
+  var kinds = r.heroes.map(function (x) { return x[1]; }), lead = kinds.filter(function (k) { return k === 'rally' || k === 'defender'; });
+  var next = HERO_DATA.filter(function (h) { return !heroOpen(h) && lead.indexOf(h.exclusiveWeapon && h.exclusiveWeapon.type) !== -1; });
+  if (kinds[0] === 'gather' || !HERO_DATA.some(function (h) { return !heroOpen(h); })) return '';
+  return (next.length ? next.map(function (h) { return h.name + ' (Gen ' + h.generation + ')'; }).join(', ') + '. Pick by troop type, and don\'t spend yet.' : 'Nothing you need. Your joiner Hero still does the job.') + ' See the <a href="#hero-roadmap">Hero Roadmap</a>.';
+}
 function roleSave(r) {
   if (!r.save.length) return r.saveNote;
   return r.save.map(function (k) {
@@ -18995,8 +19208,8 @@ function roleGear(r) {
 }
 function roleRows(r) {
   return [['Research', r.research], ['Buildings', r.build],
-    ['Heroes', r.heroes.map(function (h) { return '<strong>' + h[0] + ':</strong> ' + roleHeroes(h[1]) + '.'; }).join('<br>') + '<br>' + r.heroNote],
-    ['Gear and Charms', roleGear(r)], ['Save for KvK prep', roleSave(r)], ['Don\'t waste resources on', r.skip], ['Castle Battle', r.castle], ['Bear Hunt', r.bear]];
+    ['Heroes', r.heroes.map(function (h) { return '<strong>' + h[0] + ':</strong> ' + roleHeroes(h[1]) + '.'; }).join('<br>') + '<br>' + r.heroNote]].concat(roleFuture(r) ? [['Heroes on the way', roleFuture(r)]] : [], [
+    ['Gear and Charms', roleGear(r)], ['Save for KvK prep', roleSave(r)], ['Don\'t waste resources on', r.skip], ['Castle Battle', r.castle], ['Bear Hunt', r.bear]]);
 }
 function roleKnowledge() {
   var strip = function (t) { return t.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''); };
@@ -19114,15 +19327,35 @@ function recoveryPlan(i) {
   // Hero lists come from HERO_DATA only
   var box = $('cbHeroes');
   if (box) {
-    var names = function (t) { return HERO_DATA.filter(t).map(function (h) { return h.name; }).join(', '); };
+    var names = function (t) { return HERO_DATA.filter(heroOpen).filter(t).map(function (h) { return h.name; }).join(', '); };
     var weapon = function (type) { return function (h) { return h.exclusiveWeapon && h.exclusiveWeapon.type === type && h.availableNow !== false; }; };
     box.innerHTML = '<div class="tg-table-wrap"><table class="tg-table"><thead><tr><th>If you are...</th><th>Heroes to look at</th></tr></thead><tbody>' +
       '<tr><td>Joining an attack rally (first slot)</td><td>' + names(function (h) { return h.joiner === 'offense'; }) + '</td></tr>' +
       '<tr><td>Joining a garrison (first slot)</td><td>' + names(function (h) { return h.joiner === 'defense'; }) + '</td></tr>' +
       '<tr><td>Leading an attack rally</td><td>' + names(weapon('rally')) + '</td></tr>' +
       '<tr><td>Leading a garrison</td><td>' + names(weapon('defender')) + '</td></tr></tbody></table></div>' +
-      '<p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Leader rows list Heroes whose exclusive weapon helps that role. Use one Infantry, one Cavalry, and one Archer Hero, and pick by who you have built. Details are on the <a href="#heroes" style="color:var(--gold);">Heroes</a> tab.</p>';
+      '<p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Leader rows list Heroes whose exclusive weapon helps that role. Use one Infantry, one Cavalry, and one Archer Hero, and pick by who you have built. Nobody listed for a troop type? Your best built Hero is fine. Details are on the <a href="#heroes" style="color:var(--gold);">Heroes</a> tab.</p>';
   }
+})();
+
+// ── HERO ROADMAP ──
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('hrCalendar')) return;
+  var table = function (head, rows) { return '<div class="tg-table-wrap"><table class="tg-table"><thead><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; };
+  var name = function (id) { return HERO_DATA.filter(function (h) { return h.id === id; })[0]; };
+  var f = function (n) { return n.toLocaleString('en-US'); };
+  var by = function (g, r) { return HERO_DATA.filter(function (h) { return h.generation === g && h.route === r; }).map(function (h) { return h.name + ' <small>(' + h.troopType + ')</small>'; }).join(', '); };
+  $('hrCalendar').innerHTML = table(['Arrives', 'Roulette', 'Hall of Heroes', 'Events'], HERO_GENERATIONS.filter(function (g) { return g.gen > 5; }).map(function (g) {
+    var due = !g.open && Date.now() >= Date.parse(g.release + 'T00:00:00Z');
+    return ['<strong>Gen ' + g.gen + '</strong><br>' + (g.open ? 'Here now' : genDate(g.gen) + (due ? '<br><strong>Due - check in-game</strong>' : '')), by(g.gen, 'roulette'), by(g.gen, 'hall'), by(g.gen, 'event')];
+  })) + '<p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Hero Roulette lets you pick this generation\'s wheel Hero or either of the two before. Right now that\'s ' + wheelHeroes(currentGen()).join(', ') + '. Check the wheel before you spin.</p>';
+  $('hrJobs').innerHTML = table(['Job', 'Now, then next'], HERO_ROADMAP.map(function (r) {
+    return ['<strong>' + r.job + '</strong>', [r.now.map(function (x) { return name(x).name; }).join(' or ')].concat(r.next.map(function (x) { return name(x).name + ' <small>(Gen ' + name(x).generation + ')</small>'; })).join(' &rarr; ') + (r.note ? '<br><span style="color:var(--text-dim);font-size:0.85em;">' + r.note + '</span>' : '')];
+  }));
+  var p = KVK_PREP.points.filter(function (x) { return x.key === 'mythicShard'; })[0];
+  $('hrDays').textContent = 'Days ' + p.days.join(' and ');
+  $('hrCosts').innerHTML = table(['From unlocked to', 'Shards', 'KvK points'], [[3, 165], [4, 465], [5, 1065]].map(function (x) { return ['<strong>' + x[0] + '-star</strong>' + (x[0] === 4 ? '<br><small>Skills can reach Lv. 5</small>' : ''), f(x[1]), f(x[1] * p.pts)]; }));
 })();
 
 // ── HERO DB RENDER ENGINE ──
@@ -19132,26 +19365,33 @@ let hdbSortDir = 'asc';
 let hdbOpenId = null;
 
 function hdbRatingClass(r) {
-  if (!r || r === '-') return 'hdb-r-d';
+  if (!r || r === '-') return 'hdb-r-na';
   return { S: 'hdb-r-s', A: 'hdb-r-a', B: 'hdb-r-b', C: 'hdb-r-c', D: 'hdb-r-d' }[r] || 'hdb-r-d';
 }
 function hdbRatingBadge(r) {
-  if (!r || r === '-') return '<span class="hdb-rating hdb-r-d" title="Under review">-</span>';
+  if (!r || r === '-') return '<span class="hdb-rating hdb-r-na" title="Under review">-</span>';
   return `<span class="hdb-rating ${hdbRatingClass(r)}">${r}</span>`;
 }
 function hdbGenClass(g, available) {
   if (!available) return 'hdb-gen-future';
-  return { 1: 'hdb-gen-1', 2: 'hdb-gen-2', 3: 'hdb-gen-3', 4: 'hdb-gen-4', 5: 'hdb-gen-5' }[g] || 'hdb-gen-future';
+  return { 1: 'hdb-gen-1', 2: 'hdb-gen-2', 3: 'hdb-gen-3', 4: 'hdb-gen-4', 5: 'hdb-gen-5', 6: 'hdb-gen-2', 7: 'hdb-gen-3', 8: 'hdb-gen-4', 9: 'hdb-gen-5' }[g] || 'hdb-gen-5';
 }
 function hdbTroopClass(t) {
   return { Infantry: 'hdb-inf', Cavalry: 'hdb-cav', Archer: 'hdb-mark', Utility: 'hdb-util' }[t] || 'hdb-util';
 }
-function hdbAcqClass(a) {
+function hdbAcqClass(a, route) {
+  if (route) return { roulette: 'hdb-acq-roulette', hall: 'hdb-acq-hall', event: 'hdb-acq-event' }[route];
   if (!a) return 'hdb-acq-hall';
   if (a.toLowerCase().includes('roulette')) return 'hdb-acq-roulette';
   if (a.toLowerCase().includes('hall')) return 'hdb-acq-hall';
   if (a.toLowerCase().includes('event')) return 'hdb-acq-event';
   return 'hdb-acq-free';
+}
+
+function hdbJoinText(h) {
+  if (h.joinNote) return h.joinNote;
+  if (h.bearCandidate) return 'Good for joining PvP attack rallies. For Bear Hunt, not on the 1625 list yet - your R4/R5 will review it once this Hero arrives.';
+  return h.joiner === 'defense' ? 'Good for joining a garrison. <strong>Don\'t use in the first slot for Bear Hunt</strong> - it adds no damage and can push out a better skill.' : '-';
 }
 
 function hdbRenderDetail(h) {
@@ -19223,8 +19463,14 @@ function hdbRenderDetail(h) {
           <div class="hdb-detail-content">${h.acquisitionMethod || '-'} &bull; ${h.releaseTiming || '-'}</div>
         </div>
       </div>
+      ${h.replaces ? `<div class="hdb-detail-grid">
+        <div class="hdb-detail-block"><div class="hdb-detail-label">Replaces</div><div class="hdb-detail-content">${h.replaces}.</div></div>
+        <div class="hdb-detail-block"><div class="hdb-detail-label">How Long It Lasts</div><div class="hdb-detail-content">${h.keep}</div></div>
+        <div class="hdb-detail-block"><div class="hdb-detail-label">Joining Rallies</div><div class="hdb-detail-content">${hdbJoinText(h)}</div></div>
+        <div class="hdb-detail-block"><div class="hdb-detail-label">Sources</div><div class="hdb-detail-content">${h.sources.map(k => `<a href="${HERO_SOURCES[k][1]}" target="_blank" rel="noopener" style="color:var(--gold);">${HERO_SOURCES[k][0]}</a>`).join(', ')}. ${h.evidence}.${h.unconfirmed ? ' <strong>Still unclear:</strong> ' + h.unconfirmed : ''}</div></div>
+      </div>` : ''}
       <div>
-        <div class="hdb-detail-label" style="margin-bottom:6px;">Recommended Investment</div>
+        <div class="hdb-detail-label" style="margin-bottom:6px;">${h.availableNow === false ? 'Suggested Investment Once It Arrives (our advice)' : 'Recommended Investment'}</div>
         <div class="hdb-invest-row">
           ${inv.f2p ? `<div class="hdb-invest-item"><div class="hdb-invest-tier">F2P</div><div class="hdb-invest-val">${inv.f2p}</div></div>` : ''}
           ${inv.midSpender ? `<div class="hdb-invest-item"><div class="hdb-invest-tier">Mid-Spender</div><div class="hdb-invest-val">${inv.midSpender}</div></div>` : ''}
@@ -19257,14 +19503,14 @@ function hdbRenderTable(heroes) {
           <span class="hdb-expand-icon">▶</span>
         </div>
       </td>
-      <td><span class="hdb-gen-badge ${hdbGenClass(h.generation, !faded)}">Gen ${h.generation}</span></td>
+      <td><span class="hdb-gen-badge ${hdbGenClass(h.generation, h.availableNow !== false)}">Gen ${h.generation}</span>${h.availableNow === false ? `<br><small style="color:var(--orange);white-space:nowrap;">${h.releaseTiming}</small>` : ''}</td>
       <td><span class="hdb-troop-badge ${hdbTroopClass(h.troopType)}">${h.troopType}</span></td>
       <td style="font-size:0.8rem;color:var(--text);">${h.primaryRole}${h.secondaryRole ? '<br><span style="font-size:0.7rem;color:var(--text-muted);">'+h.secondaryRole+'</span>' : ''}</td>
       <td>${hdbRatingBadge(h.pvpRating)}</td>
       <td>${hdbRatingBadge(h.pveRating)}</td>
       <td>${hdbRatingBadge(h.bearRating)}</td>
       <td>${hdbRatingBadge(h.f2pRating)}</td>
-      <td><span class="hdb-acq-badge ${hdbAcqClass(h.acquisitionMethod)}">${h.acquisitionMethod || '-'}</span></td>
+      <td><span class="hdb-acq-badge ${hdbAcqClass(h.acquisitionMethod, h.route)}">${h.acquisitionMethod || '-'}</span></td>
       <td>${h.availableNow !== false
         ? '<span class="hdb-avail-yes">✓ Available</span>'
         : h.comingSoon
@@ -19304,17 +19550,13 @@ function hdbFilterHeroes() {
     // Search
     if (search) {
       const haystack = [h.name, h.troopType, h.primaryRole, h.secondaryRole, h.acquisitionMethod,
-        ...(h.tags || []), h.shortDescription, h.expeditionSkills].join(' ').toLowerCase();
+        ...(h.tags || []), ...(h.aliases || []), h.exclusiveWeapon ? h.exclusiveWeapon.name : '', h.shortDescription, h.expeditionSkills].join(' ').toLowerCase();
       if (!haystack.includes(search)) return false;
     }
     // Filter
     if (f === 'all') return true;
     if (f === 'future') return h.availableNow === false;
-    if (f === 'gen1') return h.generation === 1 && h.availableNow !== false;
-    if (f === 'gen2') return h.generation === 2 && h.availableNow !== false;
-    if (f === 'gen3') return h.generation === 3 && h.availableNow !== false;
-    if (f === 'gen4') return h.generation === 4 && h.availableNow !== false;
-    if (f === 'gen5') return h.generation === 5;
+    if (/^gen\d+$/.test(f)) return h.generation === Number(f.slice(3));
     if (f === 'Infantry' || f === 'Cavalry' || f === 'Archer') return h.troopType === f;
     if (f === 'rally') return (h.primaryRole === 'Rally' || h.secondaryRole === 'Rally') && h.availableNow !== false;
     if (f === 'joiner') return !!h.joiner && h.availableNow !== false;
@@ -20170,7 +20412,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var loaded = false;
   function load() {
     if (loaded) return; loaded = true;
-    var v = '20261227b';
+    var v = '20261227c';
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'advisor/advisor.css?v=' + v; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = 'advisor/advisor.js?v=' + v; js.defer = true;
     js.onerror = function() { var a = document.getElementById('gaApp'); if (a) a.innerHTML = '<p class="ga-intro-loading">The advisor could not load. Check your connection and reload.</p>'; loaded = false; };
