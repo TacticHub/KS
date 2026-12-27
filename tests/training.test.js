@@ -1,0 +1,21 @@
+/* Training Planner, battle reports, Bear joiner list. Run: node tests/training.test.js */
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const s = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const k = s.indexOf('var KVK_PREP = {'), a = s.indexOf('const TROOP_SECS = {');
+const { plan, K, S, P } = new Function(s.slice(k, s.indexOf('\n};', k) + 3) + s.slice(a, s.indexOf('\n}\n', s.indexOf('function trainPlan(')) + 2) + ';return { plan: trainPlan, K: KVK_PREP, S: TROOP_SECS, P: TROOP_POWER };')();
+const H = new Function(s.slice(s.indexOf('const HERO_DATA = ['), s.indexOf('// Hero facts for the AI')) + ';return HERO_DATA;')();
+let n = 0; const t = (d, f) => { f(); n++; console.log('ok - ' + d); };
+const go = (from, to, x) => plan(Object.assign({ count: 10000, from, to, tg: 0, speed: 0 }, x));
+t('10,000 T9 to T10: points, time and rate match the guides', () => { const p = go(9, 10); assert.deepStrictEqual([p.train.points, p.promote.points, p.train.secs, p.promote.secs], [600000, 150000, 1520000, 210000]); assert.strictEqual(p.train.perMin.toFixed(1), '23.7'); assert.strictEqual(p.promote.perMin.toFixed(1), '42.9'); });
+t('other published rates', () => [[8, 10, '38.5'], [7, 10, '30.4'], [9, 11, '36.7'], [8, 11, '35.8'], [10, 11, '32.1']].forEach(x => assert.strictEqual(go(x[0], x[1]).promote.perMin.toFixed(1), x[2])));
+t('train T11 = 25.0', () => assert.strictEqual(go(10, 11).train.perMin.toFixed(1), '25.0'));
+t('100 T9 to T10 = 1,500 points, as the page test says', () => assert.strictEqual(go(9, 10, { count: 100 }).promote.points, 1500));
+t('net power uses the building Truegold level', () => { assert.strictEqual(go(9, 10).promote.power, 160000); assert.strictEqual(go(9, 10, { tg: 8 }).promote.power, 230000); assert.strictEqual(go(9, 11, { tg: 5 }).train.power, 1140000); });
+t('speed bonus divides time and leaves points alone', () => { const p = go(9, 10, { speed: 100 }); assert.strictEqual(p.promote.secs, 105000); assert.strictEqual(p.promote.points, 150000); });
+t('bad input gives no estimate', () => { assert.strictEqual(go(10, 10), null); assert.strictEqual(go(10, 9), null); [{ count: null }, { count: 0 }, { count: 1.5 }, { tg: 9 }, { speed: -5 }].forEach(x => assert.strictEqual(go(9, 10, x), null)); });
+t('tables are complete and always rise by tier', () => { for (let i = 1; i <= 11; i++) { assert(S[i] && K.troopPoints[i]); assert.strictEqual(P[i].length, 9); if (i > 1) { assert(S[i] > S[i - 1] && K.troopPoints[i] > K.troopPoints[i - 1]); P[i].forEach((v, g) => assert(v > P[i - 1][g])); } } });
+t('AI uses the same troop points', () => { const ai = s.slice(s.indexOf('TRAIN OR PROMOTE (#'), s.indexOf('WAR ACADEMY (LIVE')); Object.keys(K.troopPoints).forEach(x => assert(ai.includes('T' + x + ' ' + K.troopPoints[x]), x)); assert(ai.includes('NOT confirmed in Kingdom 1625')); });
+t('Bear Hunt joiners in the data match the Bear Hunt tab', () => { const m = /<li>Place <strong>([^<]+)<\/strong> in the first \(left\) slot/.exec(s); const page = m[1].replace(' or ', ' ').split(',').map(x => x.trim()).sort(); assert.deepStrictEqual(H.filter(h => h.bearJoiner === 'main').map(h => h.name).sort(), page); assert.deepStrictEqual(H.filter(h => h.bearJoiner === 'situational').map(h => h.name), ['Vivian']); });
+t('official castle casualty rule is on the page and in the AI', () => { assert(s.includes("casualties go to your Infirmary until it's full, and after that they die")); assert(s.includes("all casualties go to the Infirmary until it is full, then further casualties die")); });
+t('links in the new sections have targets', () => { ['battle-reports', 'train-or-promote', 'training-planner'].forEach(x => assert(s.includes('id="' + x + '"'))); });
+console.log(n + ' passed');

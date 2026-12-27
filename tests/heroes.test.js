@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..'), s = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const A = require(path.join(root, 'advisor/advisor.js'));
 const block = (a, b) => s.slice(s.indexOf(a), s.indexOf(b));
-const { H, know } = new Function(block('const HERO_DATA = [', '// ── ROLES ──') + ';return { H: HERO_DATA, know: heroKnowledge() };')();
+const { H, know } = new Function(block('const HERO_DATA = [', '// ── TRAINING PLANNER ──') + ';return { H: HERO_DATA, know: heroKnowledge() };')();
 const KVK = new Function(s.slice(s.indexOf('var KVK_PREP = {'), s.indexOf('\n};', s.indexOf('var KVK_PREP = {')) + 3) + ';return KVK_PREP;')();
 const by = Object.fromEntries(H.map(h => [h.id, h]));
 let n = 0; const t = (d, f) => { f(); n++; console.log('ok - ' + d); };
@@ -45,7 +45,7 @@ t('joiners', () => {
   assert.deepStrictEqual(j('offense'), ['amadeus', 'amane', 'chenko', 'margot', 'vivian', 'yeonwoo']);
   assert.deepStrictEqual(j('defense'), ['fahd', 'gordon', 'hilde', 'howard', 'quinn', 'saul']);
 });
-t('AI rules come from the data', () => { assert(/cannot be used on: Helga, Amadeus|cannot be used on: Amadeus, Helga/.test(know)); assert(/Offensive joiners:[^\n]*Vivian/.test(know)); H.forEach(h => assert(know.includes('\n' + h.name + ' | Gen ' + h.generation))); });
+t('AI rules come from the data', () => { assert(/cannot be used on: Helga, Amadeus|cannot be used on: Amadeus, Helga/.test(know)); assert(/PvP attack joiners:[^\n]*Vivian/.test(know)); H.forEach(h => assert(know.includes('\n' + h.name + ' | Gen ' + h.generation))); });
 
 const COLOR = { Legendary: 'orange', Epic: 'purple', Rare: 'blue' };
 const scan = (list, held) => {
