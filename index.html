@@ -3130,7 +3130,7 @@
     font-family: 'Merriweather', Georgia, serif; font-size: 0.82rem; line-height: 1.6;
   }
   section.tab-panel .home-card-links { font-family: 'Lato', sans-serif; }
-  #castle-battle .tg-table, #combat .tg-table, #backpack .tg-table, #governor-duel .tg-table, #kvk .tg-table, #strongest-governor .tg-table, #alliance-brawl .tg-table, #transfer .tg-table, #events .tg-table, #pets .tg-table, #harvest-celebration .tg-table, #champagne-fair .tg-table, #winter-treasure-hunt .tg-table { min-width: 0; }
+  #gear-charms .tg-table, #castle-battle .tg-table, #combat .tg-table, #backpack .tg-table, #governor-duel .tg-table, #kvk .tg-table, #strongest-governor .tg-table, #alliance-brawl .tg-table, #transfer .tg-table, #events .tg-table, #pets .tg-table, #harvest-celebration .tg-table, #champagne-fair .tg-table, #winter-treasure-hunt .tg-table { min-width: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   /* ── BACKPACK RESOURCE MANAGEMENT ── */
@@ -3272,7 +3272,7 @@
     .fish-msg { grid-template-columns: 1fr; }
     .fish-msg .mt-btn { justify-self: start; }
   }
-  @media (max-width: 520px) { #castle-battle .tg-table th, #castle-battle .tg-table td, #combat .tg-table th, #combat .tg-table td { padding: 8px 7px; } }
+  @media (max-width: 520px) { #gear-charms .tg-table th, #gear-charms .tg-table td, #castle-battle .tg-table th, #castle-battle .tg-table td, #combat .tg-table th, #combat .tg-table td { padding: 8px 7px; } }
 </style>
 <noscript><style>.tab-panel{display:block !important;} .tab-bar{display:none;}</style></noscript>
 </head>
@@ -3326,6 +3326,7 @@
 
     <div class="sidebar-divider">Combat</div>
     <a href="#combat"><span class="nav-icon">&#x1F4CA;</span>Combat Mechanics</a>
+    <a href="#gear-charms" style="display:flex;align-items:center;"><span class="nav-icon">&#x1F48E;</span>Gear &amp; Charms</a>
     <a href="#heroes"><span class="nav-icon">&#x2694;&#xFE0F;</span>Heroes</a>
     <a href="#troops"><span class="nav-icon">&#x1FA96;</span>Troops</a>
 
@@ -3759,6 +3760,162 @@
 
 <div class="divider">&#x2756; &#x2756; &#x2756;</div>
 
+<!-- GEAR & CHARMS -->
+<section id="gear-charms" class="tab-panel">
+  <div class="section-header">
+    <span class="section-icon">&#x1F48E;</span>
+    <h2>Gear &amp; Charms</h2>
+  </div>
+  <aside class="omen-tip-card omen-tip-card--omen" aria-label="Omen's armory" role="button" tabindex="0" data-pose="assets/characters/omen/omen-studying-strategy.webp" data-react="assets/characters/omen/omen-thumbs-up.webp" title="Tap Omen">
+    <div><strong>Omen's armory</strong><p>Three systems, three sets of materials. Upgrade for the job you do in battle, and do it on the KvK prep day where it scores.</p></div>
+    <img src="assets/characters/omen/omen-studying-strategy.webp" alt="Omen, Kingdom 1625 guide mascot" width="108" height="108" loading="lazy" decoding="async" onerror="this.hidden=true">
+  </aside>
+  <div class="card card-gold">
+    <p><strong>The short version:</strong> keep your six Governor Gear pieces close together for the set bonus, put your long-term focus into Charms, and build Hero Gear only for the Heroes you lead with. These use different materials, so you can work on all three at once. <strong>Bank the materials and upgrade on KvK prep days.</strong></p>
+  </div>
+
+  <h3 id="gear-systems">Three Systems, Not One</h3>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>System</th><th>What it boosts</th><th>Materials</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Governor Gear</strong><br>TC 22</td><td>Attack and Defense for a troop type, in every march you lead</td><td>Satin, Gilded Threads, Artisan's Vision</td></tr>
+        <tr><td><strong>Governor Charms</strong><br>TC 25</td><td>Health and Lethality for a troop type, in every march you lead</td><td>Charm Guides, Charm Designs</td></tr>
+        <tr><td><strong>Hero Gear</strong><br>TC 15</td><td>Mostly Health or Lethality, only for the Hero wearing it</td><td>Gear XP, Forgehammers, Mithril</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-warn">
+    <span class="callout-label">&#x1F91D; Mostly Join Rallies? Read This First</span>
+    <strong>None of your gear or Charms count in a rally someone else leads.</strong> You bring troops and one first-slot Hero skill. So put these first: higher troop tiers, march capacity, and a joiner Hero's first skill at Lv. 5 (see <a href="#heroes" style="color:var(--gold);">Heroes</a>). You don't need to match your rally leader's gear to be a big help to 1625. Gear still matters when you lead or defend on your own.
+  </div>
+
+  <h3 id="gear-when">When to Upgrade - KvK Prep Days</h3>
+  <div id="gcDays"></div>
+  <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Same data as the <a href="#kvk" style="color:var(--gold);">KvK</a> tab, so the two always match. Upgrading is what scores, not owning the materials. Check the live task list before you spend.</p>
+
+  <h3 id="gear-roles">What to Upgrade First, by Role</h3>
+  <p style="margin-bottom:10px;">Use this order for Governor Gear and Charms. These are starting points, not rules - your battle reports come first.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Your role</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead>
+      <tbody>
+        <tr class="tg-highlight"><td><strong>General PvP, F2P, or not sure</strong></td><td>Infantry</td><td>Archer</td><td>Cavalry</td></tr>
+        <tr><td>PvP rally leader</td><td>Infantry</td><td>Archer</td><td>Cavalry</td></tr>
+        <tr><td>Castle garrison leader</td><td>Infantry</td><td>Archer or Cavalry, whichever your formation uses more</td><td>The other one</td></tr>
+        <tr><td>Defensive support</td><td>Infantry</td><td>Archer</td><td>Cavalry</td></tr>
+        <tr><td>Bear Hunt leader</td><td>Archer</td><td>Cavalry</td><td>Infantry</td></tr>
+        <tr><td>F2P Bear Hunt specialist</td><td>Archer</td><td>Infantry</td><td>Cavalry</td></tr>
+        <tr><td>Rally joiner</td><td colspan="3">Troop tiers, march capacity, and joiner skills before any gear</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="governor-gear">Governor Gear - Stay Balanced</h3>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Troop type</th><th>Gear pieces</th><th>Charm</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Infantry</strong></td><td>Cloak and Breeches</td><td>Protection</td></tr>
+        <tr><td><strong>Cavalry</strong></td><td>Hood and Necklace</td><td>Keenness</td></tr>
+        <tr><td><strong>Archer</strong></td><td>Ring and Staff</td><td>Vision</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="priority-grid">
+    <div class="priority-item p1"><div class="priority-label">3 pieces, same tier</div><div class="priority-title">Defense bonus</div><div class="priority-desc">Applies to all your troops. Higher tiers give more.</div></div>
+    <div class="priority-item p1"><div class="priority-label">6 pieces, same tier</div><div class="priority-title">Attack bonus</div><div class="priority-desc">Applies to all your troops. Higher tiers give more.</div></div>
+  </div>
+  <ol class="tips">
+    <li><strong>Bring all six to the same tier</strong> to turn on both set bonuses.</li>
+    <li><strong>Move up in pairs,</strong> starting with your role's first troop type.</li>
+    <li><strong>Before you push one piece far ahead,</strong> check if a cheaper upgrade finishes the next set bonus.</li>
+    <li><strong>Find the real blocker.</strong> Tap the piece to see which material runs out first, and collect that one. Artisan's Vision is needed from Blue 2-star.</li>
+  </ol>
+
+  <h3 id="governor-charms">Governor Charms - Your Long-Term Focus</h3>
+  <ul class="tips">
+    <li><strong>18 slots:</strong> three on each gear piece, six per troop type</li>
+    <li><strong>No set bonus.</strong> Each Charm counts on its own, so you never need to match levels</li>
+    <li><strong>Raise all 18 through the cheap early levels first,</strong> then focus on your role's first troop type</li>
+    <li><strong>Compare before you push one high.</strong> Several cheap levels can beat one expensive one. The planner below shows the cost of both</li>
+    <li><strong>Guides and Designs run out at different speeds.</strong> Collect the one you're short on</li>
+    <li>Where they come from: Eternity's Reach, Castle Battle, Swordland and Tidal Shops, Strongest Governor, Merchant Empire, Champagne Fair, and the KvK shop</li>
+  </ul>
+
+  <h3 id="charm-planner">Charm Planner</h3>
+  <div class="sg-calc" id="charmPlanner">
+    <div class="sg-calc-sub">What you hold</div>
+    <div class="sg-calc-grid">
+      <label>Charm Guides <input type="number" min="0" inputmode="numeric" id="cpG" placeholder="Optional"></label>
+      <label>Charm Designs <input type="number" min="0" inputmode="numeric" id="cpD" placeholder="Optional"></label>
+    </div>
+    <div class="sg-calc-sub">Plan A</div>
+    <div class="sg-calc-grid">
+      <label>How many Charms <input type="number" min="1" max="18" inputmode="numeric" id="cpAn" value="1"></label>
+      <label>Level now <input type="number" min="0" max="21" inputmode="numeric" id="cpAf" value="3"></label>
+      <label>Target level <input type="number" min="1" max="22" inputmode="numeric" id="cpAt" value="5"></label>
+    </div>
+    <div class="sg-calc-out" id="cpAout" aria-live="polite"></div>
+    <div class="sg-calc-sub" style="margin-top:14px;">Plan B</div>
+    <div class="sg-calc-grid">
+      <label>How many Charms <input type="number" min="1" max="18" inputmode="numeric" id="cpBn" value="3"></label>
+      <label>Level now <input type="number" min="0" max="21" inputmode="numeric" id="cpBf" value="3"></label>
+      <label>Target level <input type="number" min="1" max="22" inputmode="numeric" id="cpBt" value="4"></label>
+    </div>
+    <div class="sg-calc-out" id="cpBout" aria-live="polite"></div>
+  </div>
+  <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Nothing here is saved or sent. "Total gain" adds up the Charms' own Health and Lethality percentages, so only compare plans for the <strong>same troop type</strong>. Costs match across Kingshot Wiki, Kingshot Mastery, and Kingshot.net. Some guides list Lv. 21 as the maximum, others Lv. 22 - your screen decides.</p>
+
+  <h3 id="hero-gear">Hero Gear - Build for Your Leaders</h3>
+  <p style="margin-bottom:10px;">Gear up your main march first: one Infantry, one Cavalry, and one Archer Hero. One piece can't be in two marches at once.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Order</th><th>Hero and pieces</th><th>Gives</th></tr></thead>
+      <tbody>
+        <tr class="tg-highlight"><td>1st</td><td><strong>Infantry</strong> Gloves and Chest</td><td>Health</td></tr>
+        <tr><td>2nd</td><td><strong>Archer</strong> Helmet and Boots</td><td>Lethality</td></tr>
+        <tr><td>3rd</td><td><strong>Cavalry</strong> Helmet and Boots</td><td>Lethality</td></tr>
+        <tr><td>After that</td><td>The other pieces, based on your battle reports</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-bottom:10px;"><strong>Bear Hunt leaders:</strong> move Archer Helmet and Boots to 1st.</p>
+  <h4 style="color:var(--gold);margin:14px 0 8px;">Five Upgrades People Mix Up</h4>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th>Upgrade</th><th>Uses</th><th>Needs first</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Enhancement</strong></td><td>Gear XP</td><td>Any Hero Gear</td></tr>
+        <tr><td><strong>Mastery Forging</strong></td><td>Forgehammers (550 to reach +10)</td><td>TC 20, and a Mythic piece at Lv. 20</td></tr>
+        <tr><td><strong>Red Ascension</strong></td><td>2 extra Mythic pieces</td><td>Mythic Lv. 100 and Mastery +10</td></tr>
+        <tr><td><strong>Imbuement</strong></td><td>Mithril and Mythic pieces</td><td>Red gear at set levels</td></tr>
+        <tr><td><strong>Exclusive weapon</strong></td><td>Widgets</td><td>A Legendary Hero. This is separate from Hero Gear</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:10px 0;"><strong>Free Forgehammers:</strong> <a href="#bear-hunt" style="color:var(--gold);">Bear Hunt</a> is one of the best sources. Don't skip it.</p>
+
+  <h3 id="gear-infusion">Gear Infusion - Not in 1625 Yet</h3>
+  <div class="callout callout-info">
+    <span class="callout-label">&#x1F512; Nothing to Save for Today</span>
+    Infusion is a new way to level Governor Gear past its normal stats. It opened in the oldest kingdoms on December 7, 2026. Guides tie it to about <strong>kingdom Day 617</strong>, the same day as Gen 9 Heroes. We got Gen 5 in November 2026, so by that schedule ours is <strong>likely late 2027</strong> - an estimate, not a date.
+    <br><br>When it comes: each level is reported to raise a piece's <strong>own</strong> stats by 1.5%. That's 1.5% of what the piece already gives, not +1.5% for your whole army. It uses normal Governor Gear materials. Seeing it in your game already? Send us a screenshot.
+  </div>
+
+  <h3 id="gear-debates">What Players Disagree On</h3>
+  <ul class="tips">
+    <li><strong>"Charms always beat Governor Gear."</strong> Too simple. Charms are the better long-term focus, but a cheap set bonus can be the better next step</li>
+    <li><strong>"F2P should go Archer first."</strong> True for Bear Hunt. For KvK and castle fights, Infantry keeps your march alive</li>
+    <li><strong>"Governor Gear is worthless later."</strong> Overstated. Newer Heroes bring more Attack and Defense, so gear adds less over time, but it still counts</li>
+  </ul>
+
+  <h3>Sources</h3>
+  <div class="wa-placeholder-note"><span>Checked December 27, 2026. All community sources - confirm in-game. <a href="https://kingshotwiki.com/governor-gear/governor-gear/" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Wiki - Governor Gear</a> (unlocks, pieces, set bonuses, costs); Kingshot Mastery - <a href="https://kingshotmastery.com/guides/kingshot-governor-gear-guide" target="_blank" rel="noopener" style="color:var(--gold);">Governor Gear</a> and <a href="https://kingshotmastery.com/guides/kingshot-governor-charms-guide" target="_blank" rel="noopener" style="color:var(--gold);">Charms</a> (order, joining rule, Infusion); <a href="https://kingshotoptimizer.com/charms/" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot Optimizer</a> (no Charm set bonus, Mastery and Ascension); <a href="https://kingshot.net/governor-charm-calculator" target="_blank" rel="noopener" style="color:var(--gold);">Kingshot.net</a> (Charm totals, Infusion); <a href="https://heaven-guardian.com/kingshot-mastery-forging-guide/" target="_blank" rel="noopener" style="color:var(--gold);">Heaven Guardian</a> (Mastery Forging). Need Governor Gear costs? Use a calculator on the <a href="#tools" style="color:var(--gold);">Tools</a> tab.</span></div>
+</section>
+
+<div class="divider">&#x2756; &#x2756; &#x2756;</div>
+
 <!-- TROOPS -->
 <section id="troops" class="tab-panel">
   <div class="section-header">
@@ -3851,7 +4008,7 @@
     <li><strong>2nd: Infantry Health</strong> - keeps the frontline alive long enough for Archers to work. Buff HP, not Defense</li>
     <li><strong>3rd: Infantry Defense / Archer Attack</strong> - secondary layer once the top two are solid</li>
     <li><strong>4th: Cavalry</strong> - usually last for this role, but move it up if your main lineup leans on Cavalry (Petra, Margot, or Thrud)</li>
-    <li><strong>Charms vs. Gear:</strong> Charms primarily boost Health and Lethality. Most Governor Gear covers Attack and Defense. Choose your upgrade path based on which stat tier you need next</li>
+    <li><strong>Charms vs. Gear:</strong> Charms primarily boost Health and Lethality. Most Governor Gear covers Attack and Defense. See <a href="#gear-charms" style="color:var(--gold);">Gear &amp; Charms</a> for what to upgrade first in your role</li>
   </ul>
 
   <h3>Buff Math - Standard vs. Special (Critical Misconception)</h3>
@@ -8944,7 +9101,8 @@
   </div>
   <div class="callout callout-info">
     <span class="callout-label">&#x1F465; Why One Alliance Should Hold</span>
-    Say VIP holds for 2 hours, and two enemy alliances hold for 90 minutes each. The enemy kingdom held it longer in total, but <strong>VIP still has the longest single hold</strong>. So VIP, KVK, and MAS should agree before the battle which alliance holds the castle, and the others fill its garrison, take turrets, and block enemy rallies.
+    Say VIP holds for 2 hours, and two enemy alliances hold for 90 minutes each. The enemy kingdom held it longer in total, but <strong>VIP still has the longest single hold</strong>. So VIP, KVK, and MAS should agree before the battle which alliance holds the castle. The others take turrets and block enemy rallies.
+    <br><br><strong>Want to help refill the castle?</strong> Players report that only members of the alliance holding it can reinforce its garrison - being in the same kingdom isn't enough. If R4/R5 want you there, move into that alliance before the battle, not during it.
     <br><br><strong>Swapping the garrison leader inside the same alliance is a normal move. Handing the castle to a different alliance is not</strong> - the new alliance builds its own hold time. Only do it when R4/R5 call it.
   </div>
 
@@ -9019,7 +9177,7 @@
     <div class="wa-role-card"><div class="wa-role-title">&#x1F6E1;&#xFE0F; Garrison Leader</div><div class="pet-desc">Holds the castle with defensive Heroes. Watches which troops run low, usually Infantry first, and calls for refills early.</div></div>
     <div class="wa-role-card"><div class="wa-role-title">&#x1F3F9; Turret Leader</div><div class="pet-desc">Takes and holds an assigned turret. This is a main objective, so it needs strong players too.</div></div>
     <div class="wa-role-card"><div class="wa-role-title">&#x1F91D; Rally Joiner</div><div class="pet-desc">Joins fast with the right Hero in the first (left) slot and the troop mix the caller asks for.</div></div>
-    <div class="wa-role-card"><div class="wa-role-title">&#x1F501; Refill Support</div><div class="pet-desc">Sends high-tier troops, mostly Infantry, into the garrison whenever it thins out. Great job for lower-power members.</div></div>
+    <div class="wa-role-card"><div class="wa-role-title">&#x1F501; Refill Support</div><div class="pet-desc">Sends high-tier troops, mostly Infantry, into the garrison whenever it thins out. You need to be in the alliance holding it. Great job for lower-power members.</div></div>
     <div class="wa-role-card"><div class="wa-role-title">&#x23F3; Reserve</div><div class="pet-desc">Stays healed with marches home, ready to cover a gap or a lost turret.</div></div>
   </div>
   <div id="cbHeroes"></div>
@@ -9028,6 +9186,7 @@
   <h3 id="castle-r4r5">R4/R5 Coordination</h3>
   <ul class="tips">
     <li>Agree across alliances which one holds the castle, and who the backup garrison leader is</li>
+    <li>Move garrison and refill players into that alliance before the battle</li>
     <li>Assign every turret, plus a reserve that isn't tied to anything</li>
     <li>Post times in UTC and name one caller per objective</li>
     <li>Call healing breaks between major rallies, and rotate members whose beds are filling</li>
@@ -9053,7 +9212,7 @@
         <li>Heal between every major rally</li>
         <li>Refill the garrison when asked</li>
         <li>Get a replacement in before you pull troops out</li>
-        <li>Joiners: skip war buffs, only the leader's count</li>
+        <li>Joining a rally? Skip war buffs, only the leader's count. Use them when you lead or defend on your own</li>
       </ul>
     </div>
     <div class="er-stage">
@@ -15071,7 +15230,9 @@ GIFT CODES: Gift codes provide free gems, speed-ups, and resources. Currently ac
 
 COMBAT MECHANICS (community model from StratGameSloth - youtube.com/@StratGameSloth; Kingshot has not published its formulas, so present sequence, percentages and math as a model to check against battle reports): Combat is a hidden simulation. Round-by-round sequence: (1) Troops deploy Infantry→Cavalry→Archers. (2) All attack the frontmost enemy line. Exception: 20% of Cavalry bypass frontline every round to snipe Archers directly - this is why your Archers die even when you win. (3) Lethality vs Health determines removals. (4) When a line hits zero, all attacks retarget the next line. (5) Repeat until one side has zero troops. STAT PRIORITY: S-tier = Lethality (kills units) and Health/HP (absorbs damage). A-tier = Defense. B-tier = Attack. Speed is fixed at 11 for all troops - currently useless. INVESTMENT ORDER depends on role - garrison leads and PvP frontline put Infantry Health first; joiners care most about troop tier, march capacity and the first-slot skill. For Bear Hunt and attack leaders: 1st Archer Lethality, 2nd Infantry Health (buff HP not Defense - infantry have more base HP than Defense so HP buffs give more raw survivability), 3rd Infantry Defense/Archer Attack, 4th Cavalry (higher if the main lineup leans on Cavalry). Charms boost Health+Lethality; Governor Gear covers Attack+Defense - choose based on what you need. BUFF MATH: Standard buffs (Gear, Charms, research, buildings) are additive. Special buffs (hero abilities, widgets, Kingdom titles, consumable 12h/24h boosts) are multiplicative. With 200% Standard and 40% Special: result is 320% not 240%. Stronger standard buffs = bigger special buff multiplier. Debuffs are negative special buffs = disproportionately powerful vs whales. CRITICAL CONSUMABLE RULE: Only rally leaders and garrison defenders should use 12h/24h buff consumables - rally joiners' consumables do NOTHING. RALLY LAWS: (1) The leader's three Heroes, gear, research, titles, consumables and rally weapon set the rally's stats. (2) Joiners bring troops plus the first Expedition skill of their first-slot Hero; their other Heroes and consumables add nothing. (3) Widgets only activate for the rally or garrison leader, not joiners. (4) Flat skill bonuses stack; proc-based abilities don't add linearly. TROOP RATIOS (starting points - the rally or garrison lead's call comes first): Bear Hunt/PvE = 10/10/80 (Infantry/Cavalry/Archer). Rally/City Attack = 45/25/30. PvP Defense = 55/20/25. CASUALTY TYPES: City attacks and certain PvP structures can cause permanent troop losses - avoid unless you are prepared to absorb them. Hunting beasts causes no permanent losses. Level 4 Outposts can cause permanent losses for both attacker and defender - check the tooltip before committing. RECOVERY: see CASTLE BATTLE AND TROOP RECOVERY below. Always verify current event rules in-game.
 
-CASTLE BATTLE AND TROOP RECOVERY (tabs #castle-battle and #troop-recovery, Dec 27, 2026). OFFICIAL (Kingshot Help Center): King's Castle battle lasts up to 5 hours; hold it 2.5 hours in a row to win at once, otherwise the longest hold wins (6 hours / 3 hours is out of date). COMMUNITY (confirm in-game): hold time counts per ALLIANCE, not per kingdom, so agree beforehand which alliance holds; swapping garrison leader inside that alliance is fine, handing the castle to another alliance starts that alliance's own time. One structure at a time per player. KvK Saturday UTC: 10:00 Battle Phase opens (defend, save troops), 12:00 Castle Battle, window to 17:00 or an early win, fighting continues to 22:00, then Field Triage. Castle and Battle Phase rankings are separate. Enemy within 3 Town Center levels is a SCORING rule, not protection. Turrets: enemy turrets shoot the castle garrison and fire more often the longer they are held; in KvK, turrets held by the castle holder's kingdom stop firing and give squads inside a TOTAL Lethality bonus of 8/12/15/20% for 1/2/3/4 turrets. Do not state turret fire intervals or casualty percentages. HEALING ROUTINE (Kingdom 1625): several members turn on auto help, each player sets a batch of about 30 minutes, taps Heal, lets helps finish it, repeats - no speedups needed. Do it between every major rally, never let the Infirmary reach capacity: plan as if losses past capacity are permanent. Healing costs resources (never say it is free; some special event battlefields heal free). AFTERWARD (Kingdom 1625 experience): Field Triage (with Rescue Orders) is for troops lost before and after the castle fight, and only exists in cross-kingdom battles; inside our own kingdom there is no Field Triage, so don't count on any recovery. Guides DISAGREE on whether castle and turret losses count for Field Triage - never promise it; tell players to check both screens. Enlistment Office (official): recruits back 70% of severely injured troops beyond Infirmary capacity, holds 4x Infirmary capacity, can't revive troops killed outright; the number on its screen already includes the 70%. Field Triage (community): 30% base, +1% per Rescue Order up to 50, +10% with Gems, 90% maximum of the ELIGIBLE troops it lists, never of all losses. Never count a troop in two systems. JOBS: attack leader, garrison leader, turret leader, rally joiner, refill support, reserve. After an attack rally takes the castle, pull the attack Heroes so the garrison lead's Heroes take over. Planner: #recovery-planner.
+CASTLE BATTLE AND TROOP RECOVERY (tabs #castle-battle and #troop-recovery, Dec 27, 2026). OFFICIAL (Kingshot Help Center): King's Castle battle lasts up to 5 hours; hold it 2.5 hours in a row to win at once, otherwise the longest hold wins (6 hours / 3 hours is out of date). COMMUNITY (confirm in-game): hold time counts per ALLIANCE, not per kingdom, so agree beforehand which alliance holds; players report only members of the holding alliance can reinforce its garrison, so refill players should join it before the battle (confirm with R4/R5); other friendly alliances take turrets and block rallies; swapping garrison leader inside that alliance is fine, handing the castle to another alliance starts that alliance's own time. One structure at a time per player. KvK Saturday UTC: 10:00 Battle Phase opens (defend, save troops), 12:00 Castle Battle, window to 17:00 or an early win, fighting continues to 22:00, then Field Triage. Castle and Battle Phase rankings are separate. Enemy within 3 Town Center levels is a SCORING rule, not protection. Turrets: enemy turrets shoot the castle garrison and fire more often the longer they are held; in KvK, turrets held by the castle holder's kingdom stop firing and give squads inside a TOTAL Lethality bonus of 8/12/15/20% for 1/2/3/4 turrets. Do not state turret fire intervals or casualty percentages. HEALING ROUTINE (Kingdom 1625): several members turn on auto help, each player sets a batch of about 30 minutes, taps Heal, lets helps finish it, repeats - no speedups needed. Do it between every major rally, never let the Infirmary reach capacity: plan as if losses past capacity are permanent. Healing costs resources (never say it is free; some special event battlefields heal free). AFTERWARD (Kingdom 1625 experience): Field Triage (with Rescue Orders) is for troops lost before and after the castle fight, and only exists in cross-kingdom battles; inside our own kingdom there is no Field Triage, so don't count on any recovery. Guides DISAGREE on whether castle and turret losses count for Field Triage - never promise it; tell players to check both screens. Enlistment Office (official): recruits back 70% of severely injured troops beyond Infirmary capacity, holds 4x Infirmary capacity, can't revive troops killed outright; the number on its screen already includes the 70%. Field Triage (community): 30% base, +1% per Rescue Order up to 50, +10% with Gems, 90% maximum of the ELIGIBLE troops it lists, never of all losses. Never count a troop in two systems. JOBS: attack leader, garrison leader, turret leader, rally joiner, refill support, reserve. After an attack rally takes the castle, pull the attack Heroes so the garrison lead's Heroes take over. Planner: #recovery-planner.
+
+GEAR AND CHARMS (tab #gear-charms, Dec 27, 2026; community sources, confirm in-game). THREE SEPARATE SYSTEMS: Governor Gear (TC 22) = Attack and Defense by troop type; materials Satin, Gilded Threads, Artisan's Vision (from Blue 2-star). Governor Charms (TC 25) = Health and Lethality by troop type; Charm Guides and Charm Designs; 18 slots, no set bonus. Hero Gear (TC 15) = only the Hero wearing it; Gear XP, Forgehammers, Mithril. PIECES: Infantry = Cloak, Breeches, Protection Charm; Cavalry = Hood, Necklace, Keenness Charm; Archer = Ring, Staff, Vision Charm. SET BONUS (Governor Gear only): 3 pieces of the same tier = Defense, 6 = Attack, for all troops. JOINERS: none of a joiner's gear or Charms count in a rally someone else leads, so joiners put troop tiers, march capacity and first-slot skill first. STRATEGY: keep the six gear pieces balanced for set bonuses, make Charms the long-term focus, work on both at once because materials differ. ORDER for gear and Charms: general PvP, F2P, PvP rally leader, defensive support = Infantry, Archer, Cavalry; garrison leader = Infantry, then whichever the formation uses more; Bear Hunt leader = Archer, Cavalry, Infantry; F2P Bear specialist = Archer, Infantry, Cavalry. HERO GEAR ORDER: Infantry Gloves and Chest (Health), Archer Helmet and Boots (Lethality), Cavalry Helmet and Boots (Lethality); Bear leaders move Archer first. DON'T MIX UP: Enhancement (Gear XP), Mastery Forging (Forgehammers, TC 20 and Mythic Lv. 20, 550 to +10), Red Ascension (Mythic Lv. 100, Mastery +10, 2 extra Mythic pieces), Imbuement (Mithril), exclusive weapon (Widgets, Legendary Heroes only). WHEN: upgrade on KvK prep days per the KvK prep schedule above; bank materials until then. GEAR INFUSION: NOT in Kingdom 1625 yet; guides tie it to about kingdom Day 617 (estimate late 2027 for us). Never recommend saving or spending for it. Reported 1.5% per level of the piece's OWN stats, not army-wide. Charm Planner: #charm-planner.
 
 WAR ACADEMY (LIVE in Kingdom 1625, a KvK-priority kingdom): Long-term progression system centered on Truegold Dust; Dust becomes the bottleneck rather than speedups or resources. CONFIRMED REAL RESEARCH TREE (verified from in-game screenshots + v2.kingshot.net database) - identical 10-node structure per troop type (Archer/Infantry/Cavalry), only names change: Tier 1 Truegold Battalion (5 levels, +Deployment Capacity). Tier 2 Health node - Truegold Bracers/Shields/Farriery (8 levels, +Health) and Lethality node - Truegold Bows/Blades/Charge (8 levels, +Lethality). Tier 3 Truegold Legionaries (12 levels, +Rally Capacity). Tier 4 Attack node - Truegold Arrows/Mauls/Lances (12 levels, +Attack) and Defense node - Truegold Vests/Plating/Platecraft (12 levels, +Defense). Tier 5 Truegold Archer/Infantry/Cavalry (1 level, unlocks T11 troop). Tier 6 post-unlock trio: ...Healing (10 levels, reduces healing COST), ...Aid (10 levels, reduces healing TIME), ...Training (10 levels, reduces training cost). Exact per-level Bread/Wood/Stone/Iron/Gold/Dust costs are not tracked in this guide since they scale by level - direct players to the War Academy Calculator on v2.kingshot.net for precise costs. The in-guide Priority Table now uses these real node names (not generic placeholders) with this guide's own S/A/B/C strategic ratings layered on top - clarify those ratings are strategy opinion, not official rankings, if asked. TRUEGOLD DUST EXCHANGE RATES (community-sourced, cross-checked across multiple data sites, not official Kingshot documentation): Gold to Dust = 5,000 Gold per 1 Dust, capped at 20 exchanges/day (max 20 Dust/day). Truegold to Dust = 10 Truegold per 13 Dust, capped at 200 exchanges/day (max 2,600 Dust/day, requires 2,000 Truegold). Truegold exchange is far more efficient and is the recommended daily habit; Gold exchange is generally not worth using early since a large Gold cost is required later to actually unlock each T11 troop node itself. Missing a full week of Truegold exchanges can cost up to 18,200 Dust. GETTING STARTED ADVICE (Academy is live, not pre-launch prep anymore): spend Dust and speedups deliberately following the Progression Roadmap rather than randomly; rush T11 prerequisites first (Battalion -> stat nodes -> Legionaries -> stat nodes -> unlock, minimum Dust); still reserve some Dust for KvK per Kingdom Rule #1; commit to one troop branch at a time rather than splitting across all three; previously-finished Academy Research Speed/Healing Speed/Training Speed/March Capacity now actively saves time on every node; keep the daily Gold/Truegold-to-Dust exchange cap in use now that research is consuming Dust. KVK RESOURCE CONSERVATION (Kingdom 1625 prioritizes KvK): don't drain Dust and speedups on War Academy research right before a KvK prep window opens - T11 promotion during KvK's "Increase Power" stage draws on the same resources. Recommended pattern: start T11 promotion Day 1-2 of that stage, let the timer run naturally instead of rushing with speedups, claim around Day 4 - this banks the power points within the window while saving 2-3 days' worth of speedups for research instead. PRIORITY FRAMEWORK (this guide's own strategic tiers layered onto the real nodes, not official rankings): S-tier = Battalion, Lethality node, Legionaries, Attack node, T11 unlock. A-tier = Health node, Defense node. B-tier = Healing, Aid. C-tier = Training (lowest combat impact). PROGRESSION ROADMAP: Phase 1 rush T11 via prerequisites only, minimum Dust spent. Phase 2 max primary troop in order Attack > HP > Defense > Lethality > Health. Phase 3 improve rally performance - best for Rally Leaders. Phase 4 repeat Phase 2 order on second troop. Phase 5 mop up remaining nodes. ROLE PRIORITIES: Rally Leader = Infantry > Archers > Cavalry. PvP = Primary troop > Secondary troop > Utility. F2P = One troop only > Save Dust > Expand later. Low Spender = Primary troop > Utility > Secondary troop. Whale = Rush T11 > Max primary troop > Expand remaining branches. COMMON MISTAKES: spending all speedups before unlock, splitting Dust evenly across troop types, unlocking T11 without planning for higher healing costs, ignoring daily Dust opportunities, rushing every branch instead of focusing one troop, draining Dust right before a KvK prep window. COMMUNITY CONSENSUS: save speedups and Gold ahead of time, focus one troop branch, Attack/HP are highest early value, Dust is the long-term bottleneck, plan research around KvK.
 
@@ -15308,6 +15469,8 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-27', label: 'New Gear & Charms tab - Governor Gear, Charms and Hero Gear explained, what to upgrade first for your role, which KvK prep day to do it, and a Charm Planner that compares two upgrades.', link: '#gear-charms' },
+  { date: '2026-12-27', label: 'Castle Battle correction: to refill the castle garrison you need to be in the alliance that holds it, so move before the battle if R4/R5 want you there.', link: '#castle-win' },
   { date: '2026-12-27', label: 'New Castle Battle tab - how the castle is won, why one alliance should hold it, turret bonuses, a job for every member, and our healing routine that keeps you fighting without speedups.', link: '#castle-battle' },
   { date: '2026-12-27', label: 'New Troop Recovery section with a planner: how the Infirmary, Enlistment Office, and Field Triage differ, and what to expect back after a battle.', link: '#troop-recovery' },
   { date: '2026-12-27', label: 'Hero Database corrected: all 28 Heroes re-checked for generation, shard sources, skills and exclusive weapons. Epic and Rare Heroes have no Widgets, Amadeus is Gen 1 Infantry, and there is a new Joiners filter. The Governor Advisor now knows which Heroes can\'t use general shards, and asks you to confirm instead of guessing when we have no star target.', link: '#heroes' },
@@ -17118,6 +17281,7 @@ const TABS = [
   { id: 'island',         label: 'Oasis Island',      group: 'City & Growth', desc: 'The Water Essence and Prosperity loop, plus the building capability table (unlocks at TC 19).' },
   { id: 'research',       label: 'Research',          group: 'City & Growth', desc: 'Which Academy research to finish first, and how to keep it running.' },
   { id: 'combat',         label: 'Combat Mechanics',  group: 'Combat', desc: 'Round-by-round combat, stat priorities, and buff math - based on StratGameSloth research.' },
+  { id: 'gear-charms',    label: 'Gear & Charms',     group: 'Combat', desc: 'Governor Gear, Charms, and Hero Gear explained - what to upgrade first for your role, which KvK prep day to do it, and a Charm Planner.' },
   { id: 'heroes',         label: 'Heroes',            group: 'Combat', desc: 'Searchable, filterable hero table - click any hero for full strategy details.' },
   { id: 'troops',         label: 'Troops',            group: 'Combat', desc: 'Standard formations and training priorities.' },
   { id: 'events',         label: 'Events Overview',   group: 'Events', desc: 'Line up upgrades, training, and research with event windows to double their value.' },
@@ -17178,7 +17342,7 @@ const TABS = [
     'swordland': 'sl', 'swordland-summit': 'ssl', 'treasure-raiders': 'tr', 'tri-alliance': 'ta', 'viking': 'vv', 'winter-treasure-hunt': 'wth',
     'castle-battle': 'cas', 'kvk': 'kvk', 'truegold': 'tg', 'backpack': 'bp', 'governor-advisor': 'ga', 'war-academy': 'wa', 'master-academy': 'ma',
     'pets': 'pet', 'f2p': 'f2p', 'transfer': 'kt', 'join': 'jn',
-    'combat': 'cm', 'heroes': 'hr', 'troops': 'tr',
+    'combat': 'cm', 'gear-charms': 'gch', 'heroes': 'hr', 'troops': 'tr',
     'resources': 'cl', 'gift-codes': 'gc', 'tools': 'tc',
     'city': 'cb', 'island': 'oi', 'research': 'rs'
   };
@@ -18511,6 +18675,49 @@ function heroKnowledge() {
   }).join('\n');
 }
 
+// ── GEAR & CHARMS ──
+// Cost to reach each Charm level: [Guides, Designs, total stat %]. Index = level.
+// Kingshot Wiki, cross-checked with Kingshot Mastery and Kingshot.net totals (Dec 27, 2026)
+const CHARM_LEVELS = [[0, 0, 0], [5, 5, 9], [40, 15, 12], [60, 40, 16], [80, 100, 19], [100, 200, 25], [120, 300, 30], [140, 400, 35], [200, 400, 40],
+  [300, 400, 45], [420, 420, 50], [560, 420, 55], [580, 600, 59], [610, 780, 63], [645, 960, 67], [685, 1140, 71], [730, 1320, 75], [780, 1500, 79],
+  [835, 1680, 83], [895, 1860, 87], [960, 2040, 91], [1030, 2220, 95], [1105, 2400, 99]];
+function charmPlan(count, from, to) {
+  var ok = function (v, lo, hi) { return typeof v === 'number' && Math.floor(v) === v && v >= lo && v <= hi; };
+  if (!ok(count, 1, 18) || !ok(from, 0, 21) || !ok(to, 1, 22) || to <= from) return null;
+  var g = 0, d = 0;
+  for (var l = from + 1; l <= to; l++) { g += CHARM_LEVELS[l][0]; d += CHARM_LEVELS[l][1]; }
+  var each = CHARM_LEVELS[to][2] - CHARM_LEVELS[from][2];
+  return { guides: g * count, designs: d * count, each: each, gain: each * count };
+}
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var f = function (n) { return n.toLocaleString('en-US'); };
+  var days = $('gcDays');
+  if (days && typeof KVK_PREP !== 'undefined') {
+    var S = KVK_PREP.scores, row = function (label, d) { return '<tr><td><strong>' + label + '</strong></td><td>' + (d.length > 1 ? 'Days ' : 'Day ') + d.join(', ') + '</td></tr>'; };
+    days.innerHTML = '<div class="tg-table-wrap"><table class="tg-table"><thead><tr><th>Upgrade</th><th>Scores on</th></tr></thead><tbody>' +
+      row('Governor Charms', S.charms) + row('Governor Gear', S.govGear) + row('Hero Gear: Forgehammers', S.forgehammers) + row('Hero Gear: Mithril', S.mithril) + row('Exclusive weapon: Widgets', S.widgets) + '</tbody></table></div>';
+  }
+  if (!$('charmPlanner')) return;
+  var num = function (id) { var v = $(id).value.trim(); return v === '' ? null : Number(v); };
+  var draw = function () {
+    var haveG = num('cpG'), haveD = num('cpD');
+    ['A', 'B'].forEach(function (k) {
+      var p = charmPlan(num('cp' + k + 'n'), num('cp' + k + 'f'), num('cp' + k + 't')), o = $('cp' + k + 'out');
+      if (!p) { o.className = 'sg-calc-out'; o.textContent = 'Enter 1-18 Charms and a target level above the current one (maximum 22).'; return; }
+      var short = [];
+      if (haveG !== null && haveG < p.guides) short.push(f(p.guides - haveG) + ' Guides');
+      if (haveD !== null && haveD < p.designs) short.push(f(p.designs - haveD) + ' Designs');
+      var known = haveG !== null && haveD !== null;
+      o.className = 'sg-calc-out' + (short.length ? ' warn' : known ? ' ok' : ' done');
+      o.innerHTML = '<strong>' + f(p.guides) + ' Guides and ' + f(p.designs) + ' Designs</strong><br>Total gain: +' + p.gain + '% Health and Lethality' +
+        (num('cp' + k + 'n') > 1 ? ' (+' + p.each + '% on each Charm)' : '') + (short.length ? '<br>You are short ' + short.join(' and ') + '.' : known ? '<br>You have enough.' : '');
+    });
+  };
+  ['cpG', 'cpD', 'cpAn', 'cpAf', 'cpAt', 'cpBn', 'cpBf', 'cpBt'].forEach(function (id) { $(id).addEventListener('input', draw); });
+  draw();
+})();
+
 // ── CASTLE BATTLE + RECOVERY PLANNER ──
 // Pure math so it can be tested. Blank input = null = unknown, never 0.
 function recoveryPlan(i) {
@@ -19603,7 +19810,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var loaded = false;
   function load() {
     if (loaded) return; loaded = true;
-    var v = '20261227a';
+    var v = '20261227b';
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'advisor/advisor.css?v=' + v; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = 'advisor/advisor.js?v=' + v; js.defer = true;
     js.onerror = function() { var a = document.getElementById('gaApp'); if (a) a.innerHTML = '<p class="ga-intro-loading">The advisor could not load. Check your connection and reload.</p>'; loaded = false; };

@@ -19,7 +19,7 @@
 
   /* ================= CORE (no DOM - also used by tests) ================= */
 
-  var RULES_VERSION = '2026-12-27.2';
+  var RULES_VERSION = '2026-12-27.3';
   var NAMES = {
     gems: 'Gems', truegold: 'Truegold', truegoldDust: 'Truegold Dust', heroXp: 'Hero XP',
     stamina: 'Governor Stamina', petFood: 'Pet Food', bread: 'Bread', wood: 'Wood', stone: 'Stone', iron: 'Iron', gold: 'Gold',
@@ -324,14 +324,14 @@
       var gearEv = gear.map(function (g) { return g.slot.replace('_', ' ') + ': ' + desc(g); });
       ['satin', 'gildedThreads', 'artisansVision'].forEach(function (k) { if (v[k]) gearEv.push('You hold ' + fmt(v[k].value) + ' ' + NAMES[k]); });
       var uneven = strongest.avg - weakest.avg >= 5;
-      gearCard = { key: 'gear', title: 'Governor Gear materials', link: '#combat', evidence: gearEv,
+      gearCard = { key: 'gear', title: 'Governor Gear materials', link: '#gear-charms', evidence: gearEv,
         why: 'Gear is permanent Attack and Defense for every march. Your weakest pair is the ' + weakest.row + ' row (' + weakest.pieces.map(desc).join(', ') + ')' +
           (uneven ? ' - behind your ' + strongest.row + ' row, so it\'s the cheapest place to gain.' : '. Your pieces are fairly even, so upgrade pairs together.') +
           ' Tap that piece in-game to see which material actually blocks the next upgrade - buy that one, not the others.' +
           (kvkMode ? ' Do the upgrade on prep Day 5, when Governor Gear scores. The Mystic Trial store also sells Governor Gear chests.' : ''),
         strong: uneven || gear.every(function (g) { return COLOR_RANK[g.color] <= 3; }) };
     } else {
-      check.push({ key: 'gear', title: 'Governor Gear', link: '#combat', evidence: [], why: 'Add your Governor Profile screenshot to see which gear to buy materials for.' });
+      check.push({ key: 'gear', title: 'Governor Gear', link: '#gear-charms', evidence: [], why: 'Add your Governor Profile screenshot to see which gear to buy materials for.' });
     }
 
     /* Hero analysis */
@@ -428,7 +428,7 @@
       if (v.truegold && v.truegold.confirmed) next.push({ key: 'truegold', title: 'Truegold', link: '#truegold',
         evidence: ['Truegold: ' + fmt(v.truegold.value)].concat(v.truegoldDust && v.truegoldDust.confirmed ? ['Truegold Dust: ' + fmt(v.truegoldDust.value)] : []),
         why: 'Compare your Truegold with your next building\'s cost on the True Gold tab. If it falls short, this is often the real progression wall. Do the upgrade on a KvK prep day so it also scores.' });
-      check.push({ key: 'charms', title: 'Governor Charms', link: '#combat', evidence: [],
+      check.push({ key: 'charms', title: 'Governor Charms', link: '#gear-charms', evidence: [],
         why: 'Charms add Health and Lethality (gear adds Attack and Defense). Their levels aren\'t shown on the profile screen - tap a gear piece to compare charms with your gear before buying charm materials.' });
     }
 
