@@ -1548,6 +1548,12 @@
   .tg-table tbody tr:hover { background: rgba(212,137,26,0.04); }
   .tg-table tbody tr.tg-highlight { background: rgba(212,137,26,0.07); }
 
+  .tg-temp-num { font-weight: 700; color: #c993f2; font-variant-numeric: tabular-nums; }
+  .tg-high-table { min-width: 0; }
+  .tg-high-table td .tg-temp-num { display: block; font-size: 0.78rem; }
+  @media (max-width: 520px) { .tg-high-table th, .tg-high-table td { padding-left: 7px; padding-right: 7px; } .tg-high-table th { white-space: normal; } }
+  #truegold .callout a:not([class]), #truegold .body-note a, #truegold .wa-placeholder-note a, #truegold .tg-mistake-desc a, #truegold .tg-compare-list a, #truegold .tg-step-list a, #truegold .tg-phase-desc a { color: var(--gold); }
+  #truegold h4[data-sec-link] { margin: 18px 0 8px; scroll-margin-top: 72px; }
   .tg-cost-num { font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
   .tg-total-row td { font-weight: 700; background: rgba(212,137,26,0.08) !important; color: var(--text); border-top: 2px solid rgba(212,137,26,0.2); }
 
@@ -7684,7 +7690,7 @@
   </aside>
   <div class="callout callout-info">
     <span class="callout-label">&#x1F4CB; What Is True Gold?</span>
-    True Gold (Truegold) is the rare resource that unlocks building upgrades beyond Level 30. Once your kingdom reaches <strong>Day 70 (the Age of Truegold)</strong>, the TG progression system opens. Buildings advance through <strong>TG1–TG5</strong> using regular Truegold, then <strong>TG6–TG8</strong> using Tempered Truegold. Each TG tier consists of <strong>5 sub-stages</strong> - you must complete all 5 to reach the next tier. This is the primary late-game bottleneck and the single biggest power gap between accounts.
+    True Gold (Truegold) is the rare resource that unlocks building upgrades beyond Level 30. Once your kingdom reaches <strong>Day 70 (the Age of Truegold)</strong>, the TG progression system opens. Buildings advance through <strong>TG1–TG5</strong> using regular Truegold, then <strong>TG6–TG8</strong> using Truegold <strong>plus</strong> Tempered Truegold. Each TG tier consists of <strong>5 sub-stages</strong> - you must complete all 5 to reach the next tier. This is the primary late-game bottleneck and the single biggest power gap between accounts.
   </div>
 
   <!-- PHASE OVERVIEW -->
@@ -7703,15 +7709,17 @@
     <div class="tg-phase-card tg-late">
       <div class="tg-phase-label">Phase 3 - Day 310+</div>
       <div class="tg-phase-title">TG6–TG8 Tempered</div>
-      <div class="tg-phase-desc">Tempered Truegold gates TG6–TG8. Produced only via Super Refinement in the Crucible - weekly capped. Cannot be purchased. The great equalizer between F2P and spenders. <a href="#super-refinement">Arrives in Kingdom 1625 Dec 21</a>.</div>
+      <div class="tg-phase-desc">Tempered Truegold gates TG6–TG8. Produced only via Super Refinement in the Crucible - weekly capped. Cannot be purchased. The great equalizer between F2P and spenders. <a href="#tg-tempered-costs">See TG6-TG8 costs</a>.</div>
     </div>
   </div>
 
   <!-- UNLOCK REQUIREMENTS TABLE -->
-  <h3>Upgrade Cost Reference (Truegold per Building)</h3>
+  <h3 id="tg-upgrade-cost-reference-truegold">Upgrade Cost Reference (TG1 to TG8)</h3>
+  <p class="body-note" style="color:var(--text-dim);">Two tables: <a href="#tg-regular-costs">TG1-TG5</a> uses Truegold only. <a href="#tg-tempered-costs">TG6-TG8</a> uses Truegold and Tempered Truegold together.</p>
+  <h4 id="tg-regular-costs" data-sec-link>TG1-TG5 - Truegold only</h4>
   <div class="callout callout-tip">
     <span class="callout-label">&#x2139; How to Read This Table</span>
-    Each cell shows the Truegold cost for <strong>one sub-stage</strong>. Each TG tier has 5 sub-stages, so multiply by 5 for the full tier cost. The Town Center must always be upgraded first - it gates all other buildings at each TG tier.
+    Each cell shows the Truegold cost for <strong>one sub-stage</strong>, then the full tier. For TG1-TG5 all 5 sub-stages cost the same. Town Center opens each new tier for the other buildings, but it needs two of them one tier behind it first - see <a href="#tg-tc-requirements">what Town Center needs</a>.
   </div>
   <div class="tg-table-wrap">
     <table class="tg-table" id="tgCostTable">
@@ -7730,6 +7738,33 @@
       <tbody id="tgCostBody"></tbody>
     </table>
   </div>
+
+  <h4 id="tg-tempered-costs" data-sec-link>TG6-TG8 - Truegold + Tempered Truegold</h4>
+  <div class="callout callout-tip">
+    <span class="callout-label">&#x2139; How to Read This Table</span>
+    Each cell is the <strong>full tier cost</strong>: <span class="tg-cost-num">Truegold</span> on top, <span class="tg-temp-num">Tempered Truegold</span> below. You need both. Don't divide by 5 here - the last sub-stage costs less Truegold but more Tempered. Town Center TG6, for example, is 4 steps of 200 + 10, then a final step of 100 + 20.
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table tg-high-table" id="tgHighTable">
+      <thead><tr><th>Building</th><th>TG6</th><th>TG7</th><th>TG8</th><th>TG6-8 Total</th></tr></thead>
+      <tbody id="tgHighBody"></tbody>
+    </table>
+  </div>
+  <p class="body-note" id="tgGrandTotal" style="color:var(--text-dim);"></p>
+
+  <h4 id="tg-tc-requirements" data-sec-link>What Town Center Needs at Each Tier</h4>
+  <p class="body-note" style="color:var(--text-dim);">Embassy is needed every time, always one tier behind. The troop building rotates.</p>
+  <div class="tg-table-wrap">
+    <table class="tg-table tg-high-table">
+      <thead><tr><th>To start Town Center</th><th>Have these done first</th></tr></thead>
+      <tbody id="tgReqBody"></tbody>
+    </table>
+  </div>
+  <div class="callout callout-warn">
+    <span class="callout-label">&#x1F6E1; Kingdom #1 Rule - Save for KvK</span>
+    Save both currencies for the tier first, then spend them on <strong>KvK prep Days 1, 2, and 5</strong>. Use the <a href="#tg-super-refinement-planner">Super Refinement Planner</a> to see how many weeks your next upgrade takes.
+  </div>
+  <div class="wa-placeholder-note"><span>Costs and requirements checked December 29, 2026: Kingshot.net and Kingshot Command agree on every TG6-TG8 cost and Town Center requirement. Not yet checked against the game in Kingdom 1625 - if your upgrade screen shows something different, trust the game and tell us.</span></div>
 
   <!-- SOURCES TABLE -->
   <h3>Truegold Sources</h3>
@@ -7831,18 +7866,23 @@
     Refining scores nothing. Only <strong>using</strong> Tempered Truegold in a building upgrade scores - <strong>30,000 points each on KvK prep Days 1, 2, and 5</strong>. So refine all week, <strong>hold your Tempered Truegold</strong>, and spend it on those prep days. Never spend it in Strongest Governor, Alliance Brawl, or Alliance Mobilization. Start each upgrade only when you have the full cost saved. See the <a href="#kvk">KvK</a> and <a href="#backpack">Backpack</a> tabs.
   </div>
 
-  <h3>Super Refinement Planner</h3>
+  <h3 id="tg-super-refinement-planner">Super Refinement Planner</h3>
   <div class="sg-calc" id="srPlan">
-    <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Enter your numbers to compare both routines. Saved in this browser only.</p>
+    <p class="body-note" style="color:var(--text-dim);margin-bottom:10px;">Pick an upgrade and the goal fills in for you, or type your own goal. Saved in this browser only.</p>
     <div class="sg-calc-grid">
-      <label>Truegold you can put toward refining <input type="number" min="0" inputmode="numeric" id="srTg" placeholder="0"></label>
+      <label style="grid-column:1/-1;">What are you upgrading? <select id="srBuild"></select></label>
+      <label>Current tier <select id="srFrom"><option value="5">TG5</option><option value="6">TG6</option><option value="7">TG7</option></select></label>
+      <label>Upgrade to <select id="srTo"><option value="6">TG6</option><option value="7">TG7</option><option value="8">TG8</option></select></label>
+    </div>
+    <div class="sg-calc-grid">
+      <label>Truegold you have now <input type="number" min="0" inputmode="numeric" id="srTg" placeholder="0"></label>
       <label>Truegold you earn per week (optional) <input type="number" min="0" inputmode="numeric" id="srIncome" placeholder="0"></label>
       <label>Tempered Truegold goal <input type="number" min="0" inputmode="numeric" id="srGoal" placeholder="0"></label>
       <label>Tempered Truegold you have <input type="number" min="0" inputmode="numeric" id="srHave" placeholder="0"></label>
     </div>
-    <div class="sg-calc-out" id="srOut" aria-live="polite">Enter a Tempered Truegold goal to compare Option A and Option B.</div>
+    <div class="sg-calc-out" id="srOut" aria-live="polite">Pick an upgrade or enter a Tempered Truegold goal to compare Option A and Option B.</div>
   </div>
-  <div class="wa-placeholder-note"><span>Average outputs are community estimates (ks.h5joy-games.com, Kingshot Guide) - every refinement is random, so a real week can land above or below. The weekly count is assumed to reset Monday 00:00 UTC; check the Crucible screen to confirm. How much Tempered Truegold each TG6-TG8 upgrade costs is not listed here yet - check the building's upgrade screen for your goal.</span></div>
+  <div class="wa-placeholder-note"><span>Average outputs are community estimates (ks.h5joy-games.com, Kingshot Guide) - every refinement is random, so a real week can land above or below. The weekly count is assumed to reset Monday 00:00 UTC; check the Crucible screen to confirm. Upgrade costs come from the <a href="#tg-tempered-costs">TG6-TG8 cost table</a>.</span></div>
 
   <aside class="omen-tip-card omen-tip-card--omen" aria-label="Omen's Super Refinement tip" role="button" tabindex="0" data-pose="assets/characters/omen/omen-thinking.webp" data-react="assets/characters/omen/omen-thumbs-up.webp" title="Tap Omen">
     <div><strong>Omen's Super Refinement tip</strong><p>Never skip the half-price refinement - it is the cheapest Tempered Truegold you will ever get. Then hold every piece for KvK prep.</p></div>
@@ -7879,11 +7919,11 @@
     <div class="tg-compare-card f2p-card">
       <div class="tg-compare-title">&#x1F4B0; F2P Approach</div>
       <ul class="tg-compare-list">
-        <li>Focus exclusively on Town Center + one troop building type (your primary army)</li>
+        <li>Focus on Town Center + one troop building type (your primary army), plus only the <a href="#tg-tc-requirements">buildings Town Center needs</a> for its next tier</li>
         <li>Never spread Truegold across all 3 troop buildings simultaneously - pick Barracks, Range, or Stable based on your hero</li>
         <li>Do all 5 Crucible refinements every day without exception - 10.5 TG/day compounds to ~3,800/year</li>
         <li>Stack Truegold from events before pushing a tier - save for the full 5-stage cost before starting</li>
-        <li>Embassy and Command Center are low priority until TG3+ - troop power first</li>
+        <li>Keep Embassy one tier behind Town Center - it is required every time. Command Center can wait until TG3+</li>
         <li>Tempered Truegold (TG6+) is the great equalizer - F2P who never miss the half-price daily <a href="#super-refinement">Super Refinement</a> can keep pace with moderate spenders</li>
       </ul>
     </div>
@@ -7905,15 +7945,15 @@
   <div class="tg-mistake-grid">
     <div class="tg-mistake-card">
       <div class="tg-mistake-title">Spreading Truegold Too Thin</div>
-      <div class="tg-mistake-desc">Upgrading all 3 troop buildings simultaneously at TG1 before TC is at TG2+ is a major stall. Pick your primary troop type (your hero's type) and complete that building to TG3 before touching the others.</div>
+      <div class="tg-mistake-desc">Upgrading all 3 troop buildings simultaneously at TG1 before TC is at TG2+ is a major stall. Pick your primary troop type (your hero's type) and take that building to TG3 first. Raise the others only when <a href="#tg-tc-requirements">Town Center needs them</a>.</div>
     </div>
     <div class="tg-mistake-card">
       <div class="tg-mistake-title">Skipping Daily Crucible Refinements</div>
       <div class="tg-mistake-desc">Missing even 1–2 days per week costs ~1,500 Truegold per year. The Crucible is passive income - never let it sit idle. Set a daily reminder if needed.</div>
     </div>
     <div class="tg-mistake-card">
-      <div class="tg-mistake-title">Upgrading Embassy Before Troops</div>
-      <div class="tg-mistake-desc">Embassy TG upgrades improve reinforcement capacity - useful but not urgent. Troop building upgrades unlock higher tier troops which directly multiply your combat power. Troops first, Embassy after TG3.</div>
+      <div class="tg-mistake-title">Getting Embassy Timing Wrong</div>
+      <div class="tg-mistake-desc">Town Center can't start its next tier until Embassy is one tier behind it, so skipping Embassy stalls everything. Going further than that is the opposite mistake - extra Embassy tiers only add reinforcement capacity, while troop buildings add combat power.</div>
     </div>
     <div class="tg-mistake-card">
       <div class="tg-mistake-title">Starting a TG Tier Without Enough Stockpiled</div>
@@ -15425,7 +15465,7 @@ SWORDLAND SUMMIT LEAGUE (new tab, Dec 2026, #swordland-summit; rules from the of
 DEC 2026 PATCH NOTES (from the in-game update mail, Dec 2026): HALL OF GLORY unlocks at Town Center Lv 15 - permanent skins earn Gallery Points, which raise Gallery Level (level rewards) and hit milestones that award Medallions boosting combat stats; temporary skins don't count. POPULARITY: Likes from profiles, some events, and leaderboards; only Likes after the update count, except earlier Oasis Island Likes. ANCIENT TRIAL (new event, coming soon, no guide tab yet): the Ancient Keeper appears in the Wilderness once the kingdom reaches the required progress; eligible Governors challenge it each day after 00:30 UTC; daily rank is based on the highest damage in a single challenge that day; Daily Participation, Daily Ranking, and Achievement rewards. FORMATIONS can be shared from Town Center Lv 16 and applied straight to a preset. SWORDLAND SHOWDOWN Battle Records show each member's points per battle. SWORDLAND SUMMIT LEAGUE prediction screen and Points Battle tab now have a UTC/local toggle. GUARD STATION: allies can extinguish fires in other Governors' burning Towns on the World Map (Kingdom 1625 guide: don't put out fires during Viking Vengeance). ALLIANCE AFFILIATIONS: R4/R5 can mark other alliances Friendly or Hostile once their alliance reaches Lv 5; map labels color-coded. FINDER'S FORTUNE Express Mode: unlocks on the event's second run in the kingdom with Finder's Way Lv 12; spend Focusbells to clear a chapter instantly; Buttery Bones trade for Focusbells. CHAMPAGNE FAIR has Exchange All for Hero Shards. TRUEGOLD: large Gold-to-Truegold Dust exchanges ask for a second confirmation. BEAR HUNT scheduled trap times have a UTC/local toggle. KINGDOM TRANSFER list shows which kingdoms are in range.
 GRAND DEFENSE (new tab, Dec 2026, #grand-defense; rules from the in-game Grand Defense screens; numbers mainly from one community guide, Kingshot Mastery - brand new event, untested in Kingdom 1625, verify in-game): 3-day solo PvE tower-defense event, no alliance score, 80 stages in order, unlocks at TC 6. You move your Governor with a joystick; it auto-attacks Rebels, which drop Gold collected nearby; Gold builds and upgrades buildings on build tiles. KINGDOM 1625 POLICY (KvK-first): the event runs on its own Battle Stamina, Gold, Hammers, and Grand Defense Gear - no KvK stockpile cost, so play every free stage; bank the 1h speedups and Truegold it pays for KvK; only buy a stamina refill for a stage you can 3-star. BATTLE STAMINA: start with 30, +60 from each day's login mission (not an automatic reset refill) = 210 free = 21 wins; a win costs 10, a loss costs nothing (failed attempts are free scouting). Gem refills: 1,000 Gems for +10 stamina, up to 3 a day (9 total). CHESTS: Chest 1 = win, Chest 2 = 40% Base Health, Chest 3 = 80% Base Health; Chest 3 Gems on first clear: stages 1-20 = 1,000, 21-40 = 2,000, 41-80 = 3,000. 3-starring all 21 free stages = 22,000 Gems. STAGE REWARD (every win or raid): 1 star, Grand Defense Hammers (10 x stage number), a 1h speedup, and an XP Part (below TC 30) or Truegold (TC 30+). RAID: unlocks once all three chests on a stage are claimed; 10 stamina, Stage Reward only, no chest Gems - use raids only to farm Hammers when stuck. FREE PLAN: Day 1 90 stamina = stages 1-9; Day 2 60 = stages 10-15; Day 3 60 = stages 16-21. REFILLS: each refill effectively buys a stage after 21 (2,000 Gem chest, net +1,000 if 3-starred). Safe option: 3 refills on Day 3 for stages 22-24 (+3,000 net; gear Lv 7-9 is covered by Hammers). Stretch: all 9 for stages 22-30 (+9,000 net), but stage 30 needs Lv 15 on all gear and Hammer coverage past Lv 10 is unconfirmed. GEAR: Weapon Thunder Ripper (Governor), Gloves Thunder's Gift (buildings), Coat Thunder Aegis (soldiers and militia), Boots Thunder Speed (heroes and beasts in the mode). Gear wall from stage 16: stage 16 needs all four pieces at Lv 1, +1 per stage (Lv 6 at 21, Lv 15 at 30). No piece can pass Lv 10, 20, 30, or 40 until the other three reach it - level evenly. Total Hammers to level all four evenly: Lv 1 = 8, Lv 5 = 268, Lv 10 = 1,848, Lv 20 = 17,368, Lv 30 = 65,788, Lv 50 = 341,588. Wins on stages 1-20 pay 2,100 Hammers. Unused Hammers are deleted when the event ends - spend them all. TOWERS: Arrow line - Arrow Tower, Ballista Tower, Heavy Ballista Tower, then Lv 4 branch Musketeer Watchtower (single-target) or Ranger Watchtower (multiple targets, slows), Lv 5 final. Cannon line - Cannon Tower, Steel Cannon Tower, Royal Cannon Tower, then Lv 4 branch Blazing Artillery (area, burning) or Frost Artillery (area, slows), Lv 5 final. 250 Gold to max a tower. Troop buildings: Infantry, Cavalry, Archer Barracks. Counters to TEST (not proven): bosses - Musketeer; big groups - Blazing Artillery; fast enemies - Frost Artillery + Ranger; flying enemies - Arrow line (reported to hit air and ground; Cannon reported ground only); mixed waves - Frost + Blazing + Musketeer. Bosses in the final wave of every stage from 5: Alchemist, Warlord, Death Knight, Annihilator. HANDBOOK STARS: 1 per win + 1 per first-clear chest (3-star first clear = 4 stars), 1 per raid, plus 1-5 per new Handbook entry (buildings built, Rebels faced). 21 stages 3-starred = 84 stars. Milestones: 50 = 5,000 Gems + 2 Mythic General Hero Shards; 100 = The Unyielding Line (island decoration); 150 = 6,000 Gems + 2 x 8h General Speedups; 200 = Guard Herald Nameplate; 250 = 7,000 Gems + 4 Forgehammers; 300 = 2 x The Unyielding Line; 400 = Guard Herald Avatar Frame (Squad Defense +2%); 600 = Big Strider march skin (Solo Hunting March Speed +5%); 1,000 = Battle Machine Town Center skin (Squad Attack +2%). Whether stars carry over to future runs is NOT confirmed. KINGDOM DEFENSE PASS: 1 point per stamina spent, 200 points (20 wins) completes it; free track totals 2,000 Gems, 28h general speedups, 10 Epic + 1 Mythic General Hero Shards, 2 Lucky Hero Gear Chests, 3 Mythic Conquest Skill Books, 3 Mythic Expedition Skill Manuals, 1 Gold Key. Free total: up to 29,000 Gems (22,000 chests + 5,000 at 50 stars + 2,000 pass). UNKNOWN: best tower build and order, star carryover, whether tower kills drop Gold, whether Handbook entries from lost attempts count, Hammer costs between Lv 10 and 20, how the Power Bonus (reported from stage 8, cap rising by stage) ties to account power. Tab tools: Star and Gem Planner, checklist (browser-only).
 ICEFIRE SHOWDOWN LEAGUE (new tab, Nov 2026, #icefire-showdown; rules and points from the in-game Rules page and event mail; brand new event, first run Nov 30 - Dec 6, 2026 UTC; strategy partly from Whiteout Survival's matching Icefire Warhymn League - unverified for Kingshot): week-long solo 1v1 arena. Joining cannot kill or injure real soldiers; soldiers auto-fill with your highest trainable level. SCHEDULE (all times UTC, server time - the guide uses UTC only; the Rules page describes a Monday-Saturday week, but this run opens with a preview day, so each phase lands one day later - based on the in-game countdown and the Dec 6 end date, confirm on the event screen): Mon Nov 30 preview page only (KvK prep Day 1 already running); sign-up Tue Dec 1 - Wed Dec 2, opens at reset 00:00 UTC, Town Center Lv. 30+, set the formation right after or it is an automatic defeat; Qualifier Thu Dec 3 - up to 12 matches in your Zone, out after 3 losses, matchmaking pairs equal win counts; Elimination Fri Dec 4 - top 64 to top 8, best of three; Pinnacle - quarterfinals and semifinals Sat Dec 5, final Sun Dec 6, best of three; formations lock in the final minute before each match. MATCH: 3 squads fight one by one in deployment order, each once, most squad wins takes the match. PARTICIPATION POINTS (added to your current alliance and kingdom; same basis regardless of formation Power; points stay with the alliance or kingdom where earned if you transfer): Qualifier matches 1-3 win 10 / loss 2, 4-6 15/4, 7-9 20/6, 10-12 30/10 (max 225 for 12 wins; 3 straight losses = 6); Elimination match 1 600/400, 2 900/600, 3 1,200/800; Pinnacle match 1 (QF) 1,800/1,200, 2 (SF) 3,000/2,000, 3 (final) 5,000/2,000; champion total 12,725. Alliance and kingdom ranking rewards by mail to members at TC 20+ who log in during the event, based on alliance/kingdom at event end; top Governors ranked on Elimination and Pinnacle results, event-exclusive skin for top ranks. WAGERS: Elimination and Pinnacle; correct = 2x stake, wrong = full refund; Showdown Sigils are not recycled when the event ends (they carry over) - bet on every match. How Sigils are earned is not in the Kingshot rules (in Whiteout Survival: missions, battle mail, win-count chests, ranking; bets up to 200 per entry, 5 entries per matchup; League Shop). KINGDOM 1625 POLICY (KvK-first): this week overlaps KvK prep (Mon-Fri = prep Days 1-5: Mon preview/Day 1, Tue sign-up/Day 2, Wed sign-up/Day 3, Thu Qualifier/Day 4, Fri Elimination/Day 5, Sat QF+SF and Sun final after prep). Everyone TC 30+ should sign up - it costs nothing. Do NOT upgrade Heroes, gear, pets, or Charms to win a match; upgrade only on the prep day that scores it (same-day upgrades also strengthen your squads). No need to train troops - squads fill from your trainable tier; training stays for prep Day 4. Stay in your alliance all week. WHITEOUT SURVIVAL LESSONS (unverified for Kingshot): their match times UTC - Qualifier Wed 12:00-21:00 (10 rounds), Elimination Thu 10:00, 16:00, 22:00, Pinnacle Fri 11:00 and 23:00, final Sat 11:00; permanent stats count (Heroes, gear, pets, research), city war buffs, positions, and president skills do not; stat increases still apply after the Qualifier lineup locks, so Day 4 upgrades done right after reset Thursday may help the Qualifier and Day 5 upgrades the Elimination; if Kingshot uses the same hours this week, the Qualifier runs Thu 12:00-21:00, Elimination Fri 10:00/16:00/22:00, Pinnacle Sat 11:00/23:00, final Sun 11:00. Squad order is disputed: most guides say keep three competitive squads and protect the second-best; Tian Ji approach sacrifices the weakest squad against the enemy's strongest when their lineup is visible. Tab tools: Participation Points Calculator, checklist (browser-only), five alliance chat posts.
-TRUE GOLD - SUPER REFINEMENT / TEMPERED TRUEGOLD (True Gold tab, #super-refinement; community data from ks.h5joy-games.com and Kingshot Guide, Dec 2026 - verify in-game): Tempered Truegold is LIVE in Kingdom 1625 (since Dec 21, 2026). Super Refinement in the Truegold Crucible turns regular Truegold into Tempered Truegold, the material TG6-TG8 building upgrades need; it is the only regular source and is capped at 100 refinements a week. Each refinement gives a random amount. Cost climbs through the week: Tier 1 refinements 1-20 cost 20 Truegold each (avg 1.45 Tempered), Tier 2 21-40 cost 50 (avg 2.15), Tier 3 41-60 cost 100 (avg 3.18), Tier 4 61-80 cost 130 (avg 3.44), Tier 5 81-100 cost 160 (avg 3.71). The first refinement each day is half price at whatever tier the player has reached that week. The weekly count is assumed to reset Monday 00:00 UTC (unconfirmed). The guide shows TWO routines and does not pick one for everyone: Option A One a Day - only the half-price refinement each day, 10 Truegold each, about 70 Truegold a week for about 10 Tempered (about 7 Truegold per Tempered, cheapest), best for players still finishing TG1-TG5 buildings or short on Truegold, slow. Option B Monday-Heavy - Monday all 20 Tier 1 refinements (first half price) = 390 Truegold, then Tuesday-Sunday one half-price Tier 2 refinement a day = 150, total about 540 Truegold for about 42 Tempered a week (about 13 per Tempered), best when main buildings are at TG5 and Truegold is piling up; nearly 8x the Truegold for about 4x the Tempered. Why stop at 26 a week: event point tables score one Tempered Truegold upgrade at 15x a regular Truegold upgrade (Strongest Governor 30,000 vs 2,000; Alliance Brawl 18,750 vs 1,250); both options keep every refinement under 15 Truegold per Tempered, while full-price Tier 2 and above cost more - go past 26 only for speed. KINGDOM 1625 RULE: refining scores nothing; only using Tempered Truegold in a building upgrade scores (30,000 each on KvK prep Days 1, 2, 5). Refine all week, hold Tempered Truegold, spend it on those prep days; never in Strongest Governor, Alliance Brawl, or Alliance Mobilization. Exact Tempered costs per TG6-TG8 upgrade are not listed in the guide - check the building's upgrade screen. The tab has a Super Refinement Planner (Truegold available, optional weekly Truegold income, Tempered goal, Tempered owned; compares weeks and Truegold needed for Option A and Option B; browser-only).
+TRUE GOLD - SUPER REFINEMENT / TEMPERED TRUEGOLD (True Gold tab, #super-refinement; community data from ks.h5joy-games.com and Kingshot Guide, Dec 2026 - verify in-game): Tempered Truegold is LIVE in Kingdom 1625 (since Dec 21, 2026). Super Refinement in the Truegold Crucible turns regular Truegold into Tempered Truegold, the material TG6-TG8 building upgrades need; it is the only regular source and is capped at 100 refinements a week. Each refinement gives a random amount. Cost climbs through the week: Tier 1 refinements 1-20 cost 20 Truegold each (avg 1.45 Tempered), Tier 2 21-40 cost 50 (avg 2.15), Tier 3 41-60 cost 100 (avg 3.18), Tier 4 61-80 cost 130 (avg 3.44), Tier 5 81-100 cost 160 (avg 3.71). The first refinement each day is half price at whatever tier the player has reached that week. The weekly count is assumed to reset Monday 00:00 UTC (unconfirmed). The guide shows TWO routines and does not pick one for everyone: Option A One a Day - only the half-price refinement each day, 10 Truegold each, about 70 Truegold a week for about 10 Tempered (about 7 Truegold per Tempered, cheapest), best for players still finishing TG1-TG5 buildings or short on Truegold, slow. Option B Monday-Heavy - Monday all 20 Tier 1 refinements (first half price) = 390 Truegold, then Tuesday-Sunday one half-price Tier 2 refinement a day = 150, total about 540 Truegold for about 42 Tempered a week (about 13 per Tempered), best when main buildings are at TG5 and Truegold is piling up; nearly 8x the Truegold for about 4x the Tempered. Why stop at 26 a week: event point tables score one Tempered Truegold upgrade at 15x a regular Truegold upgrade (Strongest Governor 30,000 vs 2,000; Alliance Brawl 18,750 vs 1,250); both options keep every refinement under 15 Truegold per Tempered, while full-price Tier 2 and above cost more - go past 26 only for speed. KINGDOM 1625 RULE: refining scores nothing; only using Tempered Truegold in a building upgrade scores (30,000 each on KvK prep Days 1, 2, 5). Refine all week, hold Tempered Truegold, spend it on those prep days; never in Strongest Governor, Alliance Brawl, or Alliance Mobilization. TG6-TG8 COSTS (#tg-tempered-costs; full tier, Truegold + Tempered; two community databases agree, not yet checked in-game in 1625): Town Center TG6 900+60, TG7 1080+90, TG8 1080+120. Barracks, Range, Stable, War Academy each TG6 405+25, TG7 486+37, TG8 486+54. Embassy TG6 225+13, TG7 270+19, TG8 270+30. Command Center and Infirmary each TG6 180+12, TG7 216+18, TG8 216+24. All 8 buildings TG6 3105+197, TG7 3726+293, TG8 3726+414. TG1 to TG8 for all 8 buildings: 29927 Truegold + 904 Tempered. The 5 sub-stages are not equal at TG6+ (the last costs less Truegold, more Tempered). TOWN CENTER REQUIREMENTS (#tg-tc-requirements): TG2 needs Embassy TG1 + Stable TG1; TG3 Embassy TG2 + Barracks TG2; TG4 Embassy TG3 + Range TG3; TG5 Embassy TG4 + Stable TG4; TG6 Embassy TG5 + Barracks TG5; TG7 Embassy TG6 + Range TG6; TG8 Embassy TG7 + Stable TG7. So keep Embassy one tier behind Town Center - never tell players to skip it. The tab has a Super Refinement Planner (pick a building and tier to fill in the goal, Truegold owned, optional weekly Truegold income, Tempered goal, Tempered owned; includes the upgrade's own Truegold; compares weeks and Truegold needed for Option A and Option B; browser-only).
 `;
 
 const SYSTEM_PROMPT = `You are the Kingdom 1625 Strategy AI for the mobile game Kingshot. Kingdom #1625 is home to multiple alliances that all play together.
@@ -15649,6 +15689,7 @@ function quickAsk(question) {
 // date format: YYYY-MM-DD (used only for sorting/compare, not displayed verbatim below)
 // Links can point at any tab id (e.g. '#war-academy') - the tab system opens that tab.
 const WHATS_NEW = [
+  { date: '2026-12-29', label: 'TG6-TG8 costs are here: Truegold and Tempered Truegold for all 8 buildings, what Town Center needs at each tier, and a planner that shows how many weeks your next upgrade takes.', link: '#tg-tempered-costs' },
   { date: '2026-12-27', label: 'Hero Roadmap: all 12 Gen 6-9 Heroes with arrival dates, who replaces whom, and what to save for. Gen 6 arrives February 1, 2027.', link: '#hero-roadmap' },
   { date: '2026-12-27', label: 'New Training Planner on the Troops tab: compare training new troops with promoting the ones you have - KvK points, power, time, and points per minute.', link: '#train-or-promote' },
   { date: '2026-12-27', label: 'New guide to reading battle reports: whose stats counted, where your troops went, and what to change first when a fight goes wrong.', link: '#battle-reports' },
@@ -19619,16 +19660,38 @@ function hdbApplyFilters() {
 }
 
 // ── TRUE GOLD DATA ENGINE ──
+// tg1-tg5: Truegold per sub-stage (x5). tg6-tg8: full tier [Truegold, Tempered Truegold].
+// The cost tables and the Super Refinement Planner both read from here.
 const TG_COST_DATA = [
-  { building: 'Town Center',    tg1: 132, tg2: 158, tg3: 238, tg4: 280, tg5: 335, unlocks: 'Gates all other TG upgrades - always first', priority: true },
-  { building: 'Barracks',       tg1: 59,  tg2: 71,  tg3: 107, tg4: 126, tg5: 150, unlocks: 'T10 / T11 Infantry troops' },
-  { building: 'Range',          tg1: 59,  tg2: 71,  tg3: 107, tg4: 126, tg5: 150, unlocks: 'T10 / T11 Archer troops' },
-  { building: 'Stable',         tg1: 59,  tg2: 71,  tg3: 107, tg4: 126, tg5: 150, unlocks: 'T10 / T11 Cavalry troops' },
-  { building: 'Embassy',        tg1: 33,  tg2: 39,  tg3: 59,  tg4: 70,  tg5: 83,  unlocks: 'Alliance reinforcement capacity' },
-  { building: 'Command Center', tg1: 26,  tg2: 31,  tg3: 47,  tg4: 56,  tg5: 67,  unlocks: 'Rally & march capacity' },
-  { building: 'Infirmary',      tg1: 26,  tg2: 31,  tg3: 47,  tg4: 56,  tg5: 67,  unlocks: 'Hospital capacity & heal speed' },
-  { building: 'War Academy',    tg1: 0,   tg2: 71,  tg3: 107, tg4: 126, tg5: 150, unlocks: 'T11 troop research (starts at TG2)' },
+  { building: 'Town Center',    tg1: 132, tg2: 158, tg3: 238, tg4: 280, tg5: 335, tg6: [900, 60], tg7: [1080, 90], tg8: [1080, 120], unlocks: 'Gates all other TG upgrades - always first', priority: true },
+  { building: 'Barracks',       tg1: 59,  tg2: 71,  tg3: 107, tg4: 126, tg5: 150, tg6: [405, 25], tg7: [486, 37], tg8: [486, 54], unlocks: 'T10 / T11 Infantry troops' },
+  { building: 'Range',          tg1: 59,  tg2: 71,  tg3: 107, tg4: 126, tg5: 150, tg6: [405, 25], tg7: [486, 37], tg8: [486, 54], unlocks: 'T10 / T11 Archer troops' },
+  { building: 'Stable',         tg1: 59,  tg2: 71,  tg3: 107, tg4: 126, tg5: 150, tg6: [405, 25], tg7: [486, 37], tg8: [486, 54], unlocks: 'T10 / T11 Cavalry troops' },
+  { building: 'Embassy',        tg1: 33,  tg2: 39,  tg3: 59,  tg4: 70,  tg5: 83, tg6: [225, 13], tg7: [270, 19], tg8: [270, 30],  unlocks: 'Alliance reinforcement capacity' },
+  { building: 'Command Center', tg1: 26,  tg2: 31,  tg3: 47,  tg4: 56,  tg5: 67, tg6: [180, 12], tg7: [216, 18], tg8: [216, 24],  unlocks: 'Rally & march capacity' },
+  { building: 'Infirmary',      tg1: 26,  tg2: 31,  tg3: 47,  tg4: 56,  tg5: 67, tg6: [180, 12], tg7: [216, 18], tg8: [216, 24],  unlocks: 'Hospital capacity & heal speed' },
+  { building: 'War Academy',    tg1: 0,   tg2: 71,  tg3: 107, tg4: 126, tg5: 150, tg6: [405, 25], tg7: [486, 37], tg8: [486, 54], unlocks: 'T11 troop research (starts at TG2)' },
 ];
+
+// Buildings Town Center needs before it can start each tier
+const TG_TC_REQS = { 2: ['Embassy', 'Stable'], 3: ['Embassy', 'Barracks'], 4: ['Embassy', 'Range'], 5: ['Embassy', 'Stable'], 6: ['Embassy', 'Barracks'], 7: ['Embassy', 'Range'], 8: ['Embassy', 'Stable'] };
+
+// Cost to go from one tier to another (TG5-TG8). what = building name, 'tcpath' (Town Center plus
+// what it needs, starting with everything at the "from" tier's requirements), 'camps' or 'all'.
+function tgHighCost(what, from, to) {
+  const sum = [0, 0];
+  const add = (b, t) => { if (t < 6) return; const c = TG_COST_DATA.find(r => r.building === b)['tg' + t]; sum[0] += c[0]; sum[1] += c[1]; };
+  if (what === 'tcpath') {
+    const have = { Embassy: 5, Barracks: 5, Range: 5, Stable: 5 };
+    const raise = (b, t) => { let cost = []; while (have[b] < t) { have[b]++; cost.push(have[b]); } return cost; };
+    for (let t = 6; t <= to; t++) TG_TC_REQS[t].forEach(b => raise(b, t - 1).forEach(x => { if (t > from) add(b, x); }));
+    for (let t = from + 1; t <= to; t++) add('Town Center', t);
+  } else {
+    const list = what === 'all' ? TG_COST_DATA.map(r => r.building) : what === 'camps' ? ['Barracks', 'Range', 'Stable'] : [what];
+    list.forEach(b => { for (let t = from + 1; t <= to; t++) add(b, t); });
+  }
+  return { tg: sum[0], ttg: sum[1] };
+}
 
 const TG_SOURCE_DATA = [
   { source: 'Truegold Crucible',          consistency: 'Daily',    f2p: true,  amount: '~10.5/day',     priority: 'Must Do', notes: 'Unlocks at kingdom TG5 (~Day 150). 5 refinements/day. Never skip - compounds to ~3,800/year.' },
@@ -19650,12 +19713,12 @@ const TG_SOURCE_DATA = [
 ];
 
 const TG_PRIORITY_DATA = [
-  { building: 'Town Center',    p1: 'Must First', p2: 'Must First', p3: 'Must First', f2p: 'S', combat: 'S', stop: 'Never stop - always the gate', notes: 'Always upgrade TC before any other building at each tier. It is the prerequisite for everything else.' },
+  { building: 'Town Center',    p1: 'Must First', p2: 'Must First', p3: 'Must First', f2p: 'S', combat: 'S', stop: 'Never stop - always the gate', notes: 'Always upgrade TC before any other building at each tier. It opens each tier for everything else, but needs Embassy and one troop building one tier behind it first.' },
   { building: 'Barracks (Infantry)', p1: 'High',  p2: 'High',  p3: 'High',  f2p: 'A', combat: 'A', stop: 'Match your hero type', notes: 'Only prioritize if Infantry is your primary hero type. Upgrade to TG3 for T11 infantry unlock.' },
   { building: 'Range (Archer)',  p1: 'High',  p2: 'High',  p3: 'High',  f2p: 'S', combat: 'S', stop: 'Match your hero type', notes: 'Prioritize if Archers are your main damage (for example Marlin, Rosa, or Vivian). Usual first pick for Bear Hunt damage.' },
   { building: 'Stable (Cavalry)', p1: 'High', p2: 'High',  p3: 'High',  f2p: 'B', combat: 'A', stop: 'Match your hero type', notes: 'Prioritize if your lineup leans on Cavalry (for example Petra, Margot, or Thrud). Do not upgrade all 3 troop buildings simultaneously.' },
   { building: 'War Academy',     p1: 'Skip',  p2: 'Medium', p3: 'High',  f2p: 'A', combat: 'S', stop: 'TG5 minimum', notes: 'Starts at TG2. Enables T11 troop research tiers - major long-term power compound. Prioritize after primary troop building.' },
-  { building: 'Embassy',         p1: 'Skip',  p2: 'Low',    p3: 'Medium', f2p: 'B', combat: 'B', stop: 'TG3 for KvK impact', notes: 'Increases alliance reinforcement capacity. KvK-relevant but not a combat-power multiplier. After troops.' },
+  { building: 'Embassy',         p1: 'High',  p2: 'High',   p3: 'High',   f2p: 'B', combat: 'B', stop: 'One tier behind Town Center', notes: 'Required for every Town Center tier from TG2 up. Keep it one tier behind Town Center, no further - it adds reinforcement capacity, not combat power.' },
   { building: 'Command Center',  p1: 'Skip',  p2: 'Low',    p3: 'Medium', f2p: 'C', combat: 'B', stop: 'TG2 for rally leaders', notes: 'March/rally capacity increase. Only priority if you are a consistent rally leader. F2P can skip until TG4+.' },
   { building: 'Infirmary',       p1: 'Skip',  p2: 'Skip',   p3: 'Low',   f2p: 'C', combat: 'C', stop: 'Last priority', notes: 'Hospital capacity increase. Important for KvK survival but lowest combat ROI per Truegold spent.' },
 ];
@@ -19665,12 +19728,12 @@ const TG_STEPS = [
   { step: 'Town Center TG1 first - always', desc: 'TC is the prerequisite gate for every other building TG upgrade. No exceptions.' },
   { step: 'Identify your primary troop type', desc: 'Match your Truegold investment to your hero\'s troop type. Marlin/Rosa/Vivian → Range (Archers). Petra/Margot/Thrud → Stable (Cavalry). Amadeus/Zoe/Alcar → Barracks (Infantry). Do not split evenly.' },
   { step: 'Push primary troop building to TG1', desc: 'Unlocks T10 troops immediately. This is the first real power spike. Complete this right after TC TG1.' },
-  { step: 'Town Center TG2 → primary troop building TG2', desc: 'Follow the TC-first pattern at every tier. TG2 costs are moderate - push through without long gaps.' },
+  { step: 'Town Center TG2 → primary troop building TG2', desc: 'Town Center TG2 needs Embassy TG1 and Stable TG1 first. Follow this pattern at every tier: required buildings, Town Center, then your primary troop building. TG2 costs are moderate - push through without long gaps.' },
   { step: 'Build the Truegold Crucible at TG5 (~Day 150)', desc: 'It\'s free and instant. Start all 5 daily refinements immediately and never miss a day from this point forward.' },
   { step: 'Town Center TG3 - the major milestone', desc: 'TG3 is the biggest cost jump (238 TG per sub-stage). This unlocks T11 troop research in the War Academy. Plan major Truegold-earning events around this push.' },
   { step: 'War Academy TG2 → primary troop building TG3', desc: 'War Academy TG2 unlocks research tiers. Primary troop building TG3 unlocks actual T11 troops. Do these in order after TC TG3.' },
-  { step: 'Push to TG4–TG5 with Crucible income', desc: 'Crucible + events provide steady income. Continue TC-first pattern at TG4 and TG5. Embassy and Command Center can be upgraded here if resources allow.' },
-  { step: 'Start Super Refinement for Tempered Truegold (live in Kingdom 1625 since Dec 21, 2026)', desc: 'TG6+ requires Tempered Truegold, made only by Super Refinement in the Crucible (100 a week max). Never skip the half-price daily refinement, pick a weekly routine (Option A or B), and hold your Tempered Truegold for KvK prep Days 1, 2, and 5. See the <a href="#super-refinement">Super Refinement plan</a>.' },
+  { step: 'Push to TG4–TG5 with Crucible income', desc: 'Crucible + events provide steady income. Continue TC-first pattern at TG4 and TG5. Town Center TG4 needs Embassy TG3 and Range TG3; TG5 needs Embassy TG4 and Stable TG4. Command Center can be upgraded here if resources allow.' },
+  { step: 'Start Super Refinement for Tempered Truegold (live in Kingdom 1625 since Dec 21, 2026)', desc: 'TG6+ requires Tempered Truegold, made only by Super Refinement in the Crucible (100 a week max). Never skip the half-price daily refinement, pick a weekly routine (Option A or B), and hold your Tempered Truegold for KvK prep Days 1, 2, and 5. See the <a href="#super-refinement">Super Refinement plan</a> and the <a href="#tg-tempered-costs">TG6-TG8 costs</a>.' },
 ];
 
 function tgBadge(val) {
@@ -19713,6 +19776,21 @@ function tgInitCosts() {
     <td><span class="tg-cost-num">${grandTotal.toLocaleString()}</span></td>
     <td style="font-size:0.82rem;color:var(--text-muted);">Complete TG1–TG5 all buildings</td>
   </tr>`;
+}
+
+function tgInitHighCosts() {
+  const body = document.getElementById('tgHighBody');
+  if (!body) return;
+  const f = v => v.toLocaleString('en-US');
+  const cell = c => `<td><span class="tg-cost-num">${f(c[0])}</span><span class="tg-temp-num">+ ${f(c[1])}</span></td>`;
+  const tiers = ['tg6', 'tg7', 'tg8'];
+  const add = list => list.reduce((a, c) => [a[0] + c[0], a[1] + c[1]], [0, 0]);
+  body.innerHTML = TG_COST_DATA.map(r => `<tr class="${r.priority ? 'tg-highlight' : ''}"><td><strong>${r.building}</strong></td>${tiers.map(t => cell(r[t])).join('')}${cell(add(tiers.map(t => r[t])))}</tr>`).join('')
+    + `<tr class="tg-total-row"><td>ALL 8 BUILDINGS</td>${tiers.map(t => cell(add(TG_COST_DATA.map(r => r[t])))).join('')}${cell(add(TG_COST_DATA.flatMap(r => tiers.map(t => r[t]))))}</tr>`;
+  const low = TG_COST_DATA.reduce((a, r) => a + (r.tg1 + r.tg2 + r.tg3 + r.tg4 + r.tg5) * 5, 0);
+  const high = tgHighCost('all', 5, 8);
+  document.getElementById('tgGrandTotal').innerHTML = `Everything from the start of TG1 to TG8, all 8 buildings: <strong>${f(low + high.tg)} Truegold</strong> and <strong>${f(high.ttg)} Tempered Truegold</strong>.`;
+  document.getElementById('tgReqBody').innerHTML = Object.keys(TG_TC_REQS).map(t => `<tr><td><strong>TG${t}</strong></td><td>${TG_TC_REQS[t].map(b => b + ' TG' + (t - 1)).join(' + ')}</td></tr>`).join('');
 }
 
 function tgInitSources() {
@@ -19856,6 +19934,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (defTh) defTh.classList.add('sort-asc');
   // True Gold tables boot
   tgInitCosts();
+  tgInitHighCosts();
   tgInitSources();
   tgInitPriority();
   tgInitSteps();
@@ -19870,6 +19949,10 @@ document.addEventListener('DOMContentLoaded', function() {
   var KEY = 'tg-super-refine-v1';
   var ids = ['srTg', 'srIncome', 'srGoal', 'srHave'];
   var out = document.getElementById('srOut');
+  var build = document.getElementById('srBuild'), from = document.getElementById('srFrom'), to = document.getElementById('srTo');
+  [['', 'My own goal'], ['tcpath', 'Town Center + what it needs'], ['camps', 'All 3 troop buildings'], ['all', 'All 8 buildings']]
+    .concat(TG_COST_DATA.map(function(r) { return [r.building, r.building + (r.priority ? ' only' : '')]; }))
+    .forEach(function(x) { var op = document.createElement('option'); op.value = x[0]; op.textContent = x[1]; build.appendChild(op); });
   // Weekly cost and average Tempered output (community averages)
   var PLANS = [
     { name: 'Option A - One a Day', cost: 70, avg: 10.15 },
@@ -19882,22 +19965,30 @@ document.addEventListener('DOMContentLoaded', function() {
   function calc() {
     var o = {};
     ids.forEach(function(id) { o[id] = document.getElementById(id).value; });
+    o.srBuild = build.value; o.srFrom = from.value; o.srTo = to.value;
     save(o);
+    var up = build.value ? tgHighCost(build.value, +from.value, +to.value) : null;
     var tg = num('srTg'), income = num('srIncome'), goal = num('srGoal'), have = num('srHave');
     var need = Math.max(0, goal - have);
-    if (!goal) { out.textContent = 'Enter a Tempered Truegold goal to compare Option A and Option B.'; return; }
-    if (!need) { out.innerHTML = '<strong>Goal reached</strong> - you already have enough Tempered Truegold. Hold it for KvK prep Days 1, 2, and 5.'; return; }
+    if (!goal) { out.textContent = 'Pick an upgrade or enter a Tempered Truegold goal to compare Option A and Option B.'; return; }
+    var head = up ? '<div style="margin-bottom:6px;">This upgrade costs <strong>' + fmt(up.tg) + ' Truegold + ' + fmt(up.ttg) + ' Tempered Truegold</strong>.'
+      + (build.value === 'tcpath' ? ' Counts only the TG6 and higher tiers Town Center needs, with everything else already in place.' : '') + '</div>' : '';
+    if (!need) {
+      var gap = up ? up.tg - tg : 0;
+      out.innerHTML = head + '<strong>Tempered goal reached.</strong> ' + (gap > 0 ? 'You still need about ' + fmt(gap) + ' more Truegold for the upgrade. ' : '') + 'Hold it for KvK prep Days 1, 2, and 5.';
+      return;
+    }
     var rows = PLANS.map(function(p) {
       var weeks = Math.ceil(need / p.avg);
-      var spend = weeks * p.cost;
+      var spend = weeks * p.cost + (up ? up.tg : 0);
       var avail = tg + income * weeks;
       var short = spend - avail;
       var status = short > 0
         ? '<span style="color:var(--gold);">short about ' + fmt(short) + ' Truegold</span>'
         : '<span style="color:#7fd18b;">your Truegold covers it</span>';
-      return '<li><strong>' + p.name + ':</strong> about <strong>' + weeks + ' week' + (weeks === 1 ? '' : 's') + '</strong>, about ' + fmt(spend) + ' Truegold - ' + status + '</li>';
+      return '<li><strong>' + p.name + ':</strong> about <strong>' + weeks + ' week' + (weeks === 1 ? '' : 's') + '</strong>, about ' + fmt(spend) + ' Truegold' + (up ? ' (' + fmt(weeks * p.cost) + ' refining + ' + fmt(up.tg) + ' upgrade)' : '') + ' - ' + status + '</li>';
     });
-    out.innerHTML = '<div style="margin-bottom:6px;">You need about <strong>' + fmt(need) + ' more Tempered Truegold</strong>.</div>'
+    out.innerHTML = head + '<div style="margin-bottom:6px;">You need about <strong>' + fmt(need) + ' more Tempered Truegold</strong>.</div>'
       + '<ul style="margin:0 0 0 18px;line-height:1.6;">' + rows.join('') + '</ul>'
       + '<div style="margin-top:6px;font-size:0.8rem;color:var(--text-muted);">Estimates from average results. Remember: hold Tempered Truegold for KvK prep Days 1, 2, and 5.</div>';
   }
@@ -19905,9 +19996,21 @@ document.addEventListener('DOMContentLoaded', function() {
   ids.forEach(function(id) {
     var el = document.getElementById(id);
     if (saved[id]) el.value = saved[id];
-    el.addEventListener('input', calc);
+    el.addEventListener('input', function() { if (id === 'srGoal') build.value = ''; calc(); });
   });
-  calc();
+  function pick() {
+    if (+to.value <= +from.value) to.value = String(+from.value + 1);
+    Array.prototype.forEach.call(to.options, function(op) { op.disabled = +op.value <= +from.value; });
+    from.disabled = to.disabled = !build.value;
+    if (build.value) document.getElementById('srGoal').value = tgHighCost(build.value, +from.value, +to.value).ttg;
+    calc();
+  }
+  if (saved.srBuild) build.value = saved.srBuild;
+  if (saved.srFrom) from.value = saved.srFrom;
+  if (saved.srTo) to.value = saved.srTo;
+  [build, from, to].forEach(function(el) { el.addEventListener('change', pick); });
+  document.getElementById('srGoal').addEventListener('input', function() { from.disabled = to.disabled = true; });
+  pick();
 })();
 </script>
 
